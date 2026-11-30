@@ -71,7 +71,7 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             Identity Guardian
-                                            3.3
+                                            3.5
                         </p>
 
                     </ul>
@@ -82,42 +82,42 @@
 
 
                         <li>
-                            <a href="/identityguardian/3-3/about">
+                            <a href="/identityguardian/3-5/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/identityguardian/3-3/setup">
+                            <a href="/identityguardian/3-5/setup">
                                     Setup
                             </a>
                         </li>
                         <li>
-                            <a href="/identityguardian/3-3/licensing">
+                            <a href="/identityguardian/3-5/licensing">
                                     Licensing
                             </a>
                         </li>
                         <li>
-                            <a href="/identityguardian/3-3/mc">
+                            <a href="/identityguardian/3-5/mc">
                                     Managed Configurations
                             </a>
                         </li>
                         <li>
-                            <a href="/identityguardian/3-3/usage">
+                            <a href="/identityguardian/3-5/usage">
                                     User Guide
                             </a>
                         </li>
                         <li>
-                            <a href="/identityguardian/3-3/api">
+                            <a href="/identityguardian/3-5/api">
                                     APIs
                             </a>
                         </li>
                         <li>
-                            <a href="/identityguardian/3-3/faq">
+                            <a href="/identityguardian/3-5/faq">
                                     FAQ
                             </a>
                         </li>
                         <li>
-                            <a href="/identityguardian/3-3/search">
+                            <a href="/identityguardian/3-5/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -233,7 +233,7 @@
                                     <h1 id="user-guide" class="anchor"><a class="heading-anchor" href="#user-guide"><span></span></a>User Guide</h1>
                                     <p>
                                             Identity Guardian
-                                            3.3
+                                            3.5
                                     </p>
                                 </div>
                             </section>                    
@@ -325,10 +325,12 @@ Other features:
 <li><strong><a href="#standardenrollment">Standard Enrollment</a> -</strong> Users enroll on a designated device using the Enrollment profile set up by their administrator. Afterward, they can authenticate on the shared device where the Authentication profile has been deployed.</li>
 
 <li><strong><a href="#selfenrollment">Self-Enrollment</a> -</strong> Both enrollment and authentication are performed directly on the shared device, facilitated by the Authentication profile deployed by the administrator.
-<!-- - **[Admin-Controlled Enrollment](#admincontrolledenrollment) -** Zebra DNA Cloud users without SSO credentials can self-enroll directly on the device using a One-Time PIN delivered via email. --></li>
+<!-- 
+- **[Administrator-Controlled Enrollment](#administratorcontrolledenrollment) -** Zebra DNA Cloud users without SSO credentials can self-enroll directly on the device using a One-Time PIN delivered via email. 
+--></li>
 </ul>
 
-<p>Once enrollment is complete, the user are provided the option to print or share the barcode if the <a href="../usage/#printsharebarcodezcreator">zCreator</a> app is installed. This app is mandatory for <em>Self-Enrollment</em> but optional for <em>Standard Enrollment,</em> since Standard Enrollment inherently includes the ability to save barcodes.
+<p>Once enrollment is complete, the user is provided the option to print or share the barcode if the <a href="../usage/#printsharebarcodezcreator">zCreator</a> app is installed. This app is mandatory for <em>Self-Enrollment</em> but optional for <em>Standard Enrollment,</em> since Standard Enrollment inherently includes the ability to save barcodes.
 <br></p>
 
 <p>For enhanced security, configure <a href="#automaticbarcodenfcexpiration">Automatic Barcode/NFC Expiration</a>. Once an enrollment expires for barcode or NFC card authentication modes, the system automatically restricts device access and prompts the user to re-enroll, ensuring credentials remain valid and up to date.</p>
@@ -538,7 +540,7 @@ Other features:
 <!-- 
 ---
 
-#### Admin-Controlled Enrollment
+#### Administrator-Controlled Enrollment
 
 **Admin-Controlled Enrollment** enables non-Single Sign-On (SSO) shared-device users managed by [Zebra DNA Cloud](/zebradna) to self-enroll either through a web browser on a host PC or directly within the Identity Guardian app on the device. When an administrator creates the user record in ZDNA Cloud, an enrollment invitation is emailed to the user. The user then requests a one-time PIN via email, authenticates using the PIN, creates an Identity Guardian passcode, and provisions physical barcode or NFC credentials.
 
@@ -551,7 +553,7 @@ Other features:
 
 ##### Admin Setup
 
-Administrators activate this feature by deploying an Identity Guardian profile with [Admin-Controlled Enrollment](../setup/#admincontrolledenrollment) enabled across target devices.
+Administrators activate this feature by deploying an Identity Guardian profile with [Administrator-Controlled Enrollment](../setup/#administratorcontrolledenrollment) Managed Configurations enabled across target devices.
 
 <br />
 
@@ -623,30 +625,26 @@ Users complete self-enrollment through one of two administrator-configured metho
     </tr>
     <tr>
   <td colspan="2" style="padding: 0; border: none;">
-    <!-- Inner layout table acting as a single row -->
     <table style="width:100%; border-collapse: collapse; border: none;" cellpadding="10">
-      <!-- Top Section: Step Title -->
-      <tbody><tr>
+      <tr>
         <td colspan="2">
           <p><strong>Step 6: Provision Credentials</strong></p>
           <p>Finalize credential creation according the data storage configured by your admin. </p>
         </td>
       </tr>
-      <!-- Middle Section: Barcode Option -->
       <tr style="border-bottom: 1px solid #eee;">
         <td style="width: 65%; vertical-align: middle;">
           <p><strong>Step 6a: Barcode Option</strong></p>
-          <p>View the generated user barcode and tap <strong>Next.</strong> In the next screen, tap <string>Print to produce or share the barcode.</string></p>
+          <p>View the generated user barcode and tap <strong>Next.</strong> In the next screen, tap <string>Print</strong> to produce or share the barcode.</p>
         </td>
         <td style="width: 35%; text-align: center; vertical-align: middle;">
           <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
           <img src="../../images/3-2/barcode.png" style="flex: 1 1 0; min-width: 0; width: 0; max-height: 250px; height: auto; object-fit: contain;">&nbsp;
           <img src="../../images/3-2/self-enrollment.png" style="flex: 1 1 0; min-width: 0; width: 0; max-height: 250px; height: auto; object-fit: contain;">
           </div>
-          <br><br>
+          <br /><br />
         </td>
       </tr>
-      <!-- Bottom Section: NFC Option -->
       <tr>
         <td style="width: 65%; vertical-align: middle;">
           <p><strong>Step 6b: NFC Option</strong></p>
@@ -660,14 +658,14 @@ Users complete self-enrollment through one of two administrator-configured metho
           </div>
         </td>
       </tr>
-    </tbody></table>
-  
-  
-  
+    </table>
+  </td>
+  </tr>
+  </tbody>
+</table>
 
 
-
-<br>
+<br />
 
 **User Enrollment via Web Browser (on host PC):**
 
@@ -677,7 +675,7 @@ Users complete self-enrollment through one of two administrator-configured metho
 <table class="facelift" style="width:100%" border="1" padding="5">
   <thead style="background-color:#dce8ef;">
     <tr>
-      <th>Step &amp; Instructions</th>
+      <th>Step & Instructions</th>
     </tr>
   </thead>
   <tbody>
@@ -721,10 +719,10 @@ Users complete self-enrollment through one of two administrator-configured metho
         <p><strong>Step 6: Capture Facial Biometrics</strong></p>
         <p>The screen displays the required image count. Click <b>Add</b> to begin capturing each image, or click <b>Skip</b> if facial opt-out is permitted by your administrator.
         </p>
-        <img src="../../images/3-2/3.2-enrollment-web-6.png" style="height:350px;"><br>
-        Center your face within the viewfinder frame during image capture.<br>
-        <img src="../../images/3-2/3.2-enrollment-web-7.png" style="height:350px;"><br>
-         As each image is captured, the screen displays the remaining required count. An image can be removed and retaken. Once all required images are captured, click <b>Done.</b><br> 
+        <img src="../../images/3-2/3.2-enrollment-web-6.png" style="height:350px;"><br />
+        Center your face within the viewfinder frame during image capture.<br />
+        <img src="../../images/3-2/3.2-enrollment-web-7.png" style="height:350px;"><br />
+         As each image is captured, the screen displays the remaining required count. An image can be removed and retaken. Once all required images are captured, click <b>Done.</b><br /> 
          <img src="../../images/3-2/3.2-enrollment-web-8.png" style="height:350px;">
       </td>
     </tr>
@@ -777,20 +775,17 @@ A Shared-Device User possessing an active barcode or NFC card can refresh passco
     </tr>
      <tr>
   <td colspan="2" style="padding: 0; border: none;">
-    <!-- Inner layout table acting as a single row -->
     <table style="width:100%; border-collapse: collapse; border: none;" cellpadding="10">
-      <!-- Top Section: Step Title -->
-      <tbody><tr>
+      <tr>
         <td colspan="2">
           <p><strong>Step 3: Provision Credentials</strong></p>
           <p>Finalize credential creation according the data storage configured by your admin. </p>
         </td>
       </tr>
-      <!-- Middle Section: Barcode Option -->
       <tr style="border-bottom: 1px solid #eee;">
         <td style="width: 65%; vertical-align: middle;">
           <p><strong>Step 3a: Barcode Option</strong></p>
-          <p>View the generated user barcode and tap <strong>Next.</strong> In the next screen, tap <string>Print to produce or share the barcode.</string></p>
+          <p>View the generated user barcode and tap <strong>Next.</strong> In the next screen, tap <string>Print</strong> to produce or share the barcode.</p>
         </td>
         <td style="width: 35%; text-align: center; vertical-align: middle;">
           <div style="display: flex; justify-content: center; align-items: center; gap: 6px; width: 100%;">
@@ -799,7 +794,6 @@ A Shared-Device User possessing an active barcode or NFC card can refresh passco
           </div>
         </td>
       </tr>
-      <!-- Bottom Section: NFC Option -->
       <tr>
         <td style="width: 65%; vertical-align: middle;">
           <p><strong>Step 3b: NFC Option</strong></p>
@@ -813,7 +807,7 @@ A Shared-Device User possessing an active barcode or NFC card can refresh passco
             </div>
         </td>
       </tr>
-    </tbody></table>
+    </table>
   </td>
   </tr>
   </tbody>
@@ -849,20 +843,20 @@ When physical credentials are lost (barcode or NFC card), re-enrollment requires
     </tr>
     <tr>
         <td>Administrator</td>
-        <td>The administrator reviews the pending request under <strong>User Request</strong> on the <strong>Device Users</strong> page in Zebra DNA Cloud and approves or denies the request.<br><img src="../../images/3-2/3.2-zdna-user-request.png" style="height:250px;"></td>
+        <td>The administrator reviews the pending request under <strong>User Request</strong> on the <strong>Device Users</strong> page in Zebra DNA Cloud and approves or denies the request.<br /><img src="../../images/3-2/3.2-zdna-user-request.png" style="height:250px;"></td>
         <td style="text-align: center; vertical-align: middle;">
         </td>
     </tr>
     <tr>
         <td>End-User</td>
-        <td><strong>Request Approved:</strong> If the request is approved, the user receives an approval email containing a re-enrollment One-Time PIN. Open <strong>Enroll User</strong> on the device to re-enroll. Follow the <a href="#admincontrolledenrollment">User Enrollment</a> steps above.<br><br><strong>Request Denied:</strong> If the request is denied, the user receives an email indicating the denied request. No further action can be taken on the device.</td>
+        <td><strong>Request Approved:</strong> If the request is approved, the user receives an approval email containing a re-enrollment One-Time PIN. Open <strong>Enroll User</strong> on the device to re-enroll. Follow the <a href="#administratorcontrolledenrollment">User Enrollment</a> steps above.<br /><br /><strong>Request Denied:</strong> If the request is denied, the user receives an email indicating the denied request. No further action can be taken on the device.</td>
         <td style="text-align: center; vertical-align: middle;"><img src="../../images/3-2/lock-screen-enroll-user.jpg" style="height:250px;">
         </td>
     </tr>
     </tbody>
 </table>
 
---&gt;
+-->
 
 <hr>
 
@@ -884,7 +878,7 @@ When physical credentials are lost (barcode or NFC card), re-enrollment requires
 <li>Under <strong><a href="../mc/#enrollmentconfiguration">Enrollment Configuration</a></strong> locate <strong>Secure Re-Enrollment</strong> and set it to <code>true</code> to allow users to initiate self-service re-enrollment, or <code>false</code> to mandate administrator intervention.</li></ul>
 </li>
 
-<li><strong>Registered Email Address:</strong> The user account must have a valid email address configured in the ZDNA console to complete re-enrollment via <a href="#admincontrolledenrollment">One-Time PIN</a>.</li>
+<li><strong>Registered Email Address:</strong> The user account must have a valid email address configured in the ZDNA console to complete re-enrollment via <a href="#administratorcontrolledenrollment">One-Time PIN</a>.</li>
 
 <li><strong>Barcode Generation Utility:</strong> The <strong><a href="../usage/#printsharebarcodezcreator">zCreator</a></strong> application must be installed on the device to generate and print new enrollment barcodes following successful re-enrollment.</li>
 </ul>
@@ -3519,7 +3513,19 @@ When unlocking the device (e.g. pressing the power button or swiping to unlock),
 
 <p>Guardian Safe is compatible with both SSO and non-SSO environments. When enabled, any app with a login screen displays the Guardian Safe floating button when a password field is detected. Tapping the password field prompts the user to save credentials for that app if they have not been saved yet. To manage their saved credentials within Guardian Safe, users must complete multifactor authentication as configured by the administrator. If <a href="#autofillssologin">Auto-Fill SSO</a> is enabled, previously saved credentials are automatically populated into the SSO login page, eliminating the need for manual entry during authentication.</p>
 
-<p><img alt="image" style="height:350px" src="../../images/3-2/guardian-safe-icon.png"></p>
+<h4 id="floatingbuttonbehavior" class="anchor"><a class="heading-anchor" href="#floatingbuttonbehavior"><span></span></a>Floating Button Behavior</h4>
+
+<p>The Guardian Safe floating button can be repositioned by dragging and dropping the icon. </p>
+
+<ul>
+<li><strong>Default Position:</strong> The icon is displayed toward the top of the screen, preventing interference with the virtual keyboard. </li>
+
+<li><strong>Persistence:</strong> Once repositioned, the custom location persists as the user navigates across different native and web applications. </li>
+
+<li><strong>Reset Behavior:</strong> Logging out of Identity Guardian or rebooting the device automatically resets the floating button to the default position.</li>
+</ul>
+
+<p><img alt="image" style="height:350px" src="../../images/3-4/guardian-safe-icon.png"></p>
 
 <p><em>The appearance of the Guardian Safe floating button signifies that Guardian Safe is active.</em></p>
 
@@ -3551,11 +3557,6 @@ When unlocking the device (e.g. pressing the power button or swiping to unlock),
         <td>The "Save credentials" prompt appears immediately to prepare for capturing all login information at once.</td>
     </tr>
 </tbody></table>
-
-<!--
-* **Background Detection (Hidden Fields):** Many apps or websites load username and password fields simultaneously in the background, even if the password field remains hidden from view. Guardian Safe detects these hidden elements immediately and activates its floating button to ensure it is ready for use upon app or page interaction.
-* **Sequential Detection (Multi-Step Logins):** If a website or app uses a multi-step login where the password field is absent until "Next" is selected or a new page loads, the Guardian Safe floating button remains inactive until that second step is reached and the password field is present.
-* **Initial Login Experience:** During the first visit to a site, the "Save credentials" prompt appears as soon as a hidden password field is detected. This allows the application to prepare to capture both pieces of information at once, even if the password box is not yet visible on the screen. -->
 
 <p><br></p>
 
@@ -3669,7 +3670,7 @@ When unlocking the device (e.g. pressing the power button or swiping to unlock),
 
 <h3 id="mpinprotectedguardiansafe" class="anchor"><a class="heading-anchor" href="#mpinprotectedguardiansafe"><span></span></a>MPIN-Protected Guardian Safe</h3>
 
-<p><a href="#guardiansafe">Guardian Safe</a> securely stores credentials for supported native applications and websites on <em>Shared Devices,</em> protecting them alongside <a href="#personalizeddevicesettings">Personalized Device Settings</a> (if enabled) with a Master Personal Identification Number (MPIN). The user signs in using the administrator-configured authentication method — such as Single Sign-On (SSO), Zebra DNA Cloud Passcode, NFC, or Barcode — and enters the MPIN when Guardian Safe requests access. After setup, the same protected profile remains accessible through any supported sign-in method configured for the device.</p>
+<p><a href="#guardiansafe">Guardian Safe</a> can securely store credentials for supported native applications and websites on <em>Shared Devices,</em> protecting them alongside <a href="#personalizeddevicesettings">Personalized Device Settings</a> (if enabled) with a Master Personal Identification Number (MPIN). The user signs in using the administrator-configured authentication method — such as Single Sign-On (SSO), Zebra DNA Cloud Passcode, NFC, or Barcode — and enters the MPIN when Guardian Safe requests access. After setup, the same protected profile remains accessible through any supported sign-in method configured for the device.</p>
 
 <p>Rather than tying data to a single physical sign-in source, enabling the MPIN allows a <em>Shared Device</em> user to access the same protected profile across multiple devices. While the MPIN protects Guardian Safe data, it does not replace the authentication factors configured by the administrator. </p>
 
@@ -4315,6 +4316,119 @@ When unlocking the device (e.g. pressing the power button or swiping to unlock),
 
 <hr>
 
+<h3 id="credentialstorage" class="anchor"><a class="heading-anchor" href="#credentialstorage"><span></span></a>Credential Storage</h3>
+
+<p>Administrators can select the storage location for <strong>Guardian Safe</strong> credentials on <em>personally assigned devices</em> via a managed configuration setting. This provides organizations with greater control over credential data handling with the following options:</p>
+
+<ul>
+<li><strong>Cloud Storage (Default):</strong> The authoritative credentials are stored in the ZDNA Cloud. This is the default behavior.</li>
+
+<li><strong>Device Storage:</strong> Credentials are kept exclusively on the device. No credential data is sent to or synchronized with the cloud.</li>
+</ul>
+
+<p>When the storage location is changed by an administrator, existing credentials migrate automatically in the background between the ZDNA Cloud and the device.</p>
+
+<ul>
+<li><strong>Offline Migration:</strong> If a device is offline during migration, the process pauses and resumes automatically once network connectivity is restored. A pending migration also survives an application restart or a device reboot while offline. </li>
+
+<li><strong>Decryption and Read Failures:</strong> If a credential cannot be read during migration (e.g., the retrieved copy cannot be decrypted with the current enrolment), the migration stops without deleting anything from the cloud, and the user is prompted to save the affected credentials again. </li>
+</ul>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Usage Note:</strong> Users sign in, save, or auto-populate credentials normally. This feature is transparent to the user, and credential migrations occur silently in the background.</p>
+
+<p><strong>Prerequisites:</strong></p>
+
+<ul>
+<li><strong>Licensing:</strong> An <strong><a href="../licensing">Identity Guardian license</a></strong> is required </li>
+
+<li><strong>Managed Configurations:</strong> The following configurations must be deployed to the devices.
+
+
+<ul>
+<li>Under <a href="../mc/#usagemode">Usage Mode</a>, set <strong>Application Mode</strong> to <strong>PERSONALLY_ASSIGNED.</strong></li>
+
+<li>Under <a href="../mc/#guardiansafeconfiguration">Guardian Safe Configuration</a>, set both <strong>Application Username and Password Safe</strong> and <strong>Automatically Grant Accessibility Permission</strong> to <strong>ENABLE.</strong></li></ul>
+</li>
+</ul>
+
+<p><br></p>
+
+<h4 id="adminsetup-23" class="anchor"><a class="heading-anchor" href="#adminsetup-23"><span></span></a>Admin Setup</h4>
+
+<p>Administrators must configure the credential storage location through Managed Configurations within the Enterprise Mobility Management (EMM) console or Zebra DNA Cloud.</p>
+
+<ol>
+<li>In <a href="../mc/#guardiansafeconfiguration">Guardian Safe Configuration</a>, select the desired storage location for <strong>Guardian Safe Storage for Personally Assigned Device:</strong>
+
+
+<ul>
+<li><strong>DEVICE</strong></li>
+
+<li><strong>CLOUD</strong></li></ul>
+</li>
+
+<li>Save this change and deploy it to the devices.</li>
+</ol>
+
+<p><br></p>
+
+<h4 id="credentialsecurityandpersistence" class="anchor"><a class="heading-anchor" href="#credentialsecurityandpersistence"><span></span></a>Credential Security and Persistence</h4>
+
+<p>Saved credentials are encrypted with a key generated during user enrollment. This key does not leave the device, which has the following security implications:</p>
+
+<ul>
+<li><strong>Device-Locked Credentials:</strong> Saved credentials for either storage method cannot be moved or transferred to a different device. </li>
+
+<li><strong>Reset Behavior:</strong> Saved credentials persist through a Identity Guardian restart or device reboot for both cloud and device storage methods.</li>
+
+<li><strong>Re-enrollment on a Different Device:</strong> If the user re-enrolls on a different device, a new key is generated and any previously stored copy becomes unreadable. Identity Guardian notifies the user and prompts for the credentials to be saved again.</li>
+
+<li><strong>Data Removal:</strong> If an Enterprise reset is performed or the app storage is cleared followed by a new user enrollment: 
+
+
+<ul>
+<li><strong>Cloud Storage:</strong> The credentials are retained but cannot be decrypted by the new enrollment. The user is prompted to save the credentials again. </li>
+
+<li><strong>Local device Storage:</strong> Credentials are permanently removed. The user must save the credentials again.</li></ul>
+</li>
+</ul>
+
+<p><br></p>
+
+<h4 id="troubleshootingguide" class="anchor"><a class="heading-anchor" href="#troubleshootingguide"><span></span></a>Troubleshooting Guide</h4>
+
+<p>Refer to the table below to resolve issues encountered.</p>
+
+<table class="facelift" style="width:100%" border="1" padding="5px">
+    <tbody><tr bgcolor="#dce8ef">
+        <th>Symptom</th>
+        <th>Possible Cause</th>
+        <th>Recommended Action</th>
+    </tr>
+    <tr>
+        <td>Credentials read error. User is prompted to save credentials again.</td>
+        <td>A stored credential could not be read with the current enrollment. The stored cloud copy is not deleted. The user may have re-enrolled on a different device.</td>
+        <td>Enter and save the credential again.</td>
+    </tr>
+    <tr>
+        <td>Local device storage appears to have no effect</td>
+        <td>The configuration may not be fully applied, or prerequisites are not met.</td>
+        <td>Verify the following:<br>&nbsp;&nbsp;&nbsp;• The device is in personally assigned mode.<br>&nbsp;&nbsp;&nbsp;• Guardian Safe is enabled.<br>&nbsp;&nbsp;&nbsp;• The Identity Guardian license is valid.</td>
+    </tr>
+    <tr>
+        <td>A credential migration does not complete</td>
+        <td>The migration process is interrupted, typically by connectivity issues.</td>
+        <td>Confirm the device has active network connectivity. <br><b>Note:</b> A pending migration retries automatically and resumes after an application or device restart.</td>
+    </tr>
+    <tr>
+        <td>Credentials were lost after a device reset</td>
+        <td>The device enrollment was recreated, which rotates the decryption key.</td>
+        <td>Neither the Cloud nor Local Storage provides credential recovery once the device enrollment is recreated.</td>
+    </tr>
+</tbody></table>
+
+<hr>
+
 <h3 id="savecredentials" class="anchor"><a class="heading-anchor" href="#savecredentials"><span></span></a>Save Credentials</h3>
 
 <p>To save user app login credentials:</p>
@@ -4338,29 +4452,6 @@ When unlocking the device (e.g. pressing the power button or swiping to unlock),
 
 <li>The user login credentials are now saved and will automatically populate in future login attempts when tapping the user name or password field.</li>
 </ol>
-
-<!--
-To save passwords in launcher app:
-1.    In the Identity Guardian lock screen, unlock the device by tapping “Unlock”.
-2.    Scan the user barcode, then perform facial scan.  If user authentication is successful, the login screen for the launcher app appears.
-3.    When focus is placed in the password field, the user is prompted with the question whether they want to save the password. Select one of the following:
-    - **Yes -** the subsequent logins will have the user name (if entered) and password prepopulated.
-    - **Ignore -** the user name and password are not saved and the user is prompted to enter their credentials for every login.
-        - **Ignore Permanently –** If selected, the user is no longer prompted to save the password for all subsequent login attempts.
-4.    The user is prompted to enter their login credentials. Enter the user name and password, then tap Save Credentials.
-5.    The user gains device access.
-
-To save passwords in native and web apps:
-1.    In the app login screen, when the user taps the password field a popup message appears inquiring whether the user would like to save their password. Select one of the following:
-    - **Yes -** the subsequent logins will have the user name (if entered) and password prepopulated.
-    - **Ignore -** the user name and password are not saved and the user is prompted to enter their credentials for every login.
-2.    The login screen appears for the user to enter their login credentials. Enter the user name and password, then ap Save Credentials.
-    - If Yes was selected in the previous step, subsequent login attempts will have the user name and password prepopulated.
-    - If Ignore was selected, the user name and password are not saved and the user is prompted to enter their credentials for every login.
-
-To change a saved password:
-1.    In the app login screen, tap the arrow icon in the password field.
-2.    The user is prompted to enter the original password and new password. -->
 
 <hr>
 
@@ -4590,7 +4681,7 @@ To edit the login credentials for an app through Guardian Safe:</p>
 
 <p>The <strong>Device Alarm</strong> is an audible alert activated when a user is not logged into the device or it is not returned to the powered cradle within the specified timeout period. These conditions can be configured and managed by the administrator via Managed Configurations. This feature is designed to prevent devices from remaining idle in unauthorized locations and to ensure they are returned to their cradle after use.</p>
 
-<h3 id="adminsetup-23" class="anchor"><a class="heading-anchor" href="#adminsetup-23"><span></span></a>Admin Setup</h3>
+<h3 id="adminsetup-24" class="anchor"><a class="heading-anchor" href="#adminsetup-24"><span></span></a>Admin Setup</h3>
 
 <p>Configure <a href="../mc">Managed Configurations</a>:</p>
 
@@ -4666,7 +4757,7 @@ To edit the login credentials for an app through Guardian Safe:</p>
 <li><strong>Dynamic Install/Uninstall Synchronization:</strong> Applications installed or removed during an active launcher session update their launch state upon returning to the lock screen and relaunching <strong>Quick Access.</strong></li>
 </ul>
 
-<h3 id="adminsetup-24" class="anchor"><a class="heading-anchor" href="#adminsetup-24"><span></span></a>Admin Setup</h3>
+<h3 id="adminsetup-25" class="anchor"><a class="heading-anchor" href="#adminsetup-25"><span></span></a>Admin Setup</h3>
 
 <p>Administrators configure Quick Access through EMM Managed Configurations to designated applications accessible from the lock screen.</p>
 
@@ -4840,7 +4931,7 @@ To edit the login credentials for an app through Guardian Safe:</p>
 
 <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Note:</strong> This feature is designed to work in WSC Mirror Mode only. Desktop Mode is not supported.</p>
 
-<h3 id="adminsetup-25" class="anchor"><a class="heading-anchor" href="#adminsetup-25"><span></span></a>Admin Setup</h3>
+<h3 id="adminsetup-26" class="anchor"><a class="heading-anchor" href="#adminsetup-26"><span></span></a>Admin Setup</h3>
 
 <p>Configure the following <a href="../mc/#lockscreenconfiguration">Managed Configurations</a>:</p>
 
@@ -4944,7 +5035,7 @@ To edit the login credentials for an app through Guardian Safe:</p>
 <li>Cloud Passcode login</li>
 </ul>
 
-<h3 id="adminsetup-26" class="anchor"><a class="heading-anchor" href="#adminsetup-26"><span></span></a>Admin Setup</h3>
+<h3 id="adminsetup-27" class="anchor"><a class="heading-anchor" href="#adminsetup-27"><span></span></a>Admin Setup</h3>
 
 <p>To allow users to access Personalized Device Settings, an administrator must first enable the feature at the account level within the <a href="/zebradna">Zebra DNA Cloud</a> console.</p>
 
