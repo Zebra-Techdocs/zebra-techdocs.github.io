@@ -1112,6 +1112,7 @@ function populateDropdown (ddl_ver, ddl_doc) {
         case '/identityguardian/3-1':
         case '/identityguardian/3-3':
         case '/identityguardian/3-4':
+        case '/identityguardian/3-5':
             ddl_doc.options.length = 0;
             for (i=0; i < ig_1_3_text.length; i++) {
                 createOption(ddl_doc, ig_1_3_text[i], ig_1_3_val[i]);
