@@ -267,7 +267,13 @@
 <p>Workflow Input consists of:</p>
 
 <ul>
+<<<<<<< HEAD
 <li><strong><a href="#freeformocr">Free-Form OCR</a> -</strong> recognize text within a captured image and extract the text in digital form. During image capture, the frame can be resized to ensure the target lies within the frame.</li>
+=======
+<li><strong><a href="#freeformocr">Free-Form OCR</a> -</strong> recognizes text within a captured image and extracts the text in digital form. During image capture, the frame can be resized to ensure the target lies within the frame.</li>
+
+<li><strong><a href="#picklistocr">Picklist + OCR</a> -</strong> enables the capture of text in a single alphanumeric word or barcode from the image using picklist mode based on OCR rules.</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li><strong><a href="#ocrwedge">OCR Wedge</a> -</strong> allows for the automatic recognition and capture of text in specific use cases and its conversion into digital data for delivery to any application. The specific use cases are: license plates, vehicle identification numbers (VIN), tire identification numbers (TIN), shipping container IDs, utility meters and identification documents, where OCR can extract specific information from drivers licenses and identification cards.</li>
 
@@ -276,7 +282,11 @@
 
 <p>Use <a href="../../api/setconfig/#workflowinputparameters">SetConfig</a> to programmatically configure Workflow Input parameters in the DataWedge profile.</p>
 
+<<<<<<< HEAD
 <p>To capture data and images from Workflow Input (Free-From OCR, OCR Wedge, or Image Capture) into your app, see <a href="../../programmers-guides/workflow-input">Workflow Input Programmer's Guide</a>.</p>
+=======
+<p>For developers, to capture data and images from Workflow Input (Free-From OCR, Picklist + OCR, OCR Wedge, or Image Capture) see <a href="../../programmers-guides/workflow-input">Workflow Input Programmer's Guide</a>.</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p><strong>Note: License required message appears after device reboot or factory reset.</strong> If any Workflow Input options are toggled or accessed via the DataWedge UI after a device reboot or factory reset, a "License required" message may appear. This occurs if the Mobility DNA OCR Wedge license initialization process has not completed after the reboot or reset. This is resolved after some time elapses for the license initialization process to complete.</p>
 
@@ -289,10 +299,19 @@
 
 <li>Scanning framework 32.0.3.6 or higher (<a href="../../about/#whichversionisinstalled">find the version</a>)</li>
 
+<<<<<<< HEAD
 <li>Zebra mobile computer on SD660 platform</li>
 
 <li>Android 11 or higher</li>
 
+=======
+<li>Zebra mobile computer on SD660 platform, see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices</a></li>
+
+<li>Android 11 or higher</li>
+
+<li>Free-Form OCR and Picklist+OCR require a <a href="/licensing/about/">Mobility DNA Enterprise license</a> for Zebra Professional-series devices</li>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 <li>For OCR Wedge offerings:
 
 
@@ -326,7 +345,11 @@
 
 <h2 id="freeformocr" class="anchor"><a class="heading-anchor" href="#freeformocr"><span></span></a>Free-Form OCR</h2>
 
+<<<<<<< HEAD
 <p>Process documents or labels quicker and capture data with higher accuracy with <strong>Free-Form OCR.</strong> Free-Form OCR, powered by Google ML Kit, automatically captures data by recognizing text within a captured image and extracting the text in digital form. During camera capture, the frame for the Region of Interest (ROI) is visible in the preview screen, allowing the user to adjust the frame to enclose the target text prior to data capture. Free-Form OCR segments captured text into 3 components:</p>
+=======
+<p>Process documents or labels quicker and capture data with higher accuracy with <strong>Free-Form OCR.</strong> Free-Form OCR, powered by Google ML Kit using <a href="https://developers.google.com/ml-kit/vision/text-recognition/v2">Text Recognition v2 (Beta)</a>, automatically captures data by recognizing text within a captured image and extracting the text in digital form. During camera capture, the frame for the Region of Interest (ROI) is visible in the preview screen, allowing the user to adjust the frame to enclose the target text prior to data capture. Free-Form OCR segments captured text into 3 components:</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <ul>
 <li><strong>Block -</strong> a contiguous set of text lines, such as a paragraph or column </li>
@@ -349,7 +372,11 @@
 <p>Free-Form OCR parameters:</p>
 
 <ul>
+<<<<<<< HEAD
 <li><strong>Input Source -</strong> Specify the input source to capture data; only camera is supported for OCR.</li>
+=======
+<li><strong>Input Source -</strong> Specify the input source to capture data: Imager or Camera.</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li><strong>Session Timeout -</strong> Specify the timeout period. Integer range: 0 – 60000 (increments of 500), default: 15000.</li>
 
@@ -357,7 +384,11 @@
 
 
 <ul>
+<<<<<<< HEAD
 <li>Latin (Default)</li>
+=======
+<li>Latin (default)</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li>Latin and Chinese</li>
 
@@ -429,6 +460,516 @@
 
 <hr>
 
+<<<<<<< HEAD
+=======
+<h2 id="picklistocr" class="anchor"><a class="heading-anchor" href="#picklistocr"><span></span></a>Picklist + OCR</h2>
+
+<p><strong>Picklist + OCR</strong> captures a barcode or text (in the form of a single alphanumeric word or element) from the image. This feature proves beneficial as it enables users to employ the camera or imager to capture either barcodes or text seamlessly within a unified workflow, eliminating the need for switching between barcode and OCR functionalities. It supports the recognition of "words" based on OCR data rules with constraints and configuration of the OCR confidence level. An element is a contiguous set of alphanumeric characters ("word") on the same axis in most Latin languages or a character in others.</p>
+
+<p>If using <a href="../../output/keystroke">Keystroke Output</a> to output data scanned from <strong>Picklist+OCR,</strong> Zebra recommends to send a pause (approximately 200 ms) using <a href="../../process/adf/">Advanced Data Formatting</a> rules before sending the scanned data.</p>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/gKzfGrefGCI?si=F6Lu46bVA2O0TOZ3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+
+<p><em>Video demonstration of data capture using Picklist+OCR</em></p>
+
+<h3 id="configuration-1" class="anchor"><a class="heading-anchor" href="#configuration-1"><span></span></a>Configuration</h3>
+
+<p>Picklist + OCR parameters:</p>
+
+<ul>
+<li><strong>Input Source -</strong> Specify the input source to capture data: Imager or Camera. Default: Imager</li>
+
+<li><strong>Session Timeout -</strong> Specify the timeout period. Integer range: 0 – 60000 (increments of 500), default: 15000.</li>
+
+<li><strong>Illumination -</strong> Turn on/off illumination during the scanning session. Default values are “on” for Imager and “off” for Camera.</li>
+
+<li><strong>Script-</strong> Specify the script:
+
+
+<ul>
+<li>Latin (default)</li>
+
+<li>Latin and Chinese</li>
+
+<li>Latin and Japanese</li>
+
+<li>Latin and Korean</li>
+
+<li>Latin and Devanagari</li></ul>
+</li>
+
+<li><strong>Report OCR Data Rules -</strong> Specify the conditions and actions to decode the selected element (word). Available options:
+
+
+<ul>
+<li><strong>Conditions -</strong> Define the conditions in which the rule should be applied:
+
+
+<ul>
+<li><strong>Identifier:</strong>
+
+
+<ul>
+<li><strong>Min Length -</strong> Specify the minimum length of the word to be returned.</li>
+
+<li><strong>Max Length -</strong> Specify the maximum length of the word to be returned.</li>
+
+<li><strong>Starts With -</strong> The word must begin with the specified characters.</li>
+
+<li><strong>Contains –</strong> The word must contain the specified characters.</li>
+
+<li><strong>Ignore Case Sensitivity -</strong> If enabled, the captured word is not case-sensitive and does not need to match the letter case of the word in the <strong>Contains</strong> field. If disabled, the captured word is case-sensitive, and the letter case must match the characters in the <strong>Contains</strong> field.</li></ul>
+</li></ul>
+</li>
+
+<li><strong>Actions -</strong> Define the action to take when the condition is met:
+
+
+<ul>
+<li><strong>Report –</strong> Return the captured word based on the <strong>Conditions</strong> specified.</li></ul>
+</li></ul>
+</li>
+
+<li><strong>Report Barcode Data Rules -</strong> Specify the conditions and actions to decode the selected element (barcode). Available options:
+
+
+<ul>
+<li><strong>Conditions -</strong> Define the conditions in which the rule should be applied:
+
+
+<ul>
+<li><strong>Identifier:</strong>
+
+
+<ul>
+<li><strong>Min Length -</strong> Specify the minimum length of the barcode to be returned.</li>
+
+<li><strong>Max Length -</strong> Specify the maximum length of the barcode to be returned.</li>
+
+<li><strong>Starts With -</strong> Specify the characters with which the barcode must begin.</li>
+
+<li><strong>Contains –</strong> The barcode must contain the specified characters.</li>
+
+<li><strong>Ignore Case Sensitivity -</strong> If enabled, the captured barcode is not case-sensitive and does not need to match the letter case of the word in the <strong>Contains</strong> field. If disabled, the captured word is case-sensitive, and the letter case must match the characters in the <strong>Contains</strong> field.</li></ul>
+</li>
+
+<li><strong>Report –</strong> Return the captured barcode based on the <strong>Conditions</strong> specified.</li></ul>
+</li></ul>
+</li>
+
+<li><strong>Picklist Mode -</strong> Select the data type to be scanned in picklist mode:
+
+
+<ul>
+<li><strong>OCR or Barcode</strong> (default)</li>
+
+<li><strong>OCR Only</strong></li>
+
+<li><strong>Barcode Only</strong></li></ul>
+</li>
+
+<li><strong>Text Structure -</strong> Select the data structure of the text.
+
+
+<ul>
+<li><strong>Single Word</strong></li>
+
+<li><strong>Single Line</strong> (default)</li></ul>
+</li>
+
+<li><strong>Output Image (OCR Only) -</strong> Specify the output image mode: 
+
+
+<ul>
+<li><strong>Disable -</strong> No image is output.</li>
+
+<li><strong>Cropped (default) -</strong> The cropped image is returned only when the word is decoded. When the barcode is decoded, there is no image returned.</li></ul>
+</li>
+
+<li><strong>OCR Confidence –</strong> Specify the minimum confidence required to return the word decoded using OCR. Integer range: 0 - 100, default: 75.</li>
+
+<li><strong>Viewfinder –</strong> Specify whether preview to be enabled / disabled. This parameter is shown only when input source is set to Imager. For Camera, preview is always shown.</li>
+
+<li><strong>Feedback Parameters:</strong> 
+
+
+<ul>
+<li><strong>Decode Audio Feedback -</strong> Select from the list an audio tone to play for a successful decode.</li>
+
+<li><strong>Decode Haptic Feedback -</strong> Enable/disable the device to vibrate for a successful decode.</li>
+
+<li><strong>Decode LED Notification -</strong> When enabled, causes the Green LED to flash to indicate a successful decode.</li>
+
+<li><strong>Beep Volume Channel -</strong> Select the volume setting to be used when playing the Decode Audio Feedback:</li>
+
+<li><strong>Ringer -</strong> Uses Ringer volume setting for audio feedback</li>
+
+<li><strong>Music and Media -</strong> Uses Music and Media volume setting for audio feedback</li>
+
+<li><strong>Alarms -</strong> Uses the Alarms volume setting for audio feedback</li>
+
+<li><strong>Notification -</strong> Uses Notification volume setting for audio feedback (default)</li></ul>
+</li>
+
+<li><strong>Decoders –</strong> Enable/disable decoders and configure specific decoder parameters.</li>
+</ul>
+
+<p>Enabled decoders by default:</p>
+
+<table class="facelift" style="width:30%" border="1" padding="5px">
+  <tbody><tr bgcolor="#dce8ef">        
+        <th style="text-align:center">Symbology</th>
+        <th style="text-align:center; width:10%">Enabled</th>
+        <th style="text-align:center; width:10%">Disabled</th>        
+    </tr>
+    <tr>
+        <td>Australian Postal</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>AZTEC</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>Canadian Postal</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Chinese 2 of 5</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Codabar</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Code 11</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Code 128</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>Code 39</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>Code 93</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Composite AB</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Composite C</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Discrete 2 of 5</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Data Matrix</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>DotCode</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>Dutch Postal</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>EAN 128</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>EAN 13</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>EAN 8</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>Finnish Postal 4S</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>Grid Matrix</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>GS1 Databar</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>GS1 Databar Eexpanded</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>GS1 Databar Limited</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>GS1 Datamatrix</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>GS1 QRCode</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>Han Xin</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>Interleaved 2OF5</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>ISBT 128</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>Japanese Postal</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>Korean 3OF5</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Mailmark</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Matrix 2OF5</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>Maxicode</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>   
+    <tr>
+        <td>Micro QR</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>MicroPDF</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>   
+    <tr>
+        <td>MSI</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>PDF 417</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>QR Code</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>Signature</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>TLC 39</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>Trioptic 39</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>UK Postal</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>UPCA</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>UPCE0</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>UPCE1</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>US Planet</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>US Postnet</td>
+        <td align="center">x</td>
+        <td align="center"></td>        
+    </tr>
+    <tr>
+        <td>US4State</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr>
+    <tr>
+        <td>US4state FICS</td>
+        <td align="center"></td>
+        <td align="center">x</td>        
+    </tr> 
+</tbody></table>
+
+<p><br></p>
+
+<p>To create a Report OCR Data Rule:</p>
+
+<ol>
+<li><p>Enable <strong>Workflow Input</strong> and <strong>Picklist + OCR.</strong></p>
+
+<table>
+<tbody><tr>        
+    <td>
+        <img alt="" style="height:350px" src="workflow-input-new.png">     
+    </td>
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+    <td>
+        <img alt="" style="height:350px" src="picklist-ocr.png">     
+    </td>
+</tr>
+</tbody></table></li>
+
+<li><p>Tap on the ellipsis (...) next to <strong>Picklist + OCR</strong> then tap <strong>Report OCR Data Rules.</strong>
+<img alt="" style="height:350px" src="report-ocr-data-rules-selected.png"> </p></li>
+
+<li><p>Tap on the menu icon in the top right and tap <strong>New Rule.</strong>
+<img alt="" style="height:350px" src="new-rule-menu.png"> </p></li>
+
+<li><p>Enter a name for the new rule and tap OK to create the new rule.
+</p><br><table>
+<tbody><tr> 
+    <td>
+        <img alt="" style="height:350px" src="new-rule.png"> <br>
+    </td>
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+    <td>
+        <img alt="" style="height:350px" src="sample-rule.png"> <br>
+    </td>
+</tr>
+</tbody></table><p></p></li>
+
+<li><p>Tap on the new rule created to open its options.
+<img alt="" style="height:350px" src="sample-rule-options.png"> </p></li>
+
+<li><p>Tap <strong>Conditions</strong> to specify the conditions for the rule to take into effect, then tap <strong>Identifier.</strong>
+<img alt="" style="height:350px" src="identifier.png"> </p></li>
+
+<li><p>Configure the appropriate settings as desired:
+<img alt="" style="height:350px" src="identifier-options.png"> </p></li>
+
+<li><p>Tap back until the screen appears displaying the rule.
+<img alt="" style="height:350px" src="sample-rule.png"></p></li>
+
+<li><p>Tap the rule to open its options, then tap <strong>Actions.</strong>
+<img alt="" style="height:350px" src="actions.png"></p></li>
+
+<li><p>Tap on the menu icon in the top right and tap <strong>New Action.</strong>
+<img alt="" style="height:350px" src="new-action.png"></p></li>
+
+<li><p>Tap <strong>Report</strong> to decode the barcodes based on the <strong>Conditions</strong> specified.
+<img alt="" style="height:350px" src="report.png"></p></li>
+
+<li><p>The Report action is listed.
+<img alt="" style="height:350px" src="report-action.png"></p></li>
+</ol>
+
+<p><br></p>
+
+<p>To configure the other Picklist + OCR parameters:</p>
+
+<ol>
+<li>In the DataWedge profile, enable <strong>Workflow Input</strong> and <strong>Picklist + OCR</strong> under <strong>OCR.</strong>
+<br><table>
+<tbody><tr> 
+    <td>
+        <img alt="" style="height:350px" src="workflow-input-new.png"> <br>
+    </td>
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+    <td>
+        <img alt="" style="height:350px" src="picklist-ocr.png"> <br>
+    </td>
+</tr>
+</tbody></table></li>
+
+<li>Tap the ellipsis (...) next to <strong>Picklist + OCR</strong> to open its parameters. Configure the parameters as desired.
+<br><table>
+<tbody><tr> 
+    <td>
+        <img alt="" style="height:350px" src="picklist-ocr-options.png"> <br>
+    </td>
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </td>
+    <td>
+        <img alt="" style="height:350px" src="picklist-ocr-options-2.png"> <br>
+    </td>
+</tr>
+</tbody></table></li>
+
+<li>Tap on <strong>Feedback Parameters.</strong> Configure the parameters as desired.
+<img alt="" style="height:350px" src="feedback.png"> </li>
+</ol>
+
+<hr>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 <h2 id="ocrwedge" class="anchor"><a class="heading-anchor" href="#ocrwedge"><span></span></a>OCR Wedge</h2>
 
 <p><strong>OCR Wedge</strong> uses machine learning to enable fine-tuned, use-case specific models to extract data in real-time via the Zebra Android device camera without the need for a data connection. Supported configurations:</p>
@@ -532,7 +1073,11 @@
 
 <p><br></p>
 
+<<<<<<< HEAD
 <h4 id="configuration-1" class="anchor"><a class="heading-anchor" href="#configuration-1"><span></span></a>Configuration</h4>
+=======
+<h4 id="configuration-2" class="anchor"><a class="heading-anchor" href="#configuration-2"><span></span></a>Configuration</h4>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>License Plate parameters:</p>
 
@@ -627,7 +1172,11 @@ default: 10000.</li>
     <tbody><tr>
         <td><img style="height:200px" src="driver-license-usa.jpg"></td>
         <td>&nbsp;&nbsp;</td>
+<<<<<<< HEAD
         <td><img style="height:200px" src="driver-license-norway.png"></td>
+=======
+        <td><img style="height:200px" src="driver-license-norway.jpg"></td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     </tr>
     <tr>
         <td><i>Sample driver license from US (Pennsylvania) and Norway</i></td>
@@ -661,7 +1210,11 @@ Performance and behavior considerations:</p>
 
 <p><br></p>
 
+<<<<<<< HEAD
 <h4 id="configuration-2" class="anchor"><a class="heading-anchor" href="#configuration-2"><span></span></a>Configuration</h4>
+=======
+<h4 id="configuration-3" class="anchor"><a class="heading-anchor" href="#configuration-3"><span></span></a>Configuration</h4>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>Identification Document parameters:</p>
 
@@ -708,7 +1261,11 @@ default: 10000.</li>
 
 <ol>
 <li>In the DataWedge profile, enable <strong>Workflow Input</strong> and <strong>Identification Documents</strong> under <strong>OCR Wedge.</strong> Note: A <strong>Identification Documents OCR Wedge</strong> license is required.
+<<<<<<< HEAD
 <img style="height:400px" src="id-doc.png"></li>
+=======
+<img style="height:400px" src="id-doc.jpg"></li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li>Tap the menu icon next to <strong>Identification Documents</strong> to open <strong>Identification Document</strong> parameters.
 <img style="height:350px" src="id-doc-params.png"></li>
@@ -727,10 +1284,17 @@ default: 10000.</li>
 
 <h3 id="vehicleidentificationnumbervin" class="anchor"><a class="heading-anchor" href="#vehicleidentificationnumbervin"><span></span></a>Vehicle Identification Number (VIN)</h3>
 
+<<<<<<< HEAD
 <p>Vehicle identification number (VIN) OCR Wedge offers automatic recognition of ISO-compliant ISO3779 VINs from automobile windshields or paper documents with the following characteristics:</p>
 
 <ul>
 <li>Consists of 17 characters (digits and capital letters)</li>
+=======
+<p>Vehicle identification number (VIN) OCR Wedge offers automatic recognition of ISO 3779 compliant VINs from automobile windshields or paper documents with the following characteristics:</p>
+
+<ul>
+<li>Consists of 17 alphanumeric characters (only uppercase alpha characters), except for letters: I, O, Q</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li>Horizontal or vertical format</li>
 </ul>
@@ -763,7 +1327,11 @@ Performance and behavior considerations:</p>
 
 <p><br></p>
 
+<<<<<<< HEAD
 <h4 id="configuration-3" class="anchor"><a class="heading-anchor" href="#configuration-3"><span></span></a>Configuration</h4>
+=======
+<h4 id="configuration-4" class="anchor"><a class="heading-anchor" href="#configuration-4"><span></span></a>Configuration</h4>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>Vehicle Identification Number parameters:</p>
 
@@ -903,7 +1471,11 @@ Tire Identification Number (TIN) OCR Wedge recognizes the TIN located on the ins
 
 <p><br></p>
 
+<<<<<<< HEAD
 <h4 id="configuration-4" class="anchor"><a class="heading-anchor" href="#configuration-4"><span></span></a>Configuration</h4>
+=======
+<h4 id="configuration-5" class="anchor"><a class="heading-anchor" href="#configuration-5"><span></span></a>Configuration</h4>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>Tire Identification Number parameters:</p>
 
@@ -1013,7 +1585,11 @@ default: 10000.</li>
 
 <p><em>Video demonstrating how to capture a shipping container ID</em></p>
 
+<<<<<<< HEAD
 <h4 id="configuration-5" class="anchor"><a class="heading-anchor" href="#configuration-5"><span></span></a>Configuration</h4>
+=======
+<h4 id="configuration-6" class="anchor"><a class="heading-anchor" href="#configuration-6"><span></span></a>Configuration</h4>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>Shipping container ID parameters:</p>
 
@@ -1096,7 +1672,11 @@ default: 10000.</li>
 
 <p>Meter OCR Wedge supports the automatic recognition of most analog, dial, and digital meter readings. <br>
 Read utility meters, such as gas, electricity, or water meters, while automatically detecting half-digits, decimal points and changing values (in digital meters).
+<<<<<<< HEAD
 <img style="height:200px" src="field-service-meter.png"></p>
+=======
+<img style="height:200px" src="field-service-meter.jpg"></p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p><em>Field service meter reading</em></p>
 
@@ -1173,7 +1753,11 @@ Read utility meters, such as gas, electricity, or water meters, while automatica
 
 <p><br></p>
 
+<<<<<<< HEAD
 <h4 id="configuration-6" class="anchor"><a class="heading-anchor" href="#configuration-6"><span></span></a>Configuration</h4>
+=======
+<h4 id="configuration-7" class="anchor"><a class="heading-anchor" href="#configuration-7"><span></span></a>Configuration</h4>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>Meter reading parameters:</p>
 
@@ -1276,7 +1860,11 @@ Read utility meters, such as gas, electricity, or water meters, while automatica
 <li>If <strong>Decode and Highlight Barcodes</strong> option is enabled, it returns the image and decodes the barcodes that were highlighted.</li>
 </ol>
 
+<<<<<<< HEAD
 <h4 id="configuration-7" class="anchor"><a class="heading-anchor" href="#configuration-7"><span></span></a>Configuration</h4>
+=======
+<h4 id="configuration-8" class="anchor"><a class="heading-anchor" href="#configuration-8"><span></span></a>Configuration</h4>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>Free-Form Image Capture parameters:</p>
 
@@ -1295,7 +1883,12 @@ Read utility meters, such as gas, electricity, or water meters, while automatica
 
 <li><strong>Highlight -</strong> only highlight barcodes</li>
 
+<<<<<<< HEAD
 <li><strong>Decode and Highlight -</strong> decode and highlight barcodes</li></ul>
+=======
+<li><strong>Decode and Highlight -</strong> decode and highlight barcodes
+<br><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i>  <b>NOTE:</b> Two decoder types do not support highlight barcode:<br><b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• Postal codes</b> (Australian Postal, Canadian Postal, Dutch Postal, Finnish Postal 4S, Japanese Postal, Mailmark, UK Postal, US Planet, US Postnet, US4state, US4state FICS)<br><b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• Composite codes</b> (Composite AB, Composite C, TLC 39)</li></ul>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </li>
 
 <li><strong>Feedback Parameters:</strong>
@@ -1354,7 +1947,11 @@ Read utility meters, such as gas, electricity, or water meters, while automatica
 
 <p><em>Video demonstrating document capture</em></p>
 
+<<<<<<< HEAD
 <h4 id="configuration-8" class="anchor"><a class="heading-anchor" href="#configuration-8"><span></span></a>Configuration</h4>
+=======
+<h4 id="configuration-9" class="anchor"><a class="heading-anchor" href="#configuration-9"><span></span></a>Configuration</h4>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>Document Capture parameters:</p>
 
@@ -1483,7 +2080,11 @@ Read utility meters, such as gas, electricity, or water meters, while automatica
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
+<<<<<<< HEAD
                         ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2023 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+=======
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2024 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                     </div>
                     <div class="col-sm-2">
                         <!--

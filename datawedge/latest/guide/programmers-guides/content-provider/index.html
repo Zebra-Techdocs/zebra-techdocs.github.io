@@ -68,7 +68,11 @@
                         <li class="navbar-text pull-left"><strong><a href="/">TechDocs Home</a></strong></li>
                         <p class="navbar-text">
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                         </p>
 
                     </ul>
@@ -79,42 +83,74 @@
 
 
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/about">
+=======
+                            <a href="/datawedge/15-0/guide/about">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     About
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/gettingstarted">
+=======
+                            <a href="/datawedge/15-0/guide/gettingstarted">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Get Started
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/profiles">
+=======
+                            <a href="/datawedge/15-0/guide/profiles">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Profiles
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/programmers-guides">
+=======
+                            <a href="/datawedge/15-0/guide/programmers-guides">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Guides
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/matrix">
+=======
+                            <a href="/datawedge/15-0/guide/matrix">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Feature Matrix
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/api">
+=======
+                            <a href="/datawedge/15-0/guide/api">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     APIs
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/samples">
+=======
+                            <a href="/datawedge/15-0/guide/samples">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Samples
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/faq">
+=======
+                            <a href="/datawedge/15-0/guide/faq">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     FAQ
                             </a>
                         </li>
@@ -124,7 +160,11 @@
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/search">
+=======
+                            <a href="/datawedge/15-0/search">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -247,7 +287,11 @@
                                     <h1 id="content-provider-programmers-guide" class="anchor"><a class="heading-anchor" href="#content-provider-programmers-guide"><span></span></a>Content Provider Programmer's Guide</h1>
                                     <p>
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     </p>
                                 </div>
                             </section>                    
@@ -264,7 +308,36 @@
 
 <p><strong>Use content providers</strong> option allows applications to leverage DataWedge's content provider to retrieve scanned data from files larger than 500 KB, such as images, primarily with Decoder Signature and NextGen SimulScan. A <em>content provider</em> is an Android app component that encapsulates data to share between apps.</p>
 
-<p>DataWedge's content provider only sends 768 KB (786,432 bytes) of raw data at once through Android's <code>ContentProvider</code> class object. If the scanned data exceeds this limit, the remaining data is sent in a subsequent <code>ContentProvider</code> object, whose URI is included in the first <code>ContentProvider</code>, with the same size limit. The URI is a string used to query a content provider to retrieve the data, containing the provider and path. This process in breaking down the <code>ContentProvider</code> into separate parts repeats until the actual file size is reached for the raw scanned data. The client application then needs to concatenate the raw data from all <code>ContentProviders</code> to reconstruct the final full raw data object in byte[] form.</p>
+<p><strong>Notes:</strong></p>
+
+<ul>
+<li>If any application is specified under <strong>Component Information</strong> in the <a href="../../output/intent/">Intent Output</a>, only the application(s) specified can query the DataWedge content provider.</li>
+
+<li><strong>DataWedge's content provider only sends 768 KB (786,432 bytes) of raw data</strong> at once through Android's <code>ContentProvider</code> class object. If the scanned data exceeds this limit, the remaining data is sent in a subsequent <code>ContentProvider</code> object, whose URI is included in the first <code>ContentProvider</code>, with the same size limit. The URI is a string used to query a content provider to retrieve the data, containing the provider and path. This process in breaking down the <code>ContentProvider</code> into separate parts repeats until the actual file size is reached for the raw scanned data. The client application then needs to concatenate the raw data from all <code>ContentProviders</code> to reconstruct the final full raw data object in byte[] form.</li>
+</ul>
+
+<hr>
+
+<h2 id="requirements" class="anchor"><a class="heading-anchor" href="#requirements"><span></span></a>Requirements</h2>
+
+<ul>
+<li>DataWedge version 8.0 or higher (<a href="../../about/#whichversionisinstalled">find the version</a>)</li>
+
+<li>Built-in camera on mobile computer</li>
+
+<li>For <a href="/licensing/about/#zebraprofessionalseriesdevices">Zebra Professional Series devices</a>, such as TC21 and TC26, a <a href="/licensing">Mobility DNA Enterprise license</a> is required.</li>
+</ul>
+
+<h3 id="packagevisibility" class="anchor"><a class="heading-anchor" href="#packagevisibility"><span></span></a>Package Visibility</h3>
+
+<p><strong>IMPORTANT:</strong> Due to package visibility restrictions imposed by Android 11 (API 30), DataWedge apps targeting Android 11 or later must include the following <code>&lt;queries&gt;</code> element in the AndroidManifest.xml file:</p>
+
+<pre class="prettyprint"><code>    &lt;queries&gt;
+        &lt;package android:name="com.symbol.datawedge" /&gt;
+    &lt;/queries&gt;
+</code></pre>
+
+<hr>
 
 <hr>
 
@@ -775,7 +848,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2024 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <div class="col-sm-2">
                         <!--

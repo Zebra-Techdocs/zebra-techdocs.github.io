@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="intent-profile-feature-reference" class="anchor"><a class="heading-anchor" href="#intent-profile-feature-reference"><span></span></a>Intent Profile Feature Reference</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -263,9 +264,9 @@
 <p>In order to get Barcode or MSR data in your application, you must create a profile that has both an Input feature and an Output feature:</p>
 
 <ul>
-<li><a href="/emdk-for-android/11-0/guide/profiles/profilebarcode">Barcode</a> / <a href="/emdk-for-android/11-0/guide/profiles/profilemsr">MSR</a> (Input)</li>
+<li><a href="/emdk-for-android/15-2/guide/profiles/profilebarcode">Barcode</a> / <a href="/emdk-for-android/15-2/guide/profiles/profilemsr">MSR</a> (Input)</li>
 
-<li><a href="/emdk-for-android/11-0/guide/profiles/profilekeystroke">Keystroke</a>,<a href="/emdk-for-android/11-0/guide/profiles/profileintent">Intent</a>,<a href="/emdk-for-android/11-0/guide/profiles/profileIP">IP</a> (Output)</li>
+<li><a href="/emdk-for-android/15-2/guide/profiles/profilekeystroke">Keystroke</a>,<a href="/emdk-for-android/15-2/guide/profiles/profileintent">Intent</a>,<a href="/emdk-for-android/15-2/guide/profiles/profileIP">IP</a> (Output)</li>
 </ul>
 
 <p>The <code>Barcode</code> feature in the Profile Manager is responsible for reading data from the device's integrated bar code scanner and supports different types of bar code readers including laser, imager and internal camera. It also contains detailed parameters for scanner behavior as well as individual barcode symbology parameters.</p>
@@ -289,19 +290,20 @@
 <p>For example, if the application manifest contains the following:</p>
 
 <pre class="prettyprint"><code>
-&lt;intent-filter . . . &gt;  
+&lt;intent-filter . . . &gt;
+
       &lt;action android:name="com.symbol.emdksample.RECVR" /&gt;  
       &lt;category android:name="android.intent.category.DEFAULT" /&gt;  
 &lt;/intent-filter&gt;
 </code></pre>
 
-<p>In the Intent Feature Profile configuration, the Intent action must be: </p>
+<p>In the Intent Feature Profile configuration, the Intent action must be:</p>
 
 <pre class="prettyprint"><code>
 com.symbol.emdksample.RECVR
 </code></pre>
 
-<p>and the Intent category must be: </p>
+<p>and the Intent category must be:</p>
 
 <pre class="prettyprint"><code>
 android.intent.category.DEFAULT
@@ -312,9 +314,9 @@ android.intent.category.DEFAULT
 <p>Allows configuration of the Intent Feature for the profile. The Intent Output Feature allows the captured data to be sent to an application in the form of an implicit Intent. Refer to the Android Developer web site for more information, http://developer.android.com.</p>
 
 <ul>
-<li>Name - The name field is used by the EMDK to identify this particular feature parameter set when you want to manage just part of the profile programmatically using the EMDK <a href="/emdk-for-android/11-0/api">ProfileManager</a> API. This can be useful if you have multiple types of the same feature and want to update only one of them without having to update the whole profile. See <a href="/emdk-for-android/11-0/guide/profile-manager">EMDK Profiles Overview</a> for more information.</li>
+<li>Name - The name field is used by the EMDK to identify this particular feature parameter set when you want to manage just part of the profile programmatically using the EMDK <a href="/emdk-for-android/15-2/api">ProfileManager</a> API. This can be useful if you have multiple types of the same feature and want to update only one of them without having to update the whole profile. See <a href="/emdk-for-android/15-2/guide/profile-manager">EMDK Profiles Overview</a> for more information.</li>
 
-<li>Enabled - Enables or disables this feature. </li>
+<li>Enabled - Enables or disables this feature.</li>
 
 <li>Intent action - Enter the Intent Action name (required). The Intent Filter action must match this.</li>
 
@@ -337,7 +339,7 @@ android.intent.category.DEFAULT
 <blockquote>
   <p>Note: Most scanning applications might want the user to be able to decode data and for that decode data to be sent to the <em>current</em> activity but not necessarily displayed. If this is the case, then the activity needs to be marked as ‘singleTop’ in its AndroidManifest.xml file. If your activity is not defined as singleTop, then on every decode, the system will create another copy of your Activity and send the decode data to this second copy.</p>
   
-  <p><strong>Note</strong>: As of EMDK 6.8, DataWedge can no longer be configured for data capture through Profile Manager. Zebra recommends using the <a href="/datawedge/latest/guide/api">DataWedge APIs</a> instead. </p>
+  <p><strong>Note</strong>: As of EMDK 6.8, DataWedge can no longer be configured for data capture through Profile Manager. Zebra recommends using the <a href="/datawedge/latest/guide/api">DataWedge APIs</a> instead.</p>
 </blockquote>
 
 <h2 id="basicdataformatting" class="anchor"><a class="heading-anchor" href="#basicdataformatting"><span></span></a>Basic Data Formatting</h2>
@@ -345,7 +347,7 @@ android.intent.category.DEFAULT
 <p>Allows configuration of any data formatting. When disabled, any data is passed on without modification.</p>
 
 <ul>
-<li>Enabled - Enables or disables Basic Data Formatting. </li>
+<li>Enabled - Enables or disables Basic Data Formatting.</li>
 
 <li>Prefix to data - Add characters to the beginning of the data when sent.</li>
 
@@ -353,11 +355,11 @@ android.intent.category.DEFAULT
 
 <li>Send data - Set to transfer the captured data to the foreground application. Disabling this option prevents the actual data from being transmitted. However, the prefix and suffix strings, if present, are still transmitted even when this option is disabled (default - enabled).</li>
 
-<li>Send as hex - Set to send the data in hexadecimal format. </li>
+<li>Send as hex - Set to send the data in hexadecimal format.</li>
 
-<li>Send TAB key - Set to append a tab character to the end of the processed data. </li>
+<li>Send TAB key - Set to append a tab character to the end of the processed data.</li>
 
-<li>Send ENTER key - Set to append an Enter character to the end of the processed data. </li>
+<li>Send ENTER key - Set to append an Enter character to the end of the processed data.</li>
 </ul>
 
 <h2 id="emdkintentreturnparameters" class="anchor"><a class="heading-anchor" href="#emdkintentreturnparameters"><span></span></a>EMDK Intent Return Parameters</h2>
@@ -438,7 +440,7 @@ track separators are included as configured.</li>
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -456,6 +458,15 @@ track separators are included as configured.</li>
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en"><head>
+
     <meta charset="utf-8">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
@@ -14,7 +15,11 @@
     <title>Providing Data - TechDocs</title>
     <!-- core CSS -->
     <link href="/css/bootstrap.min.css" rel="stylesheet">
+<!--     
     <link href="/css/font-awesome.min.css" rel="stylesheet">
+ -->    
+    <link href="/css/all.css" rel="stylesheet">
+    <link href="/css/v4-shims.css" rel="stylesheet">
     <link href="/css/animate.min.css" rel="stylesheet">
     <link href="/css/owl.carousel.css" rel="stylesheet">
     <link href="/css/owl.transitions.css" rel="stylesheet">
@@ -28,9 +33,20 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -54,7 +70,8 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
-                                            Zebra OEMinfo
+                                            OEMinfo
+                                            9.0.1.894
                         </p>
 
                     </ul>
@@ -200,7 +217,8 @@
                                 <div class="">
                                     <h1 id="providing-data" class="anchor"><a class="heading-anchor" href="#providing-data"><span></span></a>Providing Data</h1>
                                     <p>
-                                            Zebra OEMinfo
+                                            OEMinfo
+                                            9.0.1.894
                                     </p>
                                 </div>
                             </section>                    
@@ -218,8 +236,74 @@
 <p>The Zebra Data Provider Interface (ZDPI) is a mechanism through which device data is published by an app for consumption by other apps. ZDPI is based on the <a href="https://developer.android.com/guide/topics/providers/content-providers">Android content provider framework</a>, a public specification that allows sets of device data to be made available to apps using URI-based queries. </p>
 
 <blockquote>
-  <p><strong>NOTE: Only Zebra apps are authorized to publish data through OEMinfo at this time</strong>. </p>
+  <p><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> <strong>Only Zebra apps are authorized to publish data through OEMinfo at this time</strong>. </p>
 </blockquote>
+
+<!-- 
+4/13/23- REMOVED from "Comsume" guide per eng. This is "partial publishing code"
+
+### More Sample Code
+
+
+        :::java
+        //imports from the library included
+        import com.symbol.dataanalytics.provider_registration.KeyValue;
+        import com.symbol.dataanalytics.provider_registration.RegisterPublishData;
+        import com.symbol.dataanalytics.provider_registration.RegistrationCompleted;
+        import com.symbol.dataanalytics.provider_registration.mapper.ContentValueMapper;
+
+        //Keys required
+        public static final String DEVICE_NAME = "device_name";
+        public static final String DEVICE_MAC_ADDRESS = "device_mac_address";
+        public static final String DEVICE_BATTERY_LEVEL = "device_battery_level";
+        public static final String DEVICE_DETAILS = "device_details";
+
+        public void updateDeviceInfo(){
+
+        List<KeyValue> keyValueList = new ArrayList<>();
+        JSONArray deviceDetailArray = new JSONArray();
+        JSONObject deviceDetail;
+        SharedPreferences settings;
+        BluetoothAdapter bluetoothAdapter = new ;
+
+            if (bluetoothAdapter == null) {
+                bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+            }
+
+            //retrieve all bonded peripherals
+            Set<BluetoothDevice> bondedDevices = bluetoothAdapter.getBondedDevices();
+
+            if(bondedDevices.size() > 0){
+                for (BluetoothDevice device : bondedDevices) {
+                    // Initialize the values and update
+                    deviceDetail = new JSONObject();
+                    settings = getApplicationContext().getSharedPreferences(device.getAddress(), 0);
+                    try {
+                        deviceDetail.put(DEVICE_NAME, device.getName());
+                        deviceDetail.put(DEVICE_MAC_ADDRESS, device.getAddress());
+                        deviceDetail.put(DEVICE_BATTERY_LEVEL,settings.getString(Constants.batteryLevelPercentKey, "0"));
+
+                        //insert individual peripheral data to the JSONArray
+                        deviceDetailArray.put(deviceDetail);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                }
+                //add data to the KeyValueList by converting the JSONArray
+                keyValueList.add(new KeyValue(DEVICE_DETAILS, deviceDetailArray.toString()));
+                //publish the data
+                insertPublisherData(keyValueList, getApplicationContext());
+            } else {
+                //add data to the KeyValueList by converting the JSONArray
+                keyValueList.add(new KeyValue(DEVICE_DETAILS, deviceDetailArray.toString()));
+                //publish the data
+              insertPublisherData(keyValueList, getApplicationContext());
+            }
+        }
+
+ -->
+
+<hr>
 
 <!-- 
 Data publishers and consumers follow the content-provider client model to insert (put) and retrieve (get) data. Together, the OEMinfo Content Provider and Publisher and Consumers apps offer a reliable model to handle sharing of OEM-specific, proprietary, non-proprietary static and semi-static data on Zebra devices. The OEMinfo Content Provider manages access to the central repository using a standard authority.
@@ -287,7 +371,7 @@ _Click image to enlarge; ESC to exit_.
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2020 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -305,6 +389,15 @@ _Click image to enlarge; ESC to exit_.
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

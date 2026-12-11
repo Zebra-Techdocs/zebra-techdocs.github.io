@@ -27,7 +27,18 @@
 
     <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -84,7 +95,12 @@
                         </li>
                         <li>
                             <a href="/rxlogger/7-0/guide/utility">
-                                    Utility
+                                    Log Viewer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://supportcommunity.zebra.com/s/global-search/rxlogger?language=en_US">
+                                    <i class="fa fa-graduation-cap"></i>
                             </a>
                         </li>
                         <li>
@@ -230,13 +246,121 @@
 <h2 id="newinrxlogger7x" class="anchor"><a class="heading-anchor" href="#newinrxlogger7x"><span></span></a>New in RxLogger 7.x</h2>
 
 <ul>
-<li>Usage Stats option from <a href="../modules/#snapshotmodule">Snapshot Module</a> is now disabled by default.</li>
+<li><strong>Usage Stats option from <a href="../modules/#snapshotmodule">Snapshot Module</a> is now disabled by default.</strong></li>
 
-<li>New hardware support based on new Zebra mobile computers released.<!-- See <a href="#devicespecificinformation">Device-Specific Information</a>.--></li>
+<li><strong>New hardware support based on new Zebra mobile computers released.</strong><!-- See <a href="#devicespecificinformation">Device-Specific Information</a>.--></li>
 
-<li>New <a href="../modules/#batterypower">Battery power</a> data available based on device model. </li>
+<li><strong>New <a href="../modules/#batterypower">Battery power</a> data available based on device model.</strong></li>
 
-<li>New <a href="../modules/#snapshotmodule">Memory Info</a> option to capture memory used by system processes.</li>
+<li><strong>New <a href="../modules/#snapshotmodule">Memory Info</a> option to capture memory used by system processes.</strong></li>
+
+<li><strong>New <a href="../settings/#securemode">Secure Mode</a> feature enhances security by restricting external access to RxLogger logs, ensuring secure intent broadcasts, and providing protection for configuration file deployment.</strong></li>
+
+<li><strong>RxLogger v7.0.4.21 introduced support for <a href="../settings/#androidworkprofile">Android Work Profile</a> to ensure user privacy</strong> by keeping corporate data secure and separate from personal applications. This applies only to SD660-platform devices; see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>.</li>
+
+<li>The following enhancements have been made in Android 11 to each corresponding module:
+
+
+<ul>
+<li><strong>The <a href="../modules/#snapshotmodule">Snapshot Module</a> introduced new WWAN options</strong> starting from the following specified minimum versions of RxLogger based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>):
+
+
+<ul>
+<li><strong>SD660:</strong> v7.0.4.11</li>
+
+<li><strong>SM6375:</strong> v7.75.3.22</li>
+
+<li><strong>QC6490:</strong> v7.0.4.13</li></ul>
+</li>
+
+<li><strong>The <a href="../modules/#qxdmmodule">Qxdm Module</a> now includes Default-Lite and Audio filters</strong> starting from the following specified minimum versions of RxLogger based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>):
+
+
+<ul>
+<li><strong>SD660:</strong> v7.0.4.11</li>
+
+<li><strong>SM6375:</strong> v7.75.3.8</li>
+
+<li><strong>QC6490:</strong> v7.0.4.12</li></ul>
+</li>
+
+<li><strong>The <a href="../modules/#logcatmodule">Logcat Module</a> now has a new option to adjust the default logcat buffer size</strong> starting from the following specified minimum versions of RxLogger, based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>):
+
+
+<ul>
+<li><strong>SD660:</strong> v7.0.4.22</li>
+
+<li><strong>SM6375:</strong> v7.75.5.33</li>
+
+<li><strong>QC6490:</strong> v7.0.5.29</li></ul>
+</li>
+
+<li><strong>The new <a href="../modules/#instantloggingmodule">Instant Logging</a> feature enables immediate log capture when needed, providing a valuable tool for diagnosing device and app issues</strong> starting from the following specified minimum versions of RxLogger, based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>):
+
+
+<ul>
+<li><strong>SD660:</strong> v7.0.4.32</li>
+
+<li><strong>SM6375:</strong> v7.75.5.39</li>
+
+<li><strong>QC6490:</strong> v7.0.5.28</li></ul>
+</li></ul>
+</li>
+
+<li><strong>Additional data is now captured in the <a href="../modules/#snapshotmodule">Snapshot Module</a> logs within the CPU Info, Memory Info, and Battery Info.</strong> This includes the execution of the commands <code>cat /proc/stat</code>, <code>cat /proc/meminfo</code> and <code>dumpsys battery</code>.  This was introduced in the following versions of RxLogger on Android 11, based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>): 
+
+
+<ul>
+<li><strong>SD660 -</strong> RxLogger v7.0.4.53</li>
+
+<li><strong>SM6375 -</strong> RxLogger v7.75.5.59</li>
+
+<li><strong>QC6490 -</strong> RxLogger v7.0.5.48</li></ul>
+</li>
+
+<li><strong>Implemented the <a href="../settings/#resettodefault">Reset to Default</a> feature to revert all configurations to their original settings, facilitating recovery from misconfigurations, and added its corresponding <a href="../apis/#resettodefault">API intent</a>.</strong>  This was introduced in the following versions of RxLogger on Android 11, based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>): 
+
+
+<ul>
+<li><strong>SD660 -</strong> RxLogger v7.0.4.46</li>
+
+<li><strong>SM6375 -</strong> RxLogger v7.75.5.52</li>
+
+<li><strong>QC6490 -</strong> RxLogger v7.0.5.41</li></ul>
+</li>
+
+<li><strong>Introduced the <a href="../settings/#deletelogs">Delete Logs</a> option, allowing users to manage storage space by removing specified log types, either log files or backup files, and added its corresponding <a href="../apis/#deletelogs">API intent</a>.</strong> This was introduced in the following versions of RxLogger on Android 11, based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>): 
+
+
+<ul>
+<li><strong>SD660 -</strong> RxLogger v7.0.4.47</li>
+
+<li><strong>SM6375 -</strong> RxLogger v7.75.5.53</li>
+
+<li><strong>QC6490 -</strong> RxLogger v7.0.5.42</li></ul>
+</li>
+
+<li><strong>The new <a href="../settings/#bugreport">Bug Report</a> feature enables the comprehensive collection of logs, stack traces, and diagnostic data to facilitate troubleshooting app or system issues, and includes a corresponding <a href="../apis/#bugreport">API intent</a>.</strong> It offers flexible initiation and secure storage capabilities. This was introduced in the following versions of RxLogger on Android 11, based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>): 
+
+
+<ul>
+<li><strong>SD660 -</strong> RxLogger v7.0.4.48</li>
+
+<li><strong>SM6375 -</strong> RxLogger v7.75.5.54</li>
+
+<li><strong>QC6490 -</strong> RxLogger v7.0.5.43</li></ul>
+</li>
+
+<li><strong>Introduced the ability to capture the "<a href="../modules/#logcatmodule">persist logcat</a>” buffer, which stores more historical data than the standard logcat buffer.</strong> This feature is useful for collecting logs with information from earlier periods (e.g., hours before), surpassing the limitations of standard logcat logs. This was introduced in the following versions of RxLogger on Android 11, based on the platform version (see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>): 
+
+
+<ul>
+<li><strong>SD660 -</strong> RxLogger v7.0.4.54</li>
+
+<li><strong>SM6375 -</strong> RxLogger v7.75.5.60</li>
+
+<li><strong>QC6490 -</strong> RxLogger v7.0.5.49</li></ul>
+</li>
 </ul>
 
 <hr>
@@ -247,6 +371,8 @@
 
 <ul>
 <li>New option to <a href="../settings/#settingsgui">save logs to internal SD card</a> even when an external SD card exists.</li>
+
+<li>New <a href="../settings/#settingsfile">Refresh Config API</a> to update RxLogger with the new configuration settings from <code>config.json</code>.</li>
 
 <li>For <a href="../modules/#qxdmmodule">Qxdm module</a>, added:<br>
 &nbsp;&nbsp;&nbsp;• New <strong>default filter</strong> option for the log filter<br>
@@ -260,14 +386,14 @@
 </ul>
 
 <!--
----
 
 ## Device-Specific Information
 
 The following links provide information on how RxLogger operation or behavior may differ based on device model or chipset:
-* [WS50](../devices/ws50) - RxLogger screens are customized due to screen size limitation. 
-* [Battery power](../modules/#batterypower) data varies by RxLogger version based on the device model's chipset. 
--->
+
+- [WS50](../devices/ws50) - RxLogger screens are customized due to screen size limitation.
+- [Battery power](../modules/#batterypower) data varies by RxLogger version based on the device model's chipset.
+  -->
 
 <hr>
 
@@ -292,6 +418,8 @@ The following links provide information on how RxLogger operation or behavior ma
 <p>RxLogger is collecting data:
 <img alt="" style="height:350px" src="rxlogger_running.jpg">
 <br></p>
+
+<p>The property "persist.sys.dd.autostart" is available for applications to determine the running status of RxLogger. It returns true or false based on whether RxLogger is operational.</p>
 
 <!--   Comment: Removed since does not exist in v6.0 [Jira BSPA-145258]
 ### Unknown
@@ -381,7 +509,7 @@ RxLogger has lost connection to the `diagdaemon`:
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2025 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <!--
                     <div class="col-sm-2">

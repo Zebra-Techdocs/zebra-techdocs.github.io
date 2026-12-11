@@ -344,11 +344,22 @@ i.putExtra("com.symbol.datawedge.api.SET_CONFIG", &lt;mainbundle&gt;);
 <p>The <code>PLUGIN_CONFIG</code> bundle is configured using the following properties:</p>
 
 <ul>
+<<<<<<< HEAD
 <li><strong>RESET_CONFIG</strong> [String]: Optional - applies to an existing Profile with CONFIG_MODE <strong>CREATE_IF_NOT_EXIST</strong>&nbsp;or&nbsp;<strong>UPDATE</strong>. Values:</li>
 
 <li><strong>True (Default) –</strong> Clear any existing configuration and create a new configuration with the specified parameter values</li>
 
 <li><strong>False –</strong> Merge existing configuration with changes from the new configuration - update the existing values and add values not already in the configuration<br></li>
+=======
+<li><strong>RESET_CONFIG</strong> [String]: Optional - applies to an existing Profile with CONFIG_MODE <strong>CREATE_IF_NOT_EXIST</strong>&nbsp;or&nbsp;<strong>UPDATE</strong>. Values:
+
+
+<ul>
+<li><strong>True (Default) –</strong> Clear any existing configuration and create a new configuration with the specified parameter values</li>
+
+<li><strong>False –</strong> Merge existing configuration with changes from the new configuration - update the existing values and add values not already in the configuration<br></li></ul>
+</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li><strong>PLUGIN_NAME</strong> [String]: Name (case-sensitive) of the Plug-in to configure. See tables below for <code>PARAM_LIST</code> values. For DataWedge 6.5 and below, each intent involving a Plug-in requires a separate intent Action:<br>
 
@@ -479,9 +490,21 @@ If set to "false", the configuration will be saved for the individual selected s
 
 <li><strong>BLUETOOTH_RS6000</strong> - RS6000 Bluetooth scanner</li>
 
+<<<<<<< HEAD
 <li><strong>BLUETOOTH_DS2278</strong> - DS2278 Bluetooth scanner</li>
 
 <li><strong>BLUETOOTH_DS3678</strong> - DS3678 Bluetooth scanner</li>
+=======
+<li><strong>BLUETOOTH_DS2278</strong> - DS2278 Bluetooth scanner – does not apply to select devices, see <a href="../../input/barcode/#scannerselection">Scanner Selection</a> </li>
+
+<li><strong>BLUETOOTH_DS3678</strong> - DS3678 Bluetooth scanner – does not apply to select devices, see <a href="../../input/barcode/#scannerselection">Scanner Selection</a> </li>
+
+<li><strong>BLUETOOTH_DS8178</strong> – DS8178 Bluetooth scanner – does not apply to select devices, see <a href="../../input/barcode/#scannerselection">Scanner Selection</a> </li>
+
+<li><strong>BLUETOOTH_LI3678</strong> – LI3678 Bluetooth scanner – does not apply to select devices, see <a href="../../input/barcode/#scannerselection">Scanner Selection</a> </li>
+
+<li><strong>BLUETOOTH_ZEBRA</strong> - generic term for Zebra Bluetooth handheld scanner (such as DS3678, LI3678, DS8178) </li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li><strong>PLUGABLE_SSI</strong> - Serial SSI scanner RS429 (for use with WT6000)</li>
 
@@ -489,7 +512,11 @@ If set to "false", the configuration will be saved for the individual selected s
 
 <li><strong>USB_SSI_DS3608</strong> - DS3608 pluggable USB scanner</li>
 
+<<<<<<< HEAD
 <li><strong>BLUETOOTH_ZEBRA</strong> - Generic Zebra Bluetooth scanner</li>
+=======
+<li><strong>USB_TGCS_MP7000</strong> – MP7000 grocery scanner scale</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li><strong>USB_ZEBRA</strong> - Generic Zebra USB scanner</li>
 </ul>
@@ -994,7 +1021,11 @@ Parameter ID and value for Action:</p>
   </tr>
 
   <tr>
+<<<<<<< HEAD
     <td>cd_mode</td>
+=======
+    <td>lcd_mode</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     <td>0 - Disabled<br>3 - Enabled</td>
   </tr>
 
@@ -1169,6 +1200,13 @@ Parameter ID and value for Action:</p>
     <td>nodecode_time</td>
     <td>Integer from 0 to 180000 in 1000 increments</td>
   </tr>
+<<<<<<< HEAD
+=======
+  <tr>
+    <td>m_bWeightMetric</td>
+    <td>0 – Lb<br>1 - Kg</td>
+  </tr>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </tbody></table>
 
 <p><br></p>
@@ -1484,7 +1522,11 @@ Parameter ID and value for Action:</p>
 
   <tr>
        <td>selected_workflow_name</td>
+<<<<<<< HEAD
     <td>license_plate<br>id_scanning<br>vin_number<br>tin_number<br>container_scanning<br>meter_reading<br>free_form_capture</td>
+=======
+    <td>license_plate<br>id_scanning<br>vin_number<br>tin_number<br>container_scanning<br>meter_reading<br>free_form_capture<br>document_capture<br>picklist_ocr<br>free_form_ocr</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   </tr>
 
   <tr>
@@ -1493,6 +1535,209 @@ Parameter ID and value for Action:</p>
   </tr>
 </tbody></table>
 
+<<<<<<< HEAD
+=======
+<h3 id="freeformocr" class="anchor"><a class="heading-anchor" href="#freeformocr"><span></span></a>Free-Form OCR</h3>
+
+<table class="facelift" style="width:100%" border="1" padding="5px">
+  <tbody><tr bgcolor="#dce8ef">
+    <th style="width:15%">Parameter Name</th>
+    <th style="width:15%">Parameter ID</th>
+    <th style="width:15%">Module ID</th>
+    <th style="width:25%">Parameter Value<br>(API value - UI value)</th>
+    <th style="width:30%">Description</th>
+  </tr>
+  <tr>
+    <td>Input Source</td>
+    <td>workflow_input_source</td>
+    <td>N/A</td>
+    <td>1 - Imager (default)<br>2 - Camera</td>
+    <td>Specify the input source</td>
+  </tr>
+  <tr>
+    <td>Session Timeout</td>
+    <td>session_timeout</td>
+    <td>MLKitModule</td>
+    <td>Integer range: 0 – 60000 (increments of 500)<br>Default: 15000</td>
+    <td>Specify the timeout period</td>
+  </tr>
+   <tr>
+    <td>Script</td>
+    <td>script</td>
+    <td>MLKitModule</td>
+    <td>0 – Latin (default)<br>1 – Latin and Chinese<br>2 – Latin and Japanese<br>3 – Latin and Korean<br>4 – Latin and Devanagari</td>
+    <td>Specify the script language of the text being read.</td>
+  </tr>
+  <tr>
+    <td>Illumination</td>
+    <td>illumination</td>
+    <td>MLKitModule</td>
+    <td>on - On (default)<br>off - Off</td>
+    <td>Turn on/off illumination during scanning</td>
+  </tr>
+  <tr>
+    <td>Output Image</td>
+    <td>output_image</td>
+    <td>MLKitModule</td>
+    <td>0 – Disable (no image output)<br>1 – Full (output entire image)<br>2 – Cropped (default - crop image to the region of interest, set by the user in the preview screen when capturing data)</td>
+    <td>Specify the output frame of the decoded data</td>
+  </tr>
+  <tr>
+    <td>Zoom</td>
+    <td>zoom (Camera only)</td>
+    <td>CameraModule</td>
+    <td>Integer range: 1 - 8, default: 1</td>
+    <td>Specify the camera preview zoom value</td>
+  </tr>
+  <tr>
+    <td>Decode Audio Feedback</td>
+    <td>decode_audio_feedback_uri</td>
+    <td>FeedbackModule</td>
+    <td>[name of tone retrieved from <a href="../input/workflow/#freeformocr">Decode Audio Feedback</a> in DataWedge UI]</td>
+    <td>Specify an audio tone to play for a successful decode</td>
+  </tr>
+  <tr>
+    <td>Decode Haptic Feedback</td>
+    <td>decode_haptic_feedback</td>
+    <td>FeedbackModule</td>
+    <td>0 – False (default - disable)<br>1 – True (enable)</td>
+    <td>Enable/disable the device to vibrate for a successful decode.<br><br><b>Note:</b> For Android 13 devices, "Touch Feedback" must be enabled in "Vibration &amp; haptics" under device "Settings" in order for "Decode Haptic Feedback" to function.</td>
+  </tr>
+  <tr>
+    <td>Decode LED Notification</td>
+    <td>decoding_led_feedback</td>
+    <td>FeedbackModule</td>
+    <td>0 – False (default - disable)<br>1 – True (enable)</td>
+    <td>When enabled, the green LED flashes to indicate a successful decode</td>
+  </tr>
+  <tr>
+    <td>Beep Volume Channel</td>
+    <td>volume_slider_type</td>
+    <td>FeedbackModule</td>
+    <td>0 – Ringer (Uses Ringer volume setting for audio feedback)<br>1 – Music and Media (Uses Music and Media volume setting for audio feedback)<br>2 – Alarms (Uses the Alarms volume setting for audio feedback)<br>3 – Notification (default - Uses Notification volume setting for audio feedback)</td>
+    <td>Select the volume setting to be used when playing the Decode Audio Feedback.</td>
+  </tr>
+</tbody></table>
+
+<h3 id="picklistocr" class="anchor"><a class="heading-anchor" href="#picklistocr"><span></span></a>Picklist + OCR</h3>
+
+<table class="facelift" style="width:100%" border="1" padding="5px">
+  <tbody><tr bgcolor="#dce8ef">
+    <th style="width:15%">Parameter Name</th>
+    <th style="width:15%">Parameter ID</th>
+    <th style="width:15%">Module ID</th>
+    <th style="width:25%">Parameter Value<br>(API value - UI value)</th>
+    <th style="width:30%">Description</th>
+  </tr>
+  <tr>
+    <td>Input Source</td>
+    <td>workflow_input_source</td>
+    <td>N/A</td>
+    <td>1 - Imager (default)<br>2 - Camera</td>
+    <td>Specify the input source</td>
+  </tr>
+  <tr>
+    <td>Session Timeout</td>
+    <td>session_timeout</td>
+    <td>MlKitExModule</td>
+    <td>Integer range: 0 – 60000 (increments of 500)<br>Default: 15000</td>
+    <td>Specify the timeout period</td>
+  </tr>
+  <tr>
+    <td>Illumination</td>
+    <td>illumination</td>
+    <td>MlKitExModule</td>
+    <td>on - On (default for Imager)<br>off - Off (default for Camera)</td>
+    <td>Turn on/off illumination during scanning</td>
+  </tr>
+  <tr>
+    <td>Output Image (OCR only)</td>
+    <td>output_image</td>
+    <td>MlKitExModule</td>
+    <td>0 – Disable (no image output)<br>2 – Cropped (default - crop image to the region of interest, set by the user in the preview screen when capturing data)</td>
+    <td>Specify the output frame of the image captured from which the data is decoded</td>
+  </tr>
+   <tr>
+    <td>Script</td>
+    <td>script</td>
+    <td>MlKitExModule</td>
+    <td>0 – Latin (default)<br>1 – Latin and Chinese<br>2 – Latin and Japanese<br>3 – Latin and Korean<br>4 – Latin and Devanagari</td>
+    <td>Specify the script language of the text being read.</td>
+  </tr>
+
+  <tr>
+    <td>Report OCR Data Rules</td>
+    <td>report_ocr_data</td>
+    <td>MlKitExModule</td>
+    <td>identifier – Identifier</td>
+    <td>Specify the conditions and actions to report the word decoded using OCR</td>
+  </tr>
+  <tr>
+    <td>Report Barcode Data Rules</td>
+    <td>report_barcode_data</td>
+    <td>BarcodeDecoderModule</td>
+    <td>identifier – Identifier</td>
+    <td>Specify the conditions and actions to report the barcode decoded</td>
+  </tr>
+  <tr>
+    <td>Picklist Mode</td>
+    <td>picklist_mode</td>
+    <td>MlKitExModule</td>
+    <td>0 – OCR or Barcode (Default)<br>1 – OCR Only<br>2 – Barcode Only</td>
+    <td>Specify the data type to be scanned in picklist mode</td>
+  </tr>
+  <tr>
+    <td>Text Structure</td>
+    <td>text_structure</td>
+    <td>MlKitExModule</td>
+    <td>0 – Single Word<br>1 – Single Line (Default)</td>
+    <td>Specify the data structure of the text</td>
+  </tr>
+  <tr>
+    <td>OCR Confidence</td>
+    <td>confidence_level</td>
+    <td>MlKitExModule</td>
+    <td>Integer range: 0 – 100; Default: 75</td>
+    <td>Specify the minimum confidence required to return data decoded using OCR</td>
+  </tr>
+  <tr>
+    <td>Viewfinder</td>
+    <td>viewfinder_enablement</td>
+    <td>AdvancedViewfinderModule</td>
+    <td>1 - On<br>2 - Off</td>
+    <td>Enable/disable the viewfinder</td>
+  </tr>
+  <tr>
+    <td>Decode Audio Feedback</td>
+    <td>decode_audio_feedback_uri</td>
+    <td>FeedbackModule</td>
+    <td>[name of tone retrieved from <a href="../input/workflow/#freeformocr">Decode Audio Feedback</a> in DataWedge UI]</td>
+    <td>Specify an audio tone to play for a successful decode</td>
+  </tr>
+  <tr>
+    <td>Decode Haptic Feedback</td>
+    <td>decode_haptic_feedback</td>
+    <td>FeedbackModule</td>
+    <td>0 – False (default - disable)<br>1 – True (enable)</td>
+    <td>Enable/disable the device to vibrate for a successful decode.</td>
+  </tr>
+  <tr>
+    <td>Decode LED Notification</td>
+    <td>decoding_led_feedback</td>
+    <td>FeedbackModule</td>
+    <td>0 – False (default - disable)<br>1 – True (enable)</td>
+    <td>When enabled, causes the green LED to flash to indicate a successful decode</td>
+  </tr>
+  <tr>
+    <td>Beep Volume Channel</td>
+    <td>volume_slider_type</td>
+    <td>FeedbackModule</td>
+    <td>0 – Ringer (Uses Ringer volume setting for audio feedback)<br>1 – Music and Media (Uses Music and Media volume setting for audio feedback)<br>2 – Alarms (Uses the Alarms volume setting for audio feedback)<br>3 – Notification (default - Uses Notification volume setting for audio feedback)</td>
+    <td>Select the volume setting to be used when playing the Decode Audio Feedback.</td>
+  </tr>
+</tbody></table>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 <h3 id="licenseplate" class="anchor"><a class="heading-anchor" href="#licenseplate"><span></span></a>License Plate</h3>
 
 <table class="facelift" style="width:100%" border="1" padding="5px">
@@ -2057,14 +2302,22 @@ Parameter ID and value for Action:</p>
   </tr>
   <tr>
     <td>Document Highlight Mode</td>
+<<<<<<< HEAD
     <td>document_highlight_mode</td>
+=======
+    <td>highlight_mode</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     <td>BarcodeTrackerModule</td>
     <td>border_only - Border Only (default)<br>fill - Fill</td>
     <td>Specify the document area to highlight</td>
   </tr>
   <tr>
     <td>Document Highlight Color</td>
+<<<<<<< HEAD
     <td>document_highlight_color</td>
+=======
+    <td>highlight_color</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     <td>BarcodeTrackerModule</td>
     <td>Default color code: 1711322368 - #6600B500 </td>
     <td>Select the color to highlight the document through the color selector dialog</td>
@@ -5219,7 +5472,11 @@ this.sendBroadcast(i);
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
+<<<<<<< HEAD
                         ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2023 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+=======
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2024 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                     </div>
                     <div class="col-sm-2">
                         <!--

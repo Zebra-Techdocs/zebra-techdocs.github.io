@@ -76,12 +76,17 @@
                         </li>
                         <li>
                             <a href="/ehs/5-0/guide/settings">
-                                    Advanced Settings
+                                    Settings
                             </a>
                         </li>
                         <li>
                             <a href="/ehs/5-0/guide/features">
-                                    Special Features
+                                    Features
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ehs/5-0/guide/mc">
+                                    Managed Configs
                             </a>
                         </li>
                         <li>
@@ -240,7 +245,7 @@
 
 <p>This guide describes the how to add apps and configure settings using the <code>enterprisehomescreen.xml</code> config file alone (if the setting also can be configured through the GUI, a screenshot is shown). It details the interaction between EHS and the config file, and provides instructions for accessing and customizing the file for a company's specific requirements, and for deploying the settings to device(s). A detailed analysis of the config file follows, with explanations of each of the parameters and examples of how to configure them. </p>
 
-<p><b>Note</b>: Many of the capabilities of EHS also can be accomplished by other means on the device, either programmatically through <a href="../../../../emdk-for-android">EMDK</a> or remotely using <a href="../../../../stagenow">StageNow</a> or a third-party mobile device management (MDM) system (if supported by that MDM system). EHS simply puts these capabilities into a single tool.</p>
+<p><b>Note</b>: Many of the capabilities of EHS also can be accomplished by other means on the device, either programmatically through <a href="/emdk-for-android">EMDK</a> or remotely using <a href="/stagenow">StageNow</a> or a third-party mobile device management (MDM) system (if supported by that MDM system). EHS simply puts these capabilities into a single tool.</p>
 
 <hr>
 
@@ -323,7 +328,7 @@ adb push enterprisehomescreen.xml /enterprise/usr/enterprisehomescreen.xml
 <li>If EHS is in the background, the new settings take effect the next time EHS comes to the foreground.</li>
 </ul>
 
-<h5 id="othernotes" class="anchor"><a class="heading-anchor" href="#othernotes"><span></span></a>Other Notes</h5>
+<h5 id="othernotes" class="anchor"><a class="heading-anchor" href="#othernotes"><span></span></a>Other Notes:</h5>
 
 <ul>
 <li>Config file must be named "<code>enterprisehomescreen.xml</code>" in lower-case letters. </li>
@@ -1145,9 +1150,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1</li>
+<li>1 - Enabled</li>
 
-<li><b>0 (default)</b></li>
+<li><b>0 - Disabled (default)</b></li>
 </ul>
 
 <h4 id="example-10" class="anchor"><a class="heading-anchor" href="#example-10"><span></span></a>Example</h4>
@@ -1168,9 +1173,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1</li>
+<li>1 - Enabled</li>
 
-<li><b>0 (default)</b></li>
+<li><b>0 - Disabled (default)</b></li>
 </ul>
 
 <h4 id="example-11" class="anchor"><a class="heading-anchor" href="#example-11"><span></span></a>Example</h4>
@@ -1191,9 +1196,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1</li>
+<li>1 - Enabled</li>
 
-<li><b>0 (default)</b></li>
+<li><b>0 - Disabled (default)</b></li>
 </ul>
 
 <h4 id="example-12" class="anchor"><a class="heading-anchor" href="#example-12"><span></span></a>Example</h4>
@@ -1272,9 +1277,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1 (stretching enabled)</li>
+<li>1 - Enabled</li>
 
-<li><b>0 (default)</b></li>
+<li><b>0 - Disabled (default)</b></li>
 </ul>
 
 <h4 id="example-14" class="anchor"><a class="heading-anchor" href="#example-14"><span></span></a>Example</h4>
@@ -1295,9 +1300,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1 (sets EHS to run in full screen mode)</li>
+<li>1 - EHS runs in full screen mode</li>
 
-<li><b>0 (default)</b></li>
+<li><b>0 - EHS does NOT run in full screen mode (default)</b></li>
 </ul>
 
 <h4 id="example-15" class="anchor"><a class="heading-anchor" href="#example-15"><span></span></a>Example</h4>
@@ -1322,9 +1327,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1</li>
+<li>1 - Enabled</li>
 
-<li><b>0 (default)</b></li>
+<li><b>0 - Disabled (default)</b></li>
 </ul>
 
 <h4 id="example-16" class="anchor"><a class="heading-anchor" href="#example-16"><span></span></a>Example</h4>
@@ -1343,7 +1348,7 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <b>Possible values</b>:
 
 * 1
-* <b>0 (default)</b>
+* <b>0 - (default)</b>
 
 #### Example
 
@@ -1360,9 +1365,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1 (allow pinned shortcuts)</li>
+<li>1 - Allow pinned shortcuts</li>
 
-<li><b>0 (default, block pinned shortcuts)</b> </li>
+<li><b>0 - Block pinned shortcuts (default)</b> </li>
 </ul>
 
 <h4 id="example-17" class="anchor"><a class="heading-anchor" href="#example-17"><span></span></a>Example</h4>
@@ -1381,9 +1386,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1</li>
+<li>1 - Reboot</li>
 
-<li><b>0 (default, do not reboot)</b></li>
+<li><b>0 - Do not reboot (default)</b></li>
 </ul>
 
 <h4 id="example-18" class="anchor"><a class="heading-anchor" href="#example-18"><span></span></a>Example</h4>
@@ -1445,9 +1450,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li><b>1 (default)</b></li>
+<li><b>1 - Disabled (default)</b></li>
 
-<li>0 </li>
+<li>0 - Camera enabled on Keyguard </li>
 </ul>
 
 <h4 id="example-19" class="anchor"><a class="heading-anchor" href="#example-19"><span></span></a>Example</h4>
@@ -1491,9 +1496,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li><b>1 (default)</b></li>
+<li><b>1 - Disabled (default)</b></li>
 
-<li>0 </li>
+<li>0 - Enabled</li>
 </ul>
 
 <h4 id="example-20" class="anchor"><a class="heading-anchor" href="#example-20"><span></span></a>Example</h4>
@@ -1512,9 +1517,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li><b>1 (default)</b></li>
+<li><b>1 - Disabled (default)</b></li>
 
-<li>0 </li>
+<li>0 - Enabled</li>
 </ul>
 
 <h4 id="example-21" class="anchor"><a class="heading-anchor" href="#example-21"><span></span></a>Example</h4>
@@ -1529,28 +1534,41 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p>Controls whether full or limited settings are available when the device is in Admin or User Mode. A setting of 1 (default) or if left unspecified limits user access to Display and Sound settings and the "About phone" panel. <b>A setting of 0 permits user access to all device settings</b>. </p>
 
 <blockquote>
-  <p><strong>IMPORTANT</strong>: See NOTES section below.  </p>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>See important NOTES section, below</strong>. </p>
 </blockquote>
-
-<p><img alt="" style="height:350px" src="settings_restricted_panels.png"></p>
 
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li><b>1 (default)</b></li>
+<li>0  - Full Settings</li>
 
-<li>0 </li>
+<li><strong>1 - Reduced System Settings without Accessibility (default)</strong></li>
+
+<li>3 - Reduced System Settings with Accessibility (requires MX 11.7+ and OSx 11.5.21+ on device)</li>
 </ul>
+
+<p><img alt="" style="height:350px" src="50_system_settings_restricted.png">
+<br></p>
+
+<blockquote>
+  <p><i class="fa fa-check-circle" style="color:#27AE60;"></i> Learn more <a href="https://support.google.com/accessibility/android/answer/6006564?hl=en">about Android Accessibility features</a> <i class="fa fa-external-link" style="color:#3498DB;"></i></p>
+</blockquote>
 
 <h4 id="example-22" class="anchor"><a class="heading-anchor" href="#example-22"><span></span></a>Example</h4>
 
-<pre class="prettyprint"><code>&lt;system_settings_restricted&gt;1&lt;/system_settings_restricted&gt;
+<pre class="prettyprint"><code>&lt;preferences&gt;
+  ...
+  &lt;system_settings_restricted&gt;1&lt;/system_settings_restricted&gt;
+  ... 
+&lt;/b&gt;preferences&gt;
 </code></pre>
 
-<h5 id="notes-9" class="anchor"><a class="heading-anchor" href="#notes-9"><span></span></a>NOTES:</h5>
+<p><a id="restrictions"></a></p>
+
+<h4 id="notes-9" class="anchor"><a class="heading-anchor" href="#notes-9"><span></span></a>NOTES:</h4>
 
 <ul>
-<li><strong>The System settings app must be explicitly enabled in advance</strong> to make use of this setting. See the <a href="#enabledisableapps">Enable/Disable Apps</a> feature for more information. </li>
+<li><strong>The System Settings app must be explicitly enabled in advance</strong> to make use of this setting. See the <a href="#enabledisableapps">Enable/Disable Apps</a> feature for more information. </li>
 
 <li><strong>This does not block Settings features</strong>, but only prevents their <strong><em>display</em></strong> in the Settings panel. <strong>Android makes restricted settings available to the user in some situations</strong>. For example, if the charge in a device battery becomes critically low, Android provides access to apps in the low battery warning display so they can be stopped, disabled or uninstalled. This can be prevented only by disabling the Settings app completely.</li>
 
@@ -1558,7 +1576,10 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 
 <li><strong>Uninstalling EHS does not revert Restricted System Settings to its original state</strong>. If required, this must be done manually before uninstalling EHS.</li>
 
-<li><strong>Reduced system settings in the default EHS configuration might prevent some MX features from working as expected</strong>. See the <a href="/mx/accessmgr/#system-settings-access">Access Manager guide</a> System Settings Access section and the guides below for more information.
+<li><strong>On devices running Android 11 or later, EHS administrators can restrict access to Settings while permitting Android Accessibility features</strong> through Zebra Access Manager (see link, below). <strong>This feature requires MX 11.7+ and OSx 11.5.21+ on the device</strong>. </li>
+
+<li><strong>Reduced system settings in the default EHS configuration might prevent some MX features from working as expected</strong>.<br>
+See the Access Manager guide <a href="/mx/accessmgr/#system-settings-access">System Settings Access section</a> and the guides below for more information.
 
 
 <ul>
@@ -1568,66 +1589,95 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 </li>
 </ul>
 
+<blockquote>
+  <p><i class="fa fa-check-circle" style="color:#27AE60;"></i> Learn more about Zebra Access Manager's <a href="/mx/accessmgr/#system-settings-access">System Settings Access parameter</a>.   </p>
+</blockquote>
+
 <hr>
 
 <h3 id="recentappsaccess" class="anchor"><a class="heading-anchor" href="#recentappsaccess"><span></span></a>Recent Apps Access</h3>
 
-<p>Controls whether a User's recently launched apps can be seen by that User. Applies to User Mode only. <strong>Disabled by default</strong> (recent apps are not shown). Default value is used if this tag left blank, absent from the config file or contains an invalid value. See important <a href="../features/#securitynotes">EHS Security Notes</a>. </p>
+<p>Controls whether a User's recently launched apps can be seen by that User. Applies to User Mode only. <strong>Disabled by default</strong> (recent apps are not shown). Default value is used if tag is left blank, absent from the config file or contains an invalid value. Also see NOTES section below and important <a href="../features/#securitynotes">EHS Security Notes</a>. </p>
 
-<p><strong><u>IMPORTANT NOTES</u></strong>: </p>
-
-<ul>
-<li><strong><a href="#recentappsbuttondisabled">Recent Apps Button</a> feature must be</strong> <strong><em>ENABLED</em></strong> (option 0) to use this feature. </li>
-
-<li>Enable this feature <strong><u>to preserve an application’s state</u> when returning it to the foreground</strong>.   </li>
-
-<li>If launched in Admin Mode, <strong>Google's Quick Search and Play Store apps</strong> (<code>com.google.android.googlequicksearchbox</code> and <code>com.android.vending</code>) <strong>appear to users in the Recent Apps list unless manually cleared</strong> by the admin. </li>
-</ul>
-
-<p><img alt="" style="height:450px" src="ehs40_recent_app_access.png"></p>
+<p><img alt="" style="height:450px" src="50_recent_apps_access_disabled.png"></p>
 
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li><b>1 (disabled by default)</b></li>
+<li><b>1 - Disabled (default)</b></li>
 
-<li>0 </li>
+<li>0 - Enabled</li>
 </ul>
 
 <h4 id="example-23" class="anchor"><a class="heading-anchor" href="#example-23"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>&lt;preferences&gt;
-      &lt;recent_apps_access_disabled&gt;1&lt;/recent_apps_access_disabled&gt;
+  ...
+  &lt;recent_apps_access_disabled&gt;1&lt;/recent_apps_access_disabled&gt;
+  ...
 &lt;/preferences&gt;
 </code></pre>
 
+<h4 id="notes-10" class="anchor"><a class="heading-anchor" href="#notes-10"><span></span></a>NOTES:</h4>
+
+<ul>
+<li><strong>Recent Apps Access parameter must be</strong> <strong><em>ENABLED</em></strong> (option 0) to use this feature (see Recent Apps Button Actions section, below).</li>
+
+<li>Enable this feature <strong><u>to preserve an application’s state</u> when returning it to the foreground</strong>. </li>
+
+<li>If launched in Admin Mode, <strong>Google's Quick Search and Play Store apps</strong> (<code>com.google.android.googlequicksearchbox</code> and <code>com.android.vending</code>) <strong>appear to users in the Recent Apps list unless manually cleared</strong> by the admin. </li>
+</ul>
+
 <hr>
 
-<h3 id="recentappsbuttondisabled" class="anchor"><a class="heading-anchor" href="#recentappsbuttondisabled"><span></span></a>Recent Apps Button Disabled</h3>
+<h3 id="recentappsbuttonactions" class="anchor"><a class="heading-anchor" href="#recentappsbuttonactions"><span></span></a>Recent Apps Button Actions</h3>
 
-<p><strong>Applies only to devices running Android Oreo and later</strong>. Controls whether the Recent Apps button can be used to potentially launch unapproved apps and/or a non-EHS home screen. Setting applies to Admin and User Modes. <strong>Recent apps button is disabled by default on Oreo (and later) devices</strong>. Default value is used if this tag left blank, absent from the config file or contains an invalid value. See important <a href="../features/#securitynotes">EHS Security Notes</a>. </p>
+<p>Controls whether the Recent Apps button can be used to potentially launch unapproved apps and/or a non-EHS home screen, and the actions executed by the short-press and long-press functions of the recent apps button. Setting applies to Admin and User Modes. Default value is used if tag is left blank, absent from the config file or contains an invalid value. See important <a href="../features/#securitynotes">EHS Security Notes</a>. </p>
 
 <blockquote>
-  <p><strong>This setting persists</strong> after EHS is removed.<br>
-  <strong><u>IMPORTANT</u></strong>: Enable this feature (option 0) to use Recent Apps Access feature. </p>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Enable this feature (option 0) to use Recent Apps Access feature (see above). </p>
+  
+  <p><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> <strong>This setting persists</strong> after EHS is removed.<br></p>
 </blockquote>
 
-<p><img alt="" style="height:450px" src="2-7_recent_apps_button.png"></p>
+<p><img alt="" style="height:450px" src="50_recent_apps_button.png"></p>
 
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li><b>1 (disabled by default)</b></li>
+<li>0 - Enable both (<strong>required for split-screen access from recent apps list</strong>)</li>
 
-<li>0 </li>
+<li><b>1 - Disable both (default)</b></li>
+
+<li>2 - Short-press only: List recent apps</li>
+
+<li>3 - Long-press only: Show apps in split-screen mode (run two apps side-by-side)</li>
 </ul>
 
 <h4 id="example-24" class="anchor"><a class="heading-anchor" href="#example-24"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>&lt;preferences&gt;
-      &lt;Recent_apps_button_disabled&gt;1&lt;/Recent_apps_button_disabled&gt;
+    ...
+    &lt;Recent_apps_button_disabled&gt;1&lt;/Recent_apps_button_disabled&gt;
+    ...
 &lt;/preferences&gt;
 </code></pre>
+
+<h4 id="notes-11" class="anchor"><a class="heading-anchor" href="#notes-11"><span></span></a>NOTES:</h4>
+
+<ul>
+<li><strong>On devices running Android 11 (and later)</strong>, split-screen mode cannot be accessed directly by long-pressing the Recent Apps button.<br><strong>To run two apps side-by-side on devices running Android 11</strong> (or later): 
+
+
+<ul>
+<li>Be sure a setting of "Enable Both" (as above) is configured</li>
+
+<li>Short-press the Recent Apps button to display list of recent apps </li>
+
+<li>Long-press one of the apps desired for split screen to display its options, then select "Split Screen"<br>
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>This feature requires a setting of "0" for the</strong> <code>recent_apps_access_disabled</code> <strong>parameter</strong>.</li></ul>
+</li>
+</ul>
 
 <hr>
 
@@ -1658,9 +1708,9 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li><b>0 (hidden by default)</b></li>
+<li><b>0 - Hidden (default)</b></li>
 
-<li>1  </li>
+<li>1 - Shown</li>
 </ul>
 
 <h4 id="example-25" class="anchor"><a class="heading-anchor" href="#example-25"><span></span></a>Example</h4>
@@ -1680,16 +1730,16 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 
 <h3 id="loggingdisabled" class="anchor"><a class="heading-anchor" href="#loggingdisabled"><span></span></a>Logging Disabled</h3>
 
-<p>Controls logging of EHS activities, failures and security events. These include failed attempts to enter Admin Mode, switches of the operating mode and all EHS errors. Enabled by default. Logs are stored in the <code>/enterprise/usr/enterprisehomescreen.log</code> file as plain text file that can be retrieved with ADB or an MDM and viewed with any text editor. </p>
+<p>Controls logging of EHS activities, failures and security events. These include failed attempts to enter Admin Mode, switches of the operating mode and all EHS errors. <strong>Logging is enabled by default</strong>. Logs are stored as <code>/enterprise/usr/enterprisehomescreen.log</code>, a plain text file in the enterprise directory that can be retrieved with ADB or an EMM, and viewed with any text editor. </p>
 
 <p><img alt="" style="height:450px" src="2-7_logging_disabled.png"></p>
 
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1 </li>
+<li>1 - Enabled </li>
 
-<li><b>0 (logging is enabled by default)</b></li>
+<li><b>0 - Disabled (default, logging is performed)</b> </li>
 </ul>
 
 <h4 id="example-26" class="anchor"><a class="heading-anchor" href="#example-26"><span></span></a>Example</h4>
@@ -1874,9 +1924,9 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1</li>
+<li>1 - Enabled</li>
 
-<li><b>0 (default)</b></li>
+<li><b>0 - Disabled (default)</b></li>
 </ul>
 
 <h4 id="example-29" class="anchor"><a class="heading-anchor" href="#example-29"><span></span></a>Example</h4>
@@ -1904,9 +1954,9 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 <p><b>Possible values for Bypass confirmation</b>:</p>
 
 <ul>
-<li>1 </li>
+<li>1 - Enabled</li>
 
-<li><b>0 (default)</b></li>
+<li><b>0 - Disabled (default)</b></li>
 </ul>
 
 <h4 id="example-30" class="anchor"><a class="heading-anchor" href="#example-30"><span></span></a>Example</h4>
@@ -1988,7 +2038,7 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 <p><img alt="" style="height:350px" src="ehs40_disable_apps_ui.png">
 <em>In the EHS 4.0 and later UI (right), apps can be selected by icon, display name or package name</em>.</p>
 
-<h5 id="notes-10" class="anchor"><a class="heading-anchor" href="#notes-10"><span></span></a>NOTES:</h5>
+<h5 id="notes-12" class="anchor"><a class="heading-anchor" href="#notes-12"><span></span></a>NOTES:</h5>
 
 <ul>
 <li>Settings defined by <strong>these tags override EHS defaults</strong> and any settings applied with other tags.</li>
@@ -2010,7 +2060,7 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 
 <p>On GMS devices running Android 8.x Oreo and later, Zebra implements a mode called <a href="/mx/gmsmgr">GMS Restricted</a>, an optional state that disables all or select sets of GMS applications and services (i.e. Gmail, Google Maps, etc.) on the device and removes their icons from the Android Launcher.</p>
 
-<h5 id="notes-11" class="anchor"><a class="heading-anchor" href="#notes-11"><span></span></a>NOTES:</h5>
+<h5 id="notes-13" class="anchor"><a class="heading-anchor" href="#notes-13"><span></span></a>NOTES:</h5>
 
 <ul>
 <li><strong>While apps and services disabled through GMS Restricted mode also are disabled on devices running EHS, <u>their names remain visible in the EHS Preferences -&gt; Disable Applications</u></strong> panel.</li>
@@ -2080,6 +2130,8 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 
 <p>Controls the time (in seconds) that a device remains in Admin Mode without activity. Add this tag to the &lt;Preferences&gt; section of the config file to specify the timeout period. The default period is 60 seconds, which is used if this tag is missing or left unspecified. Minimum period is 15 seconds (lower values are ignored); zero or negative value disables timeout. The timeout counter runs only when EHS is in foreground, and resets when EHS returns to the foreground. <strong>Note</strong>: Use of the Android Search app has no effect on the timeout counter.</p>
 
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>IMPORTANT: Admin Inactivity Timeout value should be the same or less than the <a href="/mx/displaymgr/#set-screen-timeout-interval">Screen Timeout Interval</a> setting on the device</strong>.</p>
+
 <p><img alt="" style="height:350px" src="admin_timeout.png"></p>
 
 <p><b>Possible values</b>:</p>
@@ -2088,14 +2140,16 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 <li>integer (in seconds) </li>
 </ul>
 
-<h5 id="notes-12" class="anchor"><a class="heading-anchor" href="#notes-12"><span></span></a>NOTES:</h5>
+<h5 id="notes-14" class="anchor"><a class="heading-anchor" href="#notes-14"><span></span></a>NOTES:</h5>
 
 <ul>
-<li>15 is the minimum value; lower values are ignored</li>
+<li><strong>Minimum value = 15</strong>; lower values are ignored</li>
 
-<li><b>60 seconds is the default if tag is left blank or is not present</b></li>
+<li><strong>Default = 60</strong>; used if tag is left blank or not present</li>
 
-<li>0 or negative value disables the timeout function</li>
+<li><strong>0 or negative value disables</strong> timeout function</li>
+
+<li><strong>Use of the Android Search app has no effect</strong> on timeout counter</li>
 </ul>
 
 <h4 id="example-33" class="anchor"><a class="heading-anchor" href="#example-33"><span></span></a>Example</h4>
@@ -2116,9 +2170,9 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1</li>
+<li>1 - Enabled</li>
 
-<li><strong>0 (disabled by default)</strong></li>
+<li><strong>0 - Disabled (default)</strong></li>
 </ul>
 
 <h4 id="examples-5" class="anchor"><a class="heading-anchor" href="#examples-5"><span></span></a>Examples</h4>
@@ -2143,7 +2197,7 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 &lt;/preferences&gt;
 </code></pre>
 
-<h5 id="lockoutnotes" class="anchor"><a class="heading-anchor" href="#lockoutnotes"><span></span></a>Lockout Notes</h5>
+<h5 id="lockoutnotes" class="anchor"><a class="heading-anchor" href="#lockoutnotes"><span></span></a>Lockout Notes:</h5>
 
 <ul>
 <li>When Lockout Recovery is enabled and the device is locked due to too many failed login attempts, EHS displays the time remaining (not a counter) before the next login can be attempted. </li>
@@ -2253,7 +2307,7 @@ Refer to the examples below to see this the context of the `enterprisehomescreen
 
  -->
 
-<h5 id="notes-13" class="anchor"><a class="heading-anchor" href="#notes-13"><span></span></a>NOTES:</h5>
+<h5 id="notes-15" class="anchor"><a class="heading-anchor" href="#notes-15"><span></span></a>NOTES:</h5>
 
 <ul>
 <li><p><strong>When shortcuts that link to local apps or websites are added using the method described above</strong>, EHS adds a link tag to the config file as in the sample below:</p>
@@ -2484,7 +2538,11 @@ Refer to the examples below to see this the context of the `enterprisehomescreen
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
+<<<<<<< HEAD
                         ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+=======
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2023 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                     </div>
     <!-- 10/17/18- remove navbar fixed class, social icons
                     <div class="col-sm-2">

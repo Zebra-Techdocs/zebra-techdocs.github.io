@@ -51,10 +51,17 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
+<<<<<<< HEAD
                           <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> Zebra EHS 4.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('2-4','2-3','/ehs/4-2/guide/about')">Zebra EHS 3.0</a></li>
+=======
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> Enterprise Home Screen 8.0
+                          <span class="caret"></span></button>
+                          <ul class="dropdown-menu">
+                                <li><a onclick="changeVersion('2-4','2-3','/ehs/8-0/guide/about')">Enterprise Home Screen 3.0</a></li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                           </ul>
                         </li>                    
                     </ul>
@@ -65,16 +72,25 @@
 
 
                         <li>
+<<<<<<< HEAD
                             <a href="/ehs/4-2/guide/about">
+=======
+                            <a href="/ehs/8-0/guide/about">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     About
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/ehs/4-2/guide/setup">
+=======
+                            <a href="/ehs/8-0/guide/setup">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Setup
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/ehs/4-2/guide/settings">
                                     Advanced Settings
                             </a>
@@ -86,11 +102,33 @@
                         </li>
                         <li>
                             <a href="/ehs/4-2/download">
+=======
+                            <a href="/ehs/8-0/guide/settings">
+                                    Settings
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ehs/8-0/guide/features">
+                                    Features
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ehs/8-0/guide/mc">
+                                    Managed Configs
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ehs/8-0/download">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     <i class="fa fa-download"></i>
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/ehs/4-2/search">
+=======
+                            <a href="/ehs/8-0/search">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -212,8 +250,13 @@
                                 <div class="">
                                     <h1 id="zebra-ehs-special-features" class="anchor"><a class="heading-anchor" href="#zebra-ehs-special-features"><span></span></a>Zebra EHS Special Features</h1>
                                     <p>
+<<<<<<< HEAD
                                             Zebra EHS
                                             4.2
+=======
+                                            Enterprise Home Screen
+                                            8.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     </p>
                                 </div>
                             </section>                    
@@ -238,54 +281,91 @@
 
 <hr>
 
+<h2 id="applicationfolders" class="anchor"><a class="heading-anchor" href="#applicationfolders"><span></span></a>Application Folders</h2>
+
+<p>EHS 6.3 (and later) supports app folders, which allows icons for apps and shortcuts to be organized into groups for quick access. This feature is implemented using the <code>&lt;application_group&gt;</code> tag for creating the folder (plus an optional label), and the <code>&lt;application&gt;</code> tag for specifying the app(s) or shortcuts/links to include in the folder. Folders can be created through an EMM <a href="../mc/#applicationfoldermanagementgroup">using managed configs</a>, or through the <code>enterprisehomescreen.xml</code> config file, documented below. </p>
+
+<p>Icons can be grouped and labeled by any category, including their purpose (e.g. browser apps), their creator (Google apps) or use case (inventory, shipping/recieving, etc.). Folders are created in advance by administrators and deployed to devices. They cannot be created, modified or removed by device users, and are visible ONLY on the User Mode screen. </p>
+
+<p><img alt="" style="height:250px" src="63_ehs_folders.jpg">
+<em>A 'Google Apps' folder on EHS User Mode screen. Click image to enlarge; ESC to exit</em>. 
+<br></p>
+
+<h4 id="notes" class="anchor"><a class="heading-anchor" href="#notes"><span></span></a>Notes</h4>
+
+<ul>
+<li>Folders are created <a href="../mc/#applicationfoldermanagementgroup">using managed configs</a> or the EHS config file.</li>
+
+<li>Folders are visible ONLY when the device is in User Mode; they are NOT visible in Admin Mode.  </li>
+
+<li><strong>Folders are supported only on devices running Android 11 (or later)</strong>.  </li>
+</ul>
+
+<h4 id="example" class="anchor"><a class="heading-anchor" href="#example"><span></span></a>Example</h4>
+
+<pre class="prettyprint"><code>
+&lt;application_group title="Zebra"&gt; 
+        &lt;application label="RxLogger" package="com.symbol.rxlogger" activity=""/&gt; 
+        &lt;application label="DWDemo" package="com.symbol.datawedge" activity=" "/&gt; 
+        &lt;application label="Device Central" package="com.symbol.devicecentral" activity=""/&gt; 
+&lt;/application_group&gt; 
+</code></pre>
+
+<p><b>Possible values</b>:</p>
+
+<ul>
+<li><strong>Label</strong>: string displayed with the object</li>
+
+<li><strong>Package</strong>: app package name </li>
+
+<li><strong>Activity</strong> (optional): name of the activity to be invoked when the app starts</li>
+</ul>
+
+<hr>
+
 <h2 id="screenblanking" class="anchor"><a class="heading-anchor" href="#screenblanking"><span></span></a>Screen Blanking</h2>
 
-<p>EHS 4.1 (and later) supports Screen Blanking, which can automatically place a black or transparent overlay atop the device screen when the GPS system detects movement, disabling touch input. Screen Blanking is intended as a safety measure when EHS is used in vehicle applications. <strong>Zebra assumes no responsibility for damage or loss due to distracted driving</strong>.</p>
+<p><strong>The Screen Blanking option automatically places a black or transparent overlay atop the device screen when its GPS system detects movement</strong>. Designed as a safety measure for vehicle applications, Screen Blanking when engaged disables <strong><em>MOST</em></strong> touch input and screen interactions by default. Enhancements introduced with EHS 6.3 give administrators control over <strong><em>ALL</em></strong> interactions without the need to use <a href="../mx/uimgr">Zebra UI Manager</a> to prevent access by the device user.</p>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <b><u>IMPORTANT - PLEASE READ</u></b>: EHS Screen Blanking uses GPS to determine vehicle motion. On initial use, <strong>a significant delay in Screen Blanking can be seen while the device locates satellites</strong> and begins acquiring location data. Obstructions such as buildings and tunnels can interrupt GPS signals and cause Screen Blanking to disengage while the vehicle is moving. During normal use, <strong>EHS is designed to automatically disengage Screen Blanking if the GPS signal is interrupted</strong> for longer than five (5) minutes. Screen Blanking is automatically re-engaged when the GPS signal is restored.</p>
+
+<p><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> <strong><u>DOT WARNING</u></strong>: The EHS Screen Blanking feature was NOT developed in accordance with any transportation department rules or regulations. </p>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Zebra assumes no responsibility for damage or loss due to distracted driving</strong>.</p>
+</blockquote>
 
 <h3 id="requirements" class="anchor"><a class="heading-anchor" href="#requirements"><span></span></a>Requirements</h3>
 
 <ul>
 <li><strong>Supported only on GMS devices</strong> with the Google Play service</li>
 
-<li><strong>The Global Positioning System (GPS) must be enabled</strong> and functional on the device
-<!-- 7/11/21- now set automatically, per eng. TUT-53927
-* **"Display over other apps" must be enabled for EHS on device** (see image below)
-
-<img alt="" style="height:280px" src="ehs41_screen_blanking_panel_00.png"/>
-_Click image to enlarge; ESC to exit_. 
-<br>
- --></li>
+<li><strong>The Global Positioning System (GPS) must be enabled</strong> and functional on the device</li>
 </ul>
 
-<blockquote>
-  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <b><u>IMPORTANT</u></b>: 
-  <br>EHS Screen Blanking uses GPS to determine vehicle motion. On initial use, <strong>a significant delay in Screen Blanking can be seen while the device locates satellites</strong> and begins acquiring location data. Obstructions such as buildings and tunnels can interrupt GPS signals and cause Screen Blanking to disengage while the vehicle is moving. During normal use, <strong>EHS is designed to automatically disengage Screen Blanking if the GPS signal is interrupted</strong> for longer than five (5) minutes. Screen Blanking is automatically re-engaged when the GPS signal is restored.
-  <br>
-  <br><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> <strong><u>DOT WARNING</u></strong>:<br>
-  The EHS Display Blanking feature was NOT developed in accordance with any transportation department rules or regulations. <strong>Zebra assumes no responsibility for damage or loss due to distracted driving</strong>. </p>
-</blockquote>
+<hr>
 
-<h3 id="notes" class="anchor"><a class="heading-anchor" href="#notes"><span></span></a>Notes</h3>
+<h3 id="notes-1" class="anchor"><a class="heading-anchor" href="#notes-1"><span></span></a>Notes</h3>
 
 <ul>
-<li><strong>All touch input is blocked</strong> when overlay is displayed <strong><em><u>except</u></em></strong>:
+<li><strong>All touch input is blocked by default</strong> when overlay is displayed <strong><em><u>except</u></em></strong>:
 
 
 <ul>
-<li><strong>Status Bar can be pulled down</strong> to display notifications and accept calls. †  </li>
+<li><strong>Notification Bar can be pulled down</strong> to display notifications, system alerts and other messages.*   </li>
 
-<li><strong>Navigation bar</strong> (BACK, HOME RECENT keys). ‡</li></ul>
+<li><strong>Incoming phone calls <u>CAN</u> be accepted</strong> through Status bar when blanking is active.†</li>
+
+<li><strong>Navigation bar</strong> (BACK, HOME and RECENT keys).‡</li></ul>
 </li>
-
-<li><strong>Incoming phone calls <u>CAN</u> be accepted</strong> through Status bar when blanking is active. †</li>
 
 <li><strong>Vehicle speed calculation is based on Google GPS</strong> location API output.</li>
 
 <li><strong>Keep Wi-Fi and Google Location Accuracy enabled on the device</strong> for the most precise locationing. </li>
 
-<li><strong>The transparent overlay allows display of Maps</strong> or other apps but no user interaction.</li>
+<li><strong>The transparent overlay allows display of Maps</strong> or other apps but disables user interaction.</li>
 
-<li><strong>Blanking becomes inactive when</strong>: 
+<li><strong><u>Blanking becomes inactive when</u></strong>: 
 
 
 <ul>
@@ -295,18 +375,11 @@ _Click image to enlarge; ESC to exit_.
 </li>
 
 <li><strong>Screen Blanking can require several minutes to initialize</strong> following a device reboot. </li>
-</ul>
 
-<p>† <strong>To prevent, use UI Manager to <a href="/mx/uimgr/#status-bar-enabledisable">disable the Status Bar</a></strong>. </p>
-
-<p>‡ <strong>Navigation keys operate as follows</strong> when screen blanking is enabled:<br></p>
-
-<ul>
-<li><strong>BACK -</strong> no effect </li>
-
-<li><strong>HOME -</strong> displays Home screen; accepts no input</li>
-
-<li><strong>RECENTS -</strong> displays recently used apps (if enabled in EHS); accepts no input </li>
+<li>Some Screen Blanking features (as indicated) require a device reboot before taking effect. <br>
+<br><i><font size="2" color="DimGrey"> * To prevent, see <a href="#notificationpulldown">Notification Pulldown</a>, below.</font></i><br>
+<i><font size="2" color="DimGrey"> † To prevent, see <a href="#donotdisturb">Do Not Disturb</a>, below.</font></i> <br>
+<i><font size="2" color="DimGrey"> ‡ To prevent, see <a href="#navigationbar">Navigation Bar</a>, below.</font></i> </li>
 </ul>
 
 <hr>
@@ -319,7 +392,7 @@ _Click image to enlarge; ESC to exit_.
 <em>Click image to enlarge; ESC to exit</em>. 
 <br></p>
 
-<h4 id="example" class="anchor"><a class="heading-anchor" href="#example"><span></span></a>Example</h4>
+<h4 id="example-1" class="anchor"><a class="heading-anchor" href="#example-1"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>    
     &lt;screen_blanking&gt;
@@ -343,7 +416,7 @@ _Click image to enlarge; ESC to exit_.
 <em>Click image to enlarge; ESC to exit</em>. 
 <br></p>
 
-<h4 id="example-1" class="anchor"><a class="heading-anchor" href="#example-1"><span></span></a>Example</h4>
+<h4 id="example-2" class="anchor"><a class="heading-anchor" href="#example-2"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>
 &lt;screen_blanking&gt;     
@@ -367,7 +440,7 @@ _Click image to enlarge; ESC to exit_.
 <em>Click image to enlarge; ESC to exit</em>. 
 <br></p>
 
-<h4 id="example-2" class="anchor"><a class="heading-anchor" href="#example-2"><span></span></a>Example</h4>
+<h4 id="example-3" class="anchor"><a class="heading-anchor" href="#example-3"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>
 &lt;screen_blanking&gt;      
@@ -375,17 +448,134 @@ _Click image to enlarge; ESC to exit_.
 &lt;/screen_blanking&gt;
 </code></pre>
 
-<p>Possible values:</p>
+<p><strong>Possible values</strong>:</p>
 
 <ul>
 <li><strong>1 - (default; black screen)</strong></li>
 
-<li>2 (transparent screen)</li>
+<li>2 - (transparent screen)</li>
 </ul>
+
+<h3 id="donotdisturb" class="anchor"><a class="heading-anchor" href="#donotdisturb"><span></span></a>Do Not Disturb</h3>
+
+<p>Controls Do Not Disturb (DND) mode on the device, which (when enabled) silences all notifications coming into the device. This includes incoming phone calls, text messages, system alerts and all other notifications and sounds. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>EMM users</strong>: This feature requires a device reboot after deployment.</p>
+
+<h4 id="example-4" class="anchor"><a class="heading-anchor" href="#example-4"><span></span></a>Example</h4>
+
+<pre class="prettyprint"><code>
+&lt;advanced_screen_blanking&gt; 
+      &lt;do_not_disturb_enabled&gt;1&lt;/do_not_disturb_enabled&gt; 
+&lt;/advanced_screen_blanking&gt; 
+</code></pre>
+
+<p><strong>Possible values</strong>: </p>
+
+<ul>
+<li><strong>0 - Off (default; Do Not Disturb is disabled)</strong> </li>
+
+<li>1 - On (Do Not Disturb is enabled) </li>
+</ul>
+
+<h3 id="notificationpulldown" class="anchor"><a class="heading-anchor" href="#notificationpulldown"><span></span></a>Notification Pulldown</h3>
+
+<p>Controls whether a device user is allowed to "pull down" the Notifications/Status bar and access the Notifications panel, which displays active notifications, alerts and other incoming messages. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>EMM users</strong>: This feature requires a device reboot after deployment.</p>
+
+<h4 id="example-5" class="anchor"><a class="heading-anchor" href="#example-5"><span></span></a>Example</h4>
+
+<pre class="prettyprint"><code>
+&lt;advanced_screen_blanking&gt; 
+      &lt;notification_pulldown_disabled&gt;1&lt;/notification_pulldown_disabled&gt; 
+&lt;/advanced_screen_blanking&gt; 
+</code></pre>
+
+<p><strong>Possible values</strong>: </p>
+
+<ul>
+<li><strong>0 - Enabled (default; Notification pulldown is enabled)</strong> </li>
+
+<li>1 - Disabled (Notification pull-down is disabled) </li>
+</ul>
+
+<h3 id="navigationbar" class="anchor"><a class="heading-anchor" href="#navigationbar"><span></span></a>Navigation Bar</h3>
+
+<p>Controls the on-screen Navigation Bar, which contains the BACK, HOME and RECENT soft keys. Disabling the Navigation Bar can prevent the user from switching between apps by means of those keys. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>EMM users</strong>: This feature requires a device reboot after deployment.</p>
+
+<h4 id="example-6" class="anchor"><a class="heading-anchor" href="#example-6"><span></span></a>Example</h4>
+
+<pre class="prettyprint"><code>
+&lt;advanced_screen_blanking&gt;  
+ &lt;navigation_bar_disabled&gt;1&lt;/navigation_bar_disabled&gt; 
+&lt;/advanced_screen_blanking&gt; 
+</code></pre>
+
+<p><strong>Possible values</strong>: </p>
+
+<ul>
+<li><strong>0 - Enabled (default; Navigation Bar is enabled)</strong> </li>
+
+<li>1 - Disabled (Navigation Bar is disabled) </li>
+</ul>
+
+<!-- huh?
+Note 
+The Advanced Screen Blanking features do not get applied for the first time configuration after a device reboot. 
+
+From release notes: When an enhanced Screen Blanking configuration is included in a Profile, a reboot is required after deployment from an EMM. 
+
+Place after each "enhanced" feature: "**EMM users**: This feature requires a device reboot after deployment."" 
+ -->
+
+<hr>
+
+<h2 id="userroles" class="anchor"><a class="heading-anchor" href="#userroles"><span></span></a>User Roles</h2>
+
+<p>EHS 6.2 (and later) supports role-based profiles. This permits multiple usage personas to be stored on a single device and switched as needed. A user's role is activated when the user logs into the device using Zebra's <a href="/identityguardian">Identity Guardian</a>* secure login and user-role solution. </p>
+
+<p>Role configuration files contain the same information as the traditional <code>enterprisehomescreen.xml</code> file, and are stored in the same <code>/enterprise/usr</code> folder on the device. They differ only by the file name. <strong>Role configuration files are named <u>according to their designated Role Name in Identity Guardian</u></strong> (e.g. <code>Manager_config.xml</code>). </p>
+
+<h4 id="creationandmaintenance" class="anchor"><a class="heading-anchor" href="#creationandmaintenance"><span></span></a>Creation and Maintenance</h4>
+
+<ul>
+<li><strong>Role config files can be created</strong>:
+
+
+<ul>
+<li>Through an EMM system that supports managed configurations (MCs) </li>
+
+<li>Manually by copying and modifying an existing role file (e.g. <code>Manager_config.xml</code> file). <a href="../mc/#roleselectiongroup">Learn more</a>.</li></ul>
+</li>
+
+<li><strong>Role configurations can be updated</strong>:
+
+
+<ul>
+<li>By using an EMM to create a new MC (or edit an existing one) and pushing to the <code>/enterprise/usr</code> folder  </li>
+
+<li>By pushing a manually edited role config file to the <code>/enterprise/usr</code> folder, replacing an older one</li></ul>
+</li>
+
+<li><strong>Roles can be removed</strong>:
+
+
+<ul>
+<li>By deleting the corresponding role config file from the <code>/enterprise/usr</code> folder</li></ul>
+</li>
+</ul>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Administration of user roles CANNOT be performed through the EHS admin UI</strong>.<br>
+  <i class="fa fa-check-circle" style="color:#27AE60;"></i> <strong>For more information, <a href="../mc/#roleselectiongroup">see the Role Selection Group</a></strong> of the Managed Configs guide. </p>
+</blockquote>
+
+<p><i><font size="2" color="DimGrey"> * A per-device license is required to use Identity Guardian.</font></i> </p>
 
 <hr>
 
 <h2 id="multiusermode" class="anchor"><a class="heading-anchor" href="#multiusermode"><span></span></a>Multi-user Mode</h2>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> <strong>This feature is deprecated</strong>. </p>
+</blockquote>
 
 <p>EHS 3.1 and later supports Multi-user Mode on devices running Android 8.x Oreo and later. The feature works through the concept of User Profiles, which allow for Primary, Secondary and Guest users, each with different sets of apps, capabilities and access privileges. In EHS, Multi-user Mode behaves as indicated below. </p>
 
@@ -521,7 +711,13 @@ Intent intent = new Intent("com.symbol.enterprisehomescreen.actions.MODIFY_KIOSK
 
 <h2 id="privilegedsettings" class="anchor"><a class="heading-anchor" href="#privilegedsettings"><span></span></a>Privileged Settings</h2>
 
+<<<<<<< HEAD
 <p><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> Not supported on WS50 devices, but its individual parameters can be controlled manually. <a href="../about/#zebraws50devicenotes">Learn more</a>. In EHS 3.0 (and later), certain features once automatically enabled when entering Admin Mode must now be enabled manually. EHS refers to these as Privileged Settings:</p>
+=======
+<p><i class="fa fa-external-link" aria-hidden="true" style="color:#27AE60;"></i> Supported on WS50 devices in EHS 6.1 (or later). </p>
+
+<p>Certain features once automatically enabled when entering Admin Mode must now be enabled manually. EHS refers to these as Privileged Settings:</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <ul>
 <li>USB debugging</li>
@@ -700,7 +896,11 @@ Intent intent = new Intent("com.symbol.enterprisehomescreen.actions.MODIFY_KIOSK
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
+<<<<<<< HEAD
                         ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+=======
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2025 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                     </div>
     <!-- 10/17/18- remove navbar fixed class, social icons
                     <div class="col-sm-2">

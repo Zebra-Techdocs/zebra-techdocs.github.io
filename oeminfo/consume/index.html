@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en"><head>
+
     <meta charset="utf-8">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
@@ -14,7 +15,11 @@
     <title>Consuming Data - TechDocs</title>
     <!-- core CSS -->
     <link href="/css/bootstrap.min.css" rel="stylesheet">
+<!--     
     <link href="/css/font-awesome.min.css" rel="stylesheet">
+ -->    
+    <link href="/css/all.css" rel="stylesheet">
+    <link href="/css/v4-shims.css" rel="stylesheet">
     <link href="/css/animate.min.css" rel="stylesheet">
     <link href="/css/owl.carousel.css" rel="stylesheet">
     <link href="/css/owl.transitions.css" rel="stylesheet">
@@ -28,9 +33,20 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -54,7 +70,8 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
-                                            Zebra OEMinfo
+                                            OEMinfo
+                                            9.0.1.894
                         </p>
 
                     </ul>
@@ -200,7 +217,8 @@
                                 <div class="">
                                     <h1 id="consuming-data" class="anchor"><a class="heading-anchor" href="#consuming-data"><span></span></a>Consuming Data</h1>
                                     <p>
-                                            Zebra OEMinfo
+                                            OEMinfo
+                                            9.0.1.894
                                     </p>
                                 </div>
                             </section>                    
@@ -215,20 +233,22 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p><strong>OEMinfo defines Data Consumers as apps seeking to retrieve information about the device on which they are running</strong>. Examples of such Zebra-owned apps include StageNow and OEMconfig device configuration tools, as well as Power Manager and other built-in configuration service provider (CSP) modules, which interface directly with Zebra's device-API layer. </p>
+<p><strong>OEMinfo defines Data Consumers as apps seeking to retrieve information about the device on which they are running</strong>. Examples of such Zebra-owned apps include StageNow and OEMConfig device configuration tools, as well as Power Manager and other built-in configuration service provider (CSP) modules, which interface directly with Zebra's device API layer. </p>
 
-<p><img alt="image" style="height:350px" src="contentprovider_basics.png">
+<!-- TUT-63548 diagram removed, per eng req.
+<img alt="image" style="height:350px" src="contentprovider_basics.png"/>
 <b><font size="1" color="LightGrey">Source: https://developer.android.com/guide/topics/providers/content-provider-basics.html</font></b><br>
-<em>Click image to enlarge; ESC to exit</em>. 
-<br></p>
+_Click image to enlarge; ESC to exit_. 
+<br>
+ -->
 
-<p>Information for consumption is made available through <strong><a href="../publish">Data Provider apps</a></strong>. Both app types–Consumers and Providers–use the <a href="../faq/#whatdoeszdpistandfor">Zebra Data Provider Interfaces (ZDPIs)</a> included in the <strong>OEMinfo Content Provider Framework</strong> to consume data and/or to publish data for consumption. </p>
+<p>Information for consumption is made available through <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong><a href="../publish">Data Provider apps</a></strong>. Both app types–Consumers and Providers–use the <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <a href="../faq/#whatdoeszdpistandfor">Zebra Data Provider Interfaces (ZDPIs)</a> included in the <strong>OEMinfo Content Provider Framework</strong> to consume data and/or to publish data for consumption. </p>
 
 <hr>
 
-<h2 id="consumingoeminfodata" class="anchor"><a class="heading-anchor" href="#consumingoeminfodata"><span></span></a>Consuming OEMinfo Data</h2>
+<h3 id="consumingoeminfodata" class="anchor"><a class="heading-anchor" href="#consumingoeminfodata"><span></span></a>Consuming OEMinfo Data</h3>
 
-<p><strong>The process of retrieving data through OEMinfo is the same as that of querying an <a href="https://developer.android.com/guide/topics/providers/content-providers">Android content provider</a></strong>. And like Android, OEMinfo employs content URIs to identify certain data available from a provider. </p>
+<p><strong>The process of retrieving data through OEMinfo is the same as that of querying an <a href="https://developer.android.com/guide/topics/providers/content-providers">Android content provider</a></strong> <i class="fa fa-external-link" style="color:#45AED6;"></i>. And like Android, OEMinfo employs content URIs to identify certain data available from a provider. </p>
 
 <p><strong>However, before an app can retrieve data from OEMinfo, it must first receive permission</strong> to do so. This step must be performed only once for each app, but is required before the app can attempt any OEMinfo read operation. </p>
 
@@ -248,11 +268,11 @@
 <p><strong>For example, the URI</strong> <code>content://oem_info/oem.zebra.secure/build_serial</code> <strong>can be broken down as follows</strong>: </p>
 
 <ul>
-<li><code>content:</code> is the <strong>scheme</strong>, which tells Android that the URI points to a content provider.  </li>
+<li><code>content://</code> is the <strong>scheme</strong>, which tells Android that the URI points to a content provider.  </li>
 
 <li><code>oem_info</code> is the <strong>authority name</strong> of the content provider.</li>
 
-<li><code>oem.zebra.secure</code> is the <strong>content provider name</strong> unique within a given authority. Usually a package name.</li>
+<li><code>oem.zebra.secure</code> is the <strong>content provider name</strong> unique within a given authority, usually a package name.</li>
 
 <li><code>build_serial</code> is the <strong>API name</strong> unique within a given package name.</li>
 </ul>
@@ -261,19 +281,16 @@
 
 <h3 id="authorizationmechanism" class="anchor"><a class="heading-anchor" href="#authorizationmechanism"><span></span></a>Authorization Mechanism</h3>
 
-<p>The ZDPI uses Zebra <a href="/mx/accessmgr">Access Manager</a> to grant or deny apps authorization to access data published by the framework. The Zebra-owned system components and application types listed below are authorized by default. </p>
+<p>The ZDPI uses Zebra <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <a href="/mx/accessmgr">Access Manager</a> to grant or deny apps authorization to access data published by the framework. The Zebra-owned system components and application types listed below are authorized by default. </p>
 
-<h4 id="preauthorizedapps" class="anchor"><a class="heading-anchor" href="#preauthorizedapps"><span></span></a>Pre-Authorized Apps</h4>
+<!-- TUT-63548 section removed, per eng req.
 
-<ul>
-<li>Zebra built-in system apps (e.g. OEMConfig, StageNow, MX components (CSPs))</li>
-
-<li>Apps signed with the Zebra Common Key</li>
-
-<li>Dual-key apps if one of the keys is the Zebra Common Key</li>
-
-<li>Plug-in CSPs (installed after shipment from factory and authorized by key generated by Zebra certificate authority)</li>
-</ul>
+#### Pre-Authorized Apps
+* Zebra built-in system apps (e.g. OEMConfig, StageNow, MX components (CSPs))
+* Apps signed with the Zebra Common Key
+* Dual-key apps if one of the keys is the Zebra Common Key
+* Plug-in CSPs (installed after shipment from factory and authorized by key generated by Zebra certificate authority)
+ -->
 
 <h4 id="authorizationrequired" class="anchor"><a class="heading-anchor" href="#authorizationrequired"><span></span></a>Authorization Required</h4>
 
@@ -285,7 +302,7 @@
 <li>Any app NOT developed by Zebra</li>
 </ul>
 
-<p>When provisioning one or more of the app types listed above, authorization to access the ZDPI can be granted using StageNow and Access Manager, OEMconfig and the Service Access Configuration, or a company's own Enterprise Mobile Management system. </p>
+<p>When provisioning one or more of the app types listed above, authorization to access the ZDPI can be granted using StageNow and Access Manager, OEMconfig and the Service Access Configuration, or a company's own Enterprise Mobility Management (EMM) system. </p>
 
 <p><img alt="image" style="height:350px" src="stagenow_access_mgr.png">
 <em>Click image to enlarge; ESC to exit</em>. 
@@ -298,7 +315,7 @@
 <ol>
 <li><strong>Service Access Action</strong>: “Allow Caller to Call Service”</li>
 
-<li><strong>Service Identifier</strong>: ZDPI URI to access (see <a href="../consume">Data Consumption guide</a>)</li>
+<li><strong>Service Identifier</strong>: ZDPI URI to access (see <i class="fa fa-arrow-circle-up" style="color:#27AE60;"></i> <a href="../consume">Consuming Data overview</a>, above.)</li>
 
 <li><strong>Caller Package Name</strong>: Package Name of the third-party app</li>
 
@@ -307,73 +324,43 @@
 
 <h4 id="alsosee" class="anchor"><a class="heading-anchor" href="#alsosee"><span></span></a>Also See</h4>
 
-<p><strong><a href="https://developer.zebra.com/blog/generating-package-signature-use-mx">How to generate a caller signature</a></strong> | Zebra engineering article on the "package signature" </p>
+<p><strong><a href="https://developer.zebra.com/blog/generating-package-signature-use-mx">How to generate a package signature for MX</a></strong> | <strong>From Zebra engineering</strong> </p>
+
+<hr>
+
+<h3 id="targetingandroid11" class="anchor"><a class="heading-anchor" href="#targetingandroid11"><span></span></a>Targeting Android 11</h3>
+
+<p><strong>Enhancements delivered with Android 11 (API level 30) enforce greater protections on app and user data stored externally</strong>, building on the scoped storage feature introduced with Android 10 (API level 29). Scoped storage limits apps targeting API 29 (and later) to an app-specific device folder and to media types it creates. This was intended to provide more user control over stored files and reduce the file clutter. Apps targeting Android 10 (API level 29) can opt out of restrictions imposed by Android 11 by setting a flag in the app's manifest. This flag is ignored by apps that target Android 11.</p>
+
+<p><strong>Android 11 also imposes a package visibility filter</strong>, which effectively reduces the number of other apps that appear to be installed on the device when queried by your app. See below to grant visibility to your app and prevent it from being filtered. </p>
+
+<h3 id="grantvisibility" class="anchor"><a class="heading-anchor" href="#grantvisibility"><span></span></a>Grant Visibility</h3>
+
+<p>To grant visibility to an app so that it's not subject to the visibility filter, add the following to the app's manifest:</p>
+
+<pre class="prettyprint"><code>
+&lt;queries&gt;
+    &lt;package android:name="com.zebra.zebracontentprovider" /&gt;
+&lt;/queries&gt;
+</code></pre>
+
+<p><strong>Learn more <a href="https://developer.android.com/training/package-visibility">about package visibility filtering</a></strong> <i class="fa fa-external-link" style="color:#45AED6;"></i> from the Android developer community. </p>
 
 <hr>
 
 <h2 id="samplecode" class="anchor"><a class="heading-anchor" href="#samplecode"><span></span></a>Sample Code</h2>
 
-<p>Modify the code samples below to suit individual needs. <strong>For more information or to request additional sample URIs, <a href="mailto:ZebraDataAnalytics@zebra.com?subject=OEMinfo request">contact the Zebra Data Services team</a></strong>. </p>
+<p>The sample code below acquires the build serial number from a device. Modify the code to suit individual needs. <strong>For more information or to request additional sample URIs, <i class="fa fa-envelope-o" style="color:#030201;"></i> <a href="mailto:ZebraDataAnalytics@zebra.com?subject=OEMinfo request">contact the Zebra Data Services team</a></strong>. </p>
 
-<h3 id="acquirebluetoothmac" class="anchor"><a class="heading-anchor" href="#acquirebluetoothmac"><span></span></a>Acquire Bluetooth MAC</h3>
-
-<blockquote>
-  <p><code>IMPORTANT:</code> The Bluetooth radio must be enabled on the device to retrieve the Bluetooth MAC address using OEMinfo.</p>
-</blockquote>
+<h3 id="acquiredevicedata" class="anchor"><a class="heading-anchor" href="#acquiredevicedata"><span></span></a>Acquire Device Data</h3>
 
 <ol>
-<li><p><strong>Get the AUTHORITY, PROVIDER and API</strong> using the following command:<br></p>
-
-<pre class="prettyprint"><code>String BT_MAC = "content://oem_info/oem.zebra.secure/bt_mac";
-</code></pre></li>
-
-<li><p><strong>Get the data</strong> (in this case the device's Bluetooth MAC address) by parsing the string using Android cursor query methods implemented in the following Java code:<br></p>
-
-<pre class="prettyprint"><code>
-// Prepare the URI
-public void getData() {
-    final Uri myUri = Uri.parse(BT_MAC);
-    new UpdateAsync().execute(myUri.toString());
-}
-
-// Always query for data in Async task or background thread
-class UpdateAsync extends AsyncTask&lt;String,Void,Cursor&gt; {
-    private String myUri;
-
-@Override
-protected Cursor doInBackground(String... args) {
-    myUri = args[0];
-
-<pre><code>// Query the content provider
-ContentResolver cr = getContentResolver();
-Cursor cursor = cr.query(Uri.parse(myUri),
-                null, null, null, null);
-
-// Read the cursor
-cursor.moveToFirst();
-String bluetoothMAC = cursor.getString(0);
-Log.i(TAG, "The Bluetooth MAC is : ” + bluetoothMAC);            
-return cursor;
-}
-</code></pre>
-
-}
-</code></pre></li>
-</ol>
-
-<p><strong>Skip to the <a href="#callbacks">Callback section</a></strong> to see sample code for setting an app to be notified of changes to OEMinfo data. This Zebra-recommended practice can be helpful for monitoring non-static URIs.</p>
-
-<hr>
-
-<h3 id="acquireserialnumber" class="anchor"><a class="heading-anchor" href="#acquireserialnumber"><span></span></a>Acquire Serial Number</h3>
-
-<ol>
-<li><p><strong>Get the AUTHORITY, PROVIDER and API</strong> using the following command:<br></p>
+<li><p><strong>Get the AUTHORITY, PROVIDER and API</strong> using the following example URI:<br></p>
 
 <pre class="prettyprint"><code>String SERIAL_URI = "content://oem_info/oem.zebra.secure/build_serial";
 </code></pre></li>
 
-<li><p><strong>Get the data</strong> (in this case the device serial number) by parsing the string using Android cursor query methods implemented in the following Java code:<br></p>
+<li><p><strong>Get the data</strong> (in this case the "build serial" number) by parsing the string using Android cursor query methods implemented in the following Java code:<br></p>
 
 <pre class="prettyprint"><code>
 // Prepare the URI
@@ -407,118 +394,19 @@ return cursor;
 </code></pre></li>
 </ol>
 
-<p><strong>Skip to the <a href="#callbacks">Callback section</a></strong> to see sample code for setting an app to be notified of changes to OEMinfo data. This Zebra-recommended practice can be helpful for monitoring non-static URIs.</p>
-
 <hr>
 
-<h3 id="acquireimei" class="anchor"><a class="heading-anchor" href="#acquireimei"><span></span></a>Acquire IMEI</h3>
+<h3 id="aboutthesample" class="anchor"><a class="heading-anchor" href="#aboutthesample"><span></span></a>About the Sample</h3>
 
-<ol>
-<li><p><strong>Get the AUTHORITY, PROVIDER and API</strong> using the following command:<br></p>
+<p>Copy, paste and modify the sample Java code above to programmatically retrieve the desired device data. The image below shows which areas of the sample to modify. Note that if peripheral info is to be retrieved from a device (e.g. the Bluetooth MAC address), the <strong>peripheral must be connected and enabled at the time of the query</strong>. </p>
 
-<pre class="prettyprint"><code>String IMEI_URI = “content://oem_info/wan/imei”;
-</code></pre></li>
+<p><i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong>See <a href="/oemconfig">OEMConfig</a>, <a href="/stagenow">StageNow</a> or your company's EMM system documentation</strong> for more information. </p>
 
-<li><p><strong>Get the data</strong> (in this case the device IMEI number) by parsing the string using Android cursor query methods implemented in the following Java code:<br></p>
+<p><img alt="image" style="height:350px" src="oeminfo_coding.jpg">
+<em>Click image to enlarge; ESC to exit</em>. 
+<br></p>
 
-<pre class="prettyprint"><code>
-// Prepare the URI
-public void getData() {
-    final Uri myUri = Uri.parse(IMEI_URI);
-    new UpdateAsync().execute(myUri.toString());
-}
-
-// Always query for data in Async task or background thread
-class UpdateAsync extends AsyncTask&lt;String,Void,Cursor&gt; {
-    private String myUri;
-
-@Override
-protected Cursor doInBackground(String... args) {
-    myUri = args[0];
-
-<pre><code>// Query the content provider
-ContentResolver cr = getContentResolver();
-Cursor cursor = cr.query(Uri.parse(myUri),
-            null, null, null, null);
-
-// Read the cursor
-cursor.moveToFirst();
-String imeiNumber = cursor.getString(0);
-Log.i(TAG, "Device IMEI is : ” + imeiNumber);            
-return cursor;
-}
-</code></pre>
-
-}
-</code></pre></li>
-</ol>
-
-<hr>
-
-<h3 id="acquireosupdateinfo" class="anchor"><a class="heading-anchor" href="#acquireosupdateinfo"><span></span></a>Acquire OS update info</h3>
-
-<ol>
-<li><p><strong>Get the AUTHORITY, PROVIDER and API</strong> using the following Java code:<br></p>
-
-<pre class="prettyprint"><code>
-// OS UPDATE URI
-String OSU_URI = “content://oem_info/oem.zebra.osupdate”;
-
-// APIs
-String OSU_STATUS = “status”; 
-// Returns SUCCESS, IN_PROGRESS, FAIL, WAITING_FOR_REBOOT, etc.
-
-String OSU_DETAIL = “detail”;
-// Text representation of the status contains detailed reason
-
-String OSU_TS = “ts”;
-// Returns an Epoch time stamp indicating when the intent is received
-</code></pre></li>
-
-<li><p><strong>Get the data</strong> (in this case the device OS update info) by parsing the string using Android cursor query methods implemented in the following Java code:<br></p>
-
-<pre class="prettyprint"><code>        
-        // Prepare the URI
-        public void getData() {
-            final Uri myUri = Uri.parse(OSU_URI);
-            new UpdateAsync().execute(myUri.toString());
-        }
-
-<pre><code>    // Always query for data in Async task or background thread
-        class UpdateAsync extends AsyncTask&amp;lt;String,Void,Cursor&amp;gt; {
-        private String myUri;
-
-    @Override
-    protected Cursor doInBackground(String... args) {
-        myUri = args[0];
-
-        // Query the content provider
-        ContentResolver cr = getContentResolver();
-        Cursor cursor = cr.query(Uri.parse(myUri),
-                        null, null, null, null);
-
-        // Read the cursor
-        While (cursor.moveToNext()) {
-        String status = cursor.getString(
-        cursor.getColumnIndex(OSU_STATUS));
-
-        String detail = cursor.getString(
-        cursor.getColumnIndex(OSU_DETAIL));
-
-        String time = cursor.getString(
-        cursor.getColumnIndex(OSU_TS));
-
-        Log.i(TAG, "STATUS : " + status + “, DETAIL : ” + detail
-            + “, TIME : ” + time);
-
-    }
-    return cursor;
-}
-</code></pre>
-
-}
-</code></pre></li>
-</ol>
+<p>💡<strong>For monitoring non-static device data such as the build serial number, Zebra recommends configuring the app to be notified of changes to OEMinfo data</strong>. <i class="fa fa-arrow-circle-down" style="color:#27AE60;"></i> <strong>See <a href="#callbacks">Callback section</a></strong> below for more information.<br></p>
 
 <hr>
 
@@ -549,12 +437,612 @@ String OSU_TS = “ts”;
 
 <hr>
 
-<h3 id="limitations" class="anchor"><a class="heading-anchor" href="#limitations"><span></span></a>Limitations</h3>
+<h2 id="dataacquisitionapis" class="anchor"><a class="heading-anchor" href="#dataacquisitionapis"><span></span></a>Data Acquisition APIs</h2>
 
-<p><strong>Data acquired through the OEMinfo content provider is subject to the rules and limitations listed below</strong>. </p>
+<h3 id="acquireosupdateinfo" class="anchor"><a class="heading-anchor" href="#acquireosupdateinfo"><span></span></a>Acquire OS Update Info</h3>
+
+<p>The process for acquiring the device OS varies slightly from others. The APIs below are defined by Zebra.  </p>
+
+<h4 id="uri" class="anchor"><a class="heading-anchor" href="#uri"><span></span></a>URI:</h4>
 
 <ul>
-<li>With the exception of OS Update events, <strong>OEMinfo does NOT read system properties that can change at runtime</strong>.</li>
+<li><code>content://oem_info/oem.zebra.osupdate/</code></li>
+</ul>
+
+<h4 id="apis" class="anchor"><a class="heading-anchor" href="#apis"><span></span></a>APIs:</h4>
+
+<ul>
+<li><code>status</code>: SUCCESS (Android 8 only), FAILED, PASSED, CANCELLED, IN_PROGRESS, IN_SUSPEND, WAITING_FOR_REBOOT</li>
+
+<li><code>detail</code>: Verbose text describing the status</li>
+
+<li><code>ts</code>: Returns an epoch timestamp indicating when the intent was received</li>
+</ul>
+
+<p><strong>1. Get the AUTHORITY, PROVIDER and API</strong> using the following Java code:<br></p>
+
+<pre class="prettyprint"><code>    
+    // OS UPDATE URI
+    String OSU_URI = “content://oem_info/oem.zebra.osupdate”;
+
+    // APIs
+    String OSU_STATUS = “status”; 
+
+    String OSU_DETAIL = “detail”;
+
+    String OSU_TS = “ts”;
+</code></pre>
+
+<p><strong>2. Get the data</strong> (in this case the device OS update info) by parsing the string using Android cursor query methods implemented in the following Java code:<br></p>
+
+<pre class="prettyprint"><code>            
+            // Prepare the URI
+            public void getData() {
+                final Uri myUri = Uri.parse(OSU_URI);
+                new UpdateAsync().execute(myUri.toString());
+            }
+
+            // Always query for data in Async task or background thread
+                class UpdateAsync extends AsyncTask&lt;String,Void,Cursor&gt; {
+                private String myUri;
+
+            @Override
+            protected Cursor doInBackground(String... args) {
+                myUri = args[0];
+
+                // Query the content provider
+                ContentResolver cr = getContentResolver();
+                Cursor cursor = cr.query(Uri.parse(myUri),
+                                null, null, null, null);
+
+                // Read the cursor
+                While (cursor.moveToNext()) {
+                String status = cursor.getString(
+                cursor.getColumnIndex(OSU_STATUS));
+
+                String detail = cursor.getString(
+                cursor.getColumnIndex(OSU_DETAIL));
+
+                String time = cursor.getString(
+                cursor.getColumnIndex(OSU_TS));
+
+                Log.i(TAG, "STATUS : " + status + “, DETAIL : ” + detail
+                    + “, TIME : ” + time);
+
+            }
+            return cursor;
+        }
+    }
+</code></pre>
+
+<hr>
+
+<h3 id="acquireperipheralbatteryinfo" class="anchor"><a class="heading-anchor" href="#acquireperipheralbatteryinfo"><span></span></a>Acquire Peripheral Battery Info</h3>
+
+<p>Battery information can be retrieved only on peripherals connected to the mobile computer at the time of the query. Information is stored as a single JSON string that can be queried based on application requirements. API values match those of Android system properties.</p>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>To retrieve information about a connected peripheral (e.g. its battery status, etc.)</strong>:<br></p>
+
+<ul>
+<li><i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong>Zebra <a href="/devicecentral/latest/guide/setup/">Device Central</a> must be installed and running</strong> on the mobile device.</li>
+
+<li><strong>The target peripheral must be connected</strong> to—and enabled on—the device.</li>
+
+<li><strong>To query battery information of RS-series scanners</strong>: 
+
+
+<ul>
+<li><strong>Devices running Android 13</strong> must have the Jul. 2023 LifeGuard update (or later)  </li>
+
+<li><strong>Devices running Android 11</strong> must have the Oct. 2023 LifeGuard update (or later)</li></ul>
+</li>
+</ul>
+
+<p><i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong>Get updates from the <a href="https://www.zebra.com/us/en/support-downloads/lifeguard-security.html">LifeGuard updates page</a></strong>.</p>
+
+<h4 id="uri-1" class="anchor"><a class="heading-anchor" href="#uri-1"><span></span></a>URI:</h4>
+
+<ul>
+<li><code>content://com.symbol.devicecentral.provider/peripheral_info/</code></li>
+</ul>
+
+<h4 id="api" class="anchor"><a class="heading-anchor" href="#api"><span></span></a>API:</h4>
+
+<ul>
+<li><code>battery_info</code></li>
+</ul>
+
+<h4 id="properties" class="anchor"><a class="heading-anchor" href="#properties"><span></span></a>Properties:</h4>
+
+<ul>
+<li><code>/accessory_name</code></li>
+
+<li><code>/battery_level</code></li>
+
+<li><code>/battery_health_status</code></li>
+
+<li><code>/battery_serial_number</code></li>
+
+<li><code>/battery_model_number</code></li>
+</ul>
+
+<p><em>(Properties are returned in JSON format)</em> </p>
+
+<p><strong>To retrieve battery information from a connected peripheral</strong>, perform the following in the app:</p>
+
+<p><strong>1. Declare the content URI</strong> that identifies the data in the provider: </p>
+
+<pre class="prettyprint"><code>
+String BATTERY_INFO_URI = "content://com.symbol.devicecentral.provider/peripheral_info/battery_info";
+</code></pre>
+
+<p><strong>2. Parse the JSON string using Android cursor query methods</strong>:</p>
+
+<pre class="prettyprint"><code>
+// Prepare the URI:
+public void getData() {
+
+final Uri myUri = Uri.parse(BATTERY_INFO_URI);
+new UpdateAsync().execute(myUri.toString());
+}
+// Always query for data in async task or background thread:
+    class UpdateAsync extends AsyncTask&lt;String,Void,Cursor&gt; {
+
+private String myUri;
+
+@Override
+protected Cursor doInBackground(String... args) {
+    myUri = args[0];
+    JSONObject batteryDetails;
+
+// Query the content provider:
+    ContentResolver cr = getApplicationContext.getContentResolver();
+    Cursor cursor = cr.query(Uri.parse(myUri), null, null, null, null);
+
+// Read the cursor:
+    cursor.moveToFirst();
+    batteryDetails = new JSONObject(cursor.getString(0));
+    Log.i(TAG, "Peripheral Battery Information : ” + batteryDetails);     
+    return cursor;
+    }
+}
+</code></pre>
+
+<h4 id="supportedbluetoothscanners" class="anchor"><a class="heading-anchor" href="#supportedbluetoothscanners"><span></span></a>Supported Bluetooth Scanners</h4>
+
+<ul>
+<li>DS2278 </li>
+
+<li>DS3678 </li>
+
+<li>DS8178 </li>
+
+<li>LI3678 </li>
+
+<li>RS507 </li>
+
+<li>RS5100 </li>
+
+<li>RS6000 </li>
+
+<li>RS6100 </li>
+</ul>
+
+<h4 id="supportedbluetoothheadsets" class="anchor"><a class="heading-anchor" href="#supportedbluetoothheadsets"><span></span></a>Supported Bluetooth Headsets</h4>
+
+<ul>
+<li>HS3100</li>
+</ul>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>To retrieve information about a peripheral (e.g. battery status, etc.)</strong>:<br></p>
+  
+  <ul>
+  <li><i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong>Zebra <a href="/devicecentral/latest/guide/setup/">Device Central</a> must be installed and running</strong> on the mobile device <br></li>
+  
+  <li><strong>The target peripheral must be connected to—and enabled on—the device</strong><br></li>
+  </ul>
+</blockquote>
+
+<hr>
+
+<h3 id="acquireperipheraldeviceinfo" class="anchor"><a class="heading-anchor" href="#acquireperipheraldeviceinfo"><span></span></a>Acquire Peripheral Device Info</h3>
+
+<p>Device information can be retrieved only on peripherals connected to the mobile computer at the time of the query. Information is stored as a single JSON string that can be queried based on application requirements. API values match those of Android system properties. </p>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i><strong>To retrieve information about a connected peripheral</strong>: </p>
+
+<ul>
+<li><strong>Zebra <a href="/devicecentral/latest/guide/setup/">Device Central</a> 4.4  (or later) must be installed and running</strong> on the mobile device.</li>
+
+<li><strong>The target peripheral must be connected</strong> to—and enabled on—the device.</li>
+
+<li><strong>To query device information of RS-series scanners</strong>: 
+
+
+<ul>
+<li><strong>Devices running Android 13</strong> must have the Nov. 2025 LifeGuard update (or later, with emdkservice version 13.0.33 or later)  </li>
+
+<li><strong>Devices running Android 11</strong> must have the Nov. 2025 LifeGuard update (or later, with emdkservice version 11.0.149 or later)</li></ul>
+</li>
+</ul>
+
+<p><i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong>Get updates from the <a href="https://www.zebra.com/us/en/support-downloads/lifeguard-security.html">LifeGuard updates page</a></strong>.</p>
+
+<h4 id="uri-2" class="anchor"><a class="heading-anchor" href="#uri-2"><span></span></a>URI:</h4>
+
+<ul>
+<li><code>content://com.symbol.devicecentral.provider/peripheral_info/</code> </li>
+</ul>
+
+<h4 id="api-1" class="anchor"><a class="heading-anchor" href="#api-1"><span></span></a>API:</h4>
+
+<ul>
+<li><code>device_info</code> </li>
+</ul>
+
+<h4 id="properties-1" class="anchor"><a class="heading-anchor" href="#properties-1"><span></span></a>Properties:</h4>
+
+<ul>
+<li><code>/accessory_name</code> </li>
+
+<li><code>/device_serial_number</code> </li>
+
+<li><code>/device_model_number</code> </li>
+
+<li><code>/device_firmware_version</code> </li>
+
+<li><code>/device_123scan_config_name</code> </li>
+
+<li><code>/device_fw_package_version</code> </li>
+</ul>
+
+<p><em>(Properties are returned in JSON format)</em> </p>
+
+<p>To retrieve device information from a connected peripheral programmatically, perform the following in the app: </p>
+
+<p><strong>1. Declare the content URI</strong> that identifies the data in the provider: </p>
+
+<pre class="prettyprint"><code>    
+    String DEVICE_INFO_URI = "content://com.symbol.devicecentral.provider/peripheral_info/device_info"; 
+</code></pre>
+
+<p><strong>2. Parse the JSON string</strong> using Android cursor query methods: </p>
+
+<pre class="prettyprint"><code>
+retrieveDeviceButton.setOnClickListener(new View.OnClickListener() { 
+    @Override 
+    public void onClick(View v) { 
+        fetchData(DEVICE_INFO_URI); 
+    } 
+}); 
+private void fetchData(String uri) { 
+    new FetchInfoTask().execute(uri); 
+} 
+private class FetchInfoTask extends AsyncTask&lt;String, Void, String&gt; { 
+        @Override 
+        protected String doInBackground(String... args) { 
+            String uri = args[0]; 
+            StringBuilder info = new StringBuilder(); 
+            try { 
+                Cursor cursor = getContentResolver().query(Uri.parse(uri), null, null, null, null); 
+                if (cursor != null &amp;&amp; cursor.moveToFirst()) { 
+                    JSONObject jsonObject = new JSONObject(cursor.getString(0)); 
+                    Iterator&lt;String&gt; keys = jsonObject.keys(); 
+                    if (keys.hasNext()) { 
+                        String key = keys.next(); 
+                        JSONObject details = jsonObject.getJSONObject(key); 
+                        for (Iterator&lt;String&gt; it = details.keys(); it.hasNext(); ) { 
+                            String field = it.next(); 
+                            info.append(field).append(": ").append(details.optString(field)).append("\n"); 
+                        } 
+                    } 
+                } 
+                if (cursor != null) { 
+                    cursor.close(); 
+                } 
+            } catch (Exception e) { 
+                Log.e(TAG, "Error fetching details", e); 
+                info.append("Error fetching details"); 
+            } 
+            return info.toString(); 
+        } 
+        @Override 
+        protected void onPostExecute(String result) { 
+            infoTextView.setText(result); 
+        } 
+    } 
+</code></pre>
+
+<h4 id="supportedbluetoothscanners-1" class="anchor"><a class="heading-anchor" href="#supportedbluetoothscanners-1"><span></span></a>Supported Bluetooth Scanners</h4>
+
+<ul>
+<li>DS2278</li>
+
+<li>DS3678</li>
+
+<li>DS8178</li>
+
+<li>LI3678</li>
+
+<li>RS2100</li>
+
+<li>RS507</li>
+
+<li>RS5100</li>
+
+<li>RS6000</li>
+
+<li>RS6100</li>
+</ul>
+
+<h4 id="supportedcordedscanners" class="anchor"><a class="heading-anchor" href="#supportedcordedscanners"><span></span></a>Supported Corded Scanners</h4>
+
+<ul>
+<li>RS5000</li>
+</ul>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>To retrieve information about a peripheral (e.g. battery status, etc.)</strong>:<br></p>
+  
+  <ul>
+  <li><strong>Zebra <a href="/devicecentral/latest/guide/setup/">Device Central</a> must be installed and running</strong> on the mobile device <br></li>
+  
+  <li><strong>The target peripheral must be connected to—and enabled on—the device</strong><br></li>
+  </ul>
+</blockquote>
+
+<hr>
+
+<h3 id="acquiresecureinfo" class="anchor"><a class="heading-anchor" href="#acquiresecureinfo"><span></span></a>Acquire Secure Info</h3>
+
+<p>Data acquired with the APIs in this section is considered <strong><em>sensitive</em></strong>. API values match those of Android system properties.</p>
+
+<h4 id="uri-3" class="anchor"><a class="heading-anchor" href="#uri-3"><span></span></a>URI:</h4>
+
+<ul>
+<li><code>content://oem_info/oem.zebra.secure/</code></li>
+</ul>
+
+<h4 id="apis-1" class="anchor"><a class="heading-anchor" href="#apis-1"><span></span></a>APIs:</h4>
+
+<ul>
+<li><code>ro_product_model</code></li>
+
+<li><code>build_serial</code></li>
+
+<li><code>part_number</code><i>†</i></li>
+
+<li><code>identity_device_id</code></li>
+
+<li><code>manifest_verify_info</code>
+
+
+<ul>
+<li><code>/ro.build.*</code>*</li>
+
+<li><code>/ro.device.*</code>*</li>
+
+<li><code>/ro.config.*</code>*</li>
+
+<li><code>/ro.product.*</code>*</li>
+
+<li><code>/ro.symbol.*</code>*</li>
+
+<li><code>/ro.boot.device.*</code>*</li>
+
+<li><code>/min_sdk</code></li>
+
+<li><code>/ro.vendor.hw_config.partnumber</code></li></ul>
+</li>
+
+<li><code>bt_mac</code></li>
+
+<li><code>persist.sys.reboot_count</code></li>
+
+<li><code>wifi_mac</code></li>
+
+<li><code>wifi_ap_mac</code></li>
+
+<li><code>wifi_ssid</code></li>
+
+<li><code>ethernet_mac</code></li>
+
+<li><code>ro.bluetooth.bt_filter</code> (<em>Qurvo BT chipset only</em>)</li>
+
+<li><code>sys.boot.reason</code><i>‡</i> </li>
+</ul>
+
+<p><i>†</i> <i><font size="1" color="DimGrey"> Requires OEMinfo 9.0.1.894. Supported only on devices running Android 14+.</font></i> </p>
+
+<p><i>‡</i> <i><font size="1" color="DimGrey"> Requires OEMinfo 9.0.1.894. Supported only on devices running Android 15+.</font></i> </p>
+
+<p>* <i><font size="1" color="DimGrey"> The wildcard character is supported for adb shell commands; exact API values vary by device.</font></i> </p>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>To retrieve peripheral information (e.g. Ethernet MAC address), the target peripheral must be connected to the device and enabled</strong>.</p>
+
+<hr>
+
+<h3 id="acquiresoftwareinfo" class="anchor"><a class="heading-anchor" href="#acquiresoftwareinfo"><span></span></a>Acquire Software Info</h3>
+
+<p>The API values below match those of Android system properties. </p>
+
+<h4 id="uri-4" class="anchor"><a class="heading-anchor" href="#uri-4"><span></span></a>URI:</h4>
+
+<ul>
+<li><code>content://oem_info/oem.zebra.software/</code></li>
+</ul>
+
+<h4 id="apis-2" class="anchor"><a class="heading-anchor" href="#apis-2"><span></span></a>APIs:</h4>
+
+<ul>
+<li><code>ro.os.delta.support.version</code></li>
+
+<li><code>ro.build.fingerprint</code></li>
+
+<li><code>ro.build.base.fingerprint</code></li>
+
+<li><code>ro.build.baseline</code></li>
+
+<li><code>ro.build.version.security.patch</code></li>
+
+<li><code>ro.build.security.critical</code></li>
+
+<li><code>ro.device.patch.version</code></li>
+
+<li><code>persist.sys.cfe.patchver</code></li>
+
+<li><code>ro.crypto.type</code></li>
+
+<li><code>persist.vendor.sys.touch_mode</code><i>†</i></li>
+
+<li><code>persist.sys.touch_mode</code><i>†</i></li>
+
+<li><code>zdm_version</code></li>
+
+<li><code>mx_version</code></li>
+</ul>
+
+<p><i>†</i> <i><font size="1" color="DimGrey"> Varies by Android version.</font></i> </p>
+
+<hr>
+
+<h3 id="acquirewaninfo" class="anchor"><a class="heading-anchor" href="#acquirewaninfo"><span></span></a>Acquire WAN Info</h3>
+
+<p>The API values below match those of Android system properties. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> To retrieve information about the cellular provider, subscriber ID or WWAN circuitry in use on a device, <strong>a SIM and/or corresponding circuitry must be installed and/or enabled</strong> on the device. </p>
+
+<h4 id="uri-5" class="anchor"><a class="heading-anchor" href="#uri-5"><span></span></a>URI:</h4>
+
+<ul>
+<li><code>content://oem_info/wan/</code></li>
+</ul>
+
+<!-- 6/5/24 removed per eng. TUT-91894
+    * `content://com.zebra.phone.provider/wan`
+ -->
+
+<h4 id="apis-3" class="anchor"><a class="heading-anchor" href="#apis-3"><span></span></a>APIs:</h4>
+
+<p>The following APIs can be used with the URI above to return the information described below. </p>
+
+<ul>
+<li><code>eid</code> - Embedded Identity Document (EID) unique to each eSIM</li>
+
+<li><code>imei</code> - International Mobile Equipment Identity (IMEI) unique to each mobile phone SIM slot</li>
+
+<li><code>telephony_sim_operator</code> - Mobile country code and mobile network code (MCCMNC) of the SIM's mobile service provider. <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong><a href="/mx/cellularmgr/#mcc-mnc-list">Learn more</a></strong>.</li>
+</ul>
+
+<h4 id="uri-6" class="anchor"><a class="heading-anchor" href="#uri-6"><span></span></a>URI:</h4>
+
+<ul>
+<li><code>content://com.zebra.phone.provider/wan</code></li>
+</ul>
+
+<h4 id="apis-4" class="anchor"><a class="heading-anchor" href="#apis-4"><span></span></a>APIs:</h4>
+
+<p>The following APIs can be used with the URI above to return the information described below. </p>
+
+<ul>
+<li><code>AllESIMProfilesInfo1</code> – The eSIM profile information of all the eSIM profiles* associated with the first slot; returned as a JSON-formatted string</li>
+
+<li><code>AllESIMProfilesInfo2</code> - The eSIM profile information of all the eSIM profiles* associated with the second slot; returned as a JSON-formatted string</li>
+
+<li><code>CarrierName1</code> – Carrier name associated with the SIM in the first SIM slot</li>
+
+<li><code>CarrierName2</code> - Carrier name associated with the SIM in the second SIM slot</li>
+
+<li><code>Eid1</code> - EID for the eSIM installed in the first SIM slot</li>
+
+<li><code>Eid2</code> - EID for the eSIM installed in the second SIM slot (if device is so equipped)<i>†</i></li>
+
+<li><code>Iccid1</code> - Integrated Circuit Card Identification (ICCID) information (a unique identifier for SIM and other circuit cards) associated with the SIM card in the first SIM slot</li>
+
+<li><code>Iccid2</code>- ICCID information associated with the SIM card in the second SIM slot (if device is so equipped)<i>†</i></li>
+
+<li><code>Imei1</code> - IMEI information for the first SIM slot</li>
+
+<li><code>Imei2</code> - IMEI information for the second SIM slot (if device is so equipped)<i>†</i></li>
+
+<li><code>Imsi1</code> - International Mobile Subscriber Identity (IMSI) (a unique number that identifies each user of a cellular network) associated with the SIM card in the first SIM slot</li>
+
+<li><code>Imsi2</code> - IMSI information associated with the SIM card in the second SIM slot (if device is so equipped)<i>†</i></li>
+
+<li><code>PreferredAPN</code> - The access point name (APN) currently set by the device user or the network provider for the device's data connection. Returns a JSON-formatted string containing the APN, MCC, MNC, NAME, TYPE, MVNO_TYPE and MVNO_MATCH_DATA.</li>
+
+<li><code>SimState1</code> – State of the SIM card in the first slot <br><strong>Possible values</strong>: 
+
+
+<ul>
+<li>“Present”</li>
+
+<li>“Absent”</li>
+
+<li>“Unknown”</li>
+
+<li>“Card Restricted”</li>
+
+<li>“Card I/O Error”</li></ul>
+</li>
+
+<li><code>SimState2</code> – State of the SIM card in the second slot (if device is so equipped)<i>†</i> <br><strong>Possible values</strong>: 
+
+
+<ul>
+<li>“Present”</li>
+
+<li>“Absent”</li>
+
+<li>“Unknown”</li>
+
+<li>“Card Restricted”</li>
+
+<li>“Card I/O Error”</li></ul>
+</li>
+</ul>
+
+<p>* <i><font size="1" color="DimGrey"> The JSON object element is repeated based on the number of eSIM profiles available on the respective eSIM chip. For example, if there are five eSIM profiles, there must also be five such JSON object elements for each profile. eSIM ICCID and eSIM IMSI are not guaranteed to be available for all profiles; some such profiles can have an empty string.</font></i> </p>
+
+<p><i>†</i> <i><font size="1" color="DimGrey"> Querying a slot not present in the device returns an empty string.</font></i> </p>
+
+<!-- 
+{"eSIMProfileInfo":[\{"eSIMProfileName":"<CarrierNameForTheProfile>","eSIMProfileStatus":"<Enabled/Disabled>","eSIMIccid":"<ICCID NoForTheProfiles>","eSIMIMSI":"<IMSIForTheProfile"}
+]}
+ -->
+
+<!-- 
+#### Example JSON 
+        :::XML
+
+    {"eSIMProfileInfo":
+        [ 
+            {
+            "eSIMProfileName":"<CarrierName>",
+            },
+
+            {
+            "eSIMProfileStatus":"<Enabled/Disabled>",
+            },
+
+            {
+            "eSIMIccid":"<ICCID NoForFirstProfiles>",
+            },
+
+            {
+            "eSIMIMSI":"<IMSIForFirstProfile"
+            }
+        ]        
+    }
+ -->
+
+<hr>
+
+<h3 id="notes" class="anchor"><a class="heading-anchor" href="#notes"><span></span></a>Notes</h3>
+
+<p>Data acquired through the OEMinfo content provider is subject to the rules and behavior listed below. </p>
+
+<ul>
+<li><strong>OEMinfo does NOT read system properties that can change at runtime</strong> (except OS update events).</li>
 
 <li><strong>OEMinfo reads system properties only after being signaled by the</strong> <code>BOOT_COMPLETE</code> event.
 
@@ -576,9 +1064,9 @@ String OSU_TS = “ts”;
 
 
 <ul>
-<li>The same set of <strong>system properties might not be readable on all devices</strong>.</li>
+<li><strong>The same set of system properties might not be readable on all devices</strong>.</li>
 
-<li>System properties might become restricted, removed or added after an OS update.</li></ul>
+<li><strong>System properties might become restricted, removed or added after an OS update</strong>.</li></ul>
 </li>
 </ul>
 
@@ -589,22 +1077,145 @@ String OSU_TS = “ts”;
 <h4 id="androiddeveloperdocs" class="anchor"><a class="heading-anchor" href="#androiddeveloperdocs"><span></span></a>Android Developer Docs</h4>
 
 <ul>
-<li><strong><a href="https://developer.android.com/guide/topics/providers/content-providers">Android Content Provider Basics</a></strong> | An Introduction</li>
+<li><strong><a href="https://developer.android.com/guide/topics/providers/content-providers">Android Content Provider Basics</a></strong> | An Introduction <i class="fa fa-external-link" style="color:#45AED6;"></i></li>
 
-<li><strong><a href="https://developer.android.com/guide/topics/providers/content-provider-creating">Creating a content provider</a></strong> | Why and how to share an app's data</li>
+<li><strong><a href="https://developer.android.com/guide/topics/providers/content-provider-creating">Creating a content provider</a></strong> | Why and how to share an app's data <i class="fa fa-external-link" style="color:#45AED6;"></i></li>
 
-<li><strong><a href="https://developer.android.com/reference/android/database/Cursor">Android Cursor docs</a></strong> | How to interface with a result data set</li>
+<li><strong><a href="https://developer.android.com/reference/android/database/Cursor">Android Cursor docs</a></strong> | How to interface with a result data set <i class="fa fa-external-link" style="color:#45AED6;"></i></li>
 
-<li><strong><a href="https://developer.android.com/reference/android/database/ContentObserver.html">Content Observer</a></strong> | Get a callback when data changes</li>
+<li><strong><a href="https://developer.android.com/reference/android/database/ContentObserver.html">Content Observer</a></strong> | Get a callback when data changes <i class="fa fa-external-link" style="color:#45AED6;"></i></li>
 </ul>
 
 <h4 id="articlesbyzebraengineers" class="anchor"><a class="heading-anchor" href="#articlesbyzebraengineers"><span></span></a>Articles by Zebra Engineers</h4>
 
 <ul>
-<li><strong><a href="https://developer.zebra.com/blog/access-serial-number-and-imei-mobile-computers-running-android-10">How to display serial and IMEI numbers on device</a></strong> | Sample app, instructions, source code</li>
+<li><strong><a href="https://developer.zebra.com/blog/access-serial-number-and-imei-mobile-computers-running-android-10">How to display serial and IMEI numbers on a device</a></strong> | Sample app, instructions, source code</li>
 
 <li><strong><a href="https://github.com/ZebraDevs/OEMIdentifiers-Java-Sample">Save OEM identifiers to a file on the device</a></strong> | Sample app, source code</li>
-</ul><p></p>
+</ul>
+
+<!-- 
+
+### Acquire Bluetooth MAC 
+
+> <i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> The Bluetooth radio must be enabled on the device to retrieve the Bluetooth MAC address using OEMinfo.
+
+1. **Get the AUTHORITY, PROVIDER and API** using the following command:<br>
+
+        String BT_MAC = "content://oem_info/oem.zebra.secure/bt_mac";
+2. **Get the data** (in this case the device's Bluetooth MAC address) by parsing the string using Android cursor query methods implemented in the following Java code:<br>
+
+
+        :::java
+        // Prepare the URI
+        public void getData() {
+            final Uri myUri = Uri.parse(BT_MAC);
+            new UpdateAsync().execute(myUri.toString());
+        }
+
+        // Always query for data in Async task or background thread
+        class UpdateAsync extends AsyncTask<String,Void,Cursor> {
+            private String myUri;
+
+        @Override
+        protected Cursor doInBackground(String... args) {
+            myUri = args[0];
+
+            // Query the content provider
+            ContentResolver cr = getContentResolver();
+            Cursor cursor = cr.query(Uri.parse(myUri),
+                            null, null, null, null);
+
+            // Read the cursor
+            cursor.moveToFirst();
+            String bluetoothMAC = cursor.getString(0);
+            Log.i(TAG, "The Bluetooth MAC is : ” + bluetoothMAC);            
+            return cursor;
+            }
+        }
+ -->
+
+<!-- 
+-----
+
+### Acquire IMEI
+
+4. **Get the AUTHORITY, PROVIDER and API** using the following command:<br>
+
+        String IMEI_URI = “content://oem_info/wan/imei”;
+5. **Get the data** (in this case the device IMEI number) by parsing the string using Android cursor query methods implemented in the following Java code:<br>
+
+        :::java
+        // Prepare the URI
+        public void getData() {
+            final Uri myUri = Uri.parse(IMEI_URI);
+            new UpdateAsync().execute(myUri.toString());
+        }
+
+        // Always query for data in Async task or background thread
+        class UpdateAsync extends AsyncTask<String,Void,Cursor> {
+            private String myUri;
+
+        @Override
+        protected Cursor doInBackground(String... args) {
+            myUri = args[0];
+
+            // Query the content provider
+            ContentResolver cr = getContentResolver();
+            Cursor cursor = cr.query(Uri.parse(myUri),
+                        null, null, null, null);
+
+            // Read the cursor
+            cursor.moveToFirst();
+            String imeiNumber = cursor.getString(0);
+            Log.i(TAG, "Device IMEI is : ” + imeiNumber);            
+            return cursor;
+            }
+        }
+
+-----
+
+
+-----
+
+### Acquire Serial Number 
+
+1. **Get the AUTHORITY, PROVIDER and API** using the following command:<br>
+
+        String SERIAL_URI = "content://oem_info/oem.zebra.secure/build_serial";
+2. **Get the data** (in this case the device serial number) by parsing the string using Android cursor query methods implemented in the following Java code:<br>
+
+
+        :::java
+        // Prepare the URI
+        public void getData() {
+            final Uri myUri = Uri.parse(SERIAL_URI);
+            new UpdateAsync().execute(myUri.toString());
+        }
+
+        // Always query for data in Async task or background thread
+        class UpdateAsync extends AsyncTask<String,Void,Cursor> {
+            private String myUri;
+
+        @Override
+        protected Cursor doInBackground(String... args) {
+            myUri = args[0];
+
+            // Query the content provider
+            ContentResolver cr = getContentResolver();
+            Cursor cursor = cr.query(Uri.parse(myUri),
+                            null, null, null, null);
+
+            // Read the cursor
+            cursor.moveToFirst();
+            String serialNumber = cursor.getString(0);
+            Log.i(TAG, "Device Serial Number is : ” + serialNumber);            
+            return cursor;
+            }
+        }
+
+**Skip to the [Callback section](#callbacks)** to see sample code for setting an app to be notified of changes to OEMinfo data. This Zebra-recommended practice can be helpful for monitoring non-static URIs.
+ --><p></p>
                                         
 
 
@@ -638,7 +1249,7 @@ String OSU_TS = “ts”;
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2020 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -656,6 +1267,15 @@ String OSU_TS = “ts”;
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

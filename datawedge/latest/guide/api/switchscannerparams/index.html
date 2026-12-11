@@ -68,7 +68,11 @@
                         <li class="navbar-text pull-left"><strong><a href="/">TechDocs Home</a></strong></li>
                         <p class="navbar-text">
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                         </p>
 
                     </ul>
@@ -79,42 +83,74 @@
 
 
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/about">
+=======
+                            <a href="/datawedge/15-0/guide/about">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     About
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/gettingstarted">
+=======
+                            <a href="/datawedge/15-0/guide/gettingstarted">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Get Started
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/profiles">
+=======
+                            <a href="/datawedge/15-0/guide/profiles">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Profiles
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/programmers-guides">
+=======
+                            <a href="/datawedge/15-0/guide/programmers-guides">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Guides
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/matrix">
+=======
+                            <a href="/datawedge/15-0/guide/matrix">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Feature Matrix
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/api">
+=======
+                            <a href="/datawedge/15-0/guide/api">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     APIs
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/samples">
+=======
+                            <a href="/datawedge/15-0/guide/samples">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Samples
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/faq">
+=======
+                            <a href="/datawedge/15-0/guide/faq">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     FAQ
                             </a>
                         </li>
@@ -124,7 +160,11 @@
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/search">
+=======
+                            <a href="/datawedge/15-0/search">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -247,7 +287,11 @@
                                     <h1 id="switch-scanner-params" class="anchor"><a class="heading-anchor" href="#switch-scanner-params"><span></span></a>Switch Scanner Params</h1>
                                     <p>
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     </p>
                                 </div>
                             </section>                    
@@ -262,13 +306,21 @@
 
                                         <p></p><h2 id="switch_scanner_params" class="anchor"><a class="heading-anchor" href="#switch_scanner_params"><span></span></a>SWITCH_SCANNER_PARAMS</h2>
 
-<p>Introduced in DataWedge 6.5.</p>
+<!-- Introduced in DataWedge 6.5. -->
 
-<p>Used to pass one or more <a href="../../input/barcode/#decoderselection">barcode, scanner and/or reader parameters</a> as intent extras, <strong><u>temporarily</u></strong> updating the settings of the active Profile. This API can be used to change scanner settings in response to changing conditions at any time. For example, a developer might wish to enable scanner illumination whenever a low-light condition is detected.</p>
+<p>Used to pass one or more <a href="../../input/barcode/#decoderselection">barcode, scanner and/or reader parameters</a> as intent extras, <strong><u>temporarily</u></strong> modifying the settings of the active Profile. It enables dynamic adjustments to scanner settings in response to changing conditions. For example, a developer might choose to enable scanner illumination when low-light conditions are detected. Any settings applied using this API are discarded upon the next Profile switch.</p>
 
-<blockquote>
-  <p><strong>Note</strong>: Settings configured by this API are discarded with the next Profile switch.</p>
-</blockquote>
+<h4 id="notes" class="anchor"><a class="heading-anchor" href="#notes"><span></span></a>Notes</h4>
+
+<p><strong>Pre-conditions and assumptions</strong>:</p>
+
+<ul>
+<li>DataWedge and the corresponding Profile must be enabled.</li>
+
+<li>Barcode scanning should be enabled in the active Profile.</li>
+
+<li>If the intent contains an invalid or unsupported scanner parameter or value, result code(s) will be sent.</li>
+</ul>
 
 <h3 id="functionprototype" class="anchor"><a class="heading-anchor" href="#functionprototype"><span></span></a>Function Prototype</h3>
 
@@ -367,18 +419,6 @@ i.putExtra("com.symbol.datawedge.api.SWITCH_SCANNER_PARAMS", bScannerParams);
 sendBroadcast(i);
 </code></pre>
 
-<h4 id="notes" class="anchor"><a class="heading-anchor" href="#notes"><span></span></a>Notes</h4>
-
-<p><strong>Pre-conditions and assumptions</strong>:</p>
-
-<ul>
-<li>DataWedge and the respective Profile must be enabled</li>
-
-<li>Barcode scanning should be enabled in the active Profile</li>
-
-<li>If Intent contains an invalid or unsupported scanner parameter or value, result code(s) will be sent</li>
-</ul>
-
 <hr>
 
 <p><strong>SEE ALSO</strong>:</p>
@@ -425,7 +465,7 @@ sendBroadcast(i);
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2024 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <div class="col-sm-2">
                         <!--

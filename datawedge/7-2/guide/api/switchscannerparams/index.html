@@ -77,9 +77,14 @@
                 </div>
             </div><!--/.container-->
         </nav><!--/nav-->
+<<<<<<< HEAD
 <!--  // ** USE ONLY FOR OUTDATED VERSIONS ** 
         <div class="alert alert-danger alert-dismissible fade in" role="alert"> <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button> <h4><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> A newer version of this documentation is available  <a href="https://techdocs.zebra.com" class="btn btn-danger">See the latest</a></h4></div>
 -->
+=======
+            <div class="alert alert-danger alert-dismissible fade in" role="alert"> <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button> <h4 id="-a-newer-version-of-this-documentation-is-available-see-the-latest" class="anchor"><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> A newer version of this product and documentation are available.  <a href="https://techdocs.zebra.com/datawedge" class="btn btn-danger">See the latest</a></h4></div>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     </header><!--/header-->
 <div class="container-fluid">
     <section id="blog">
@@ -95,7 +100,142 @@
                                 <div class="service-box wow fadeInRight">
                                     <div class="">
 
+<<<<<<< HEAD
                                         <h2 id="redirecting-to-techdocs-archive-site" class="anchor"><a class="heading-anchor" href="#redirecting-to-techdocs-archive-site"><span></span></a>Redirecting to TechDocs archive site...</h2>
+=======
+                                        <p></p><h2 id="switch_scanner_params" class="anchor"><a class="heading-anchor" href="#switch_scanner_params"><span></span></a>SWITCH_SCANNER_PARAMS</h2>
+
+<p>Introduced in DataWedge 6.5. </p>
+
+<p>Used to pass one or more <a href="../../input/barcode/#decoderselection">barcode, scanner and/or reader parameters</a> as intent extras, <strong><u>temporarily</u></strong> updating the settings of the active Profile. This API can be used to change scanner settings in response to changing conditions at any time. For example, a developer might wish to enable scanner illumination whenever a low-light condition is detected. </p>
+
+<blockquote>
+  <p><strong>Note</strong>: Settings configured by this API are discarded with the next Profile switch.</p>
+</blockquote>
+
+<h3 id="functionprototype" class="anchor"><a class="heading-anchor" href="#functionprototype"><span></span></a>Function Prototype</h3>
+
+<pre class="prettyprint"><code>Intent i = new Intent();
+i.setAction("com.symbol.datawedge.api.ACTION");
+i.putExtra("com.symbol.datawedge.api.SWITCH_SCANNER_PARAMS", &lt;bundle&gt;);
+</code></pre>
+
+<h3 id="parameters" class="anchor"><a class="heading-anchor" href="#parameters"><span></span></a>Parameters</h3>
+
+<p><strong>ACTION</strong> [String]: "com.symbol.datawedge.api.ACTION"</p>
+
+<p><strong>EXTRA_DATA</strong> [String]: "com.symbol.datawedge.api.SWITCH_SCANNER_PARAMS"</p>
+
+<p><strong>EXTRA_DATA</strong> [bundle]: "&lt;name, value&gt;" - Accepts scanner parameters as name-value pairs</p>
+
+<h3 id="resultcodes" class="anchor"><a class="heading-anchor" href="#resultcodes"><span></span></a>Result Codes</h3>
+
+<p>DataWedge returns the following error codes if the app includes the intent extras <code>SEND_RESULT</code> and <code>COMMAND_IDENTIFIER</code> to enable the app to get results using the DataWedge result intent mechanism. See <a href="#example">Example</a>, below. </p>
+
+<ul>
+<li><strong>DATAWEDGE_DISABLED -</strong> DataWedge is disabled</li>
+
+<li><strong>PROFILE_DISABLED -</strong> Profile is disabled</li>
+
+<li><strong>PLUGIN_DISABLED -</strong> Scanner plug-in is disabled</li>
+
+<li><strong>SCANNER_DISABLED -</strong> Scanner is disabled</li>
+
+<li><strong>PARAMETER_INVALID -</strong> Given scanner parameter is invalid</li>
+
+<li><strong>PARAMETER_NOT_SUPPORTED -</strong> Given scanner parameter is not supported</li>
+
+<li><strong>VALUE_INVALID -</strong> Given value for a scanner parameter is invalid</li>
+
+<li><strong>VALUE_NOT_SUPPORTED -</strong> Given value for a scanner parameter is not supported</li>
+</ul>
+
+<p>Also see the <a href="../resultinfo">Result Codes guide</a> for more information.  </p>
+
+<h3 id="returnvalues" class="anchor"><a class="heading-anchor" href="#returnvalues"><span></span></a>Return Values</h3>
+
+<p>Error and debug messages are logged to the Android logging system, which can be viewed and filtered by the logcat command. Use logcat from an ADB shell to view the log messages:</p>
+
+<pre class="prettyprint"><code>
+$ adb logcat -s DWAPI
+</code></pre>
+
+<p>Error messages are logged for invalid actions, missing parameters or other failures.</p>
+
+<hr>
+
+<h2 id="examplecode" class="anchor"><a class="heading-anchor" href="#examplecode"><span></span></a>Example Code</h2>
+
+<p>The code below passes an intent that switches a scanner parameter for the active scanner in the active profile. To verify results of the switch (or if errors are expected), include the intent extras <code>SEND_RESULT</code> and <code>COMMAND_IDENTIFIER</code> to get results (also shown).</p>
+
+<pre class="prettyprint"><code>    
+// create the intent and action
+    Intent i = new Intent();
+    i.setAction("com.symbol.datawedge.api.ACTION");
+
+    Bundle bScannerParams = new Bundle();
+    bScannerParams.putString("illumination_mode", "off");
+    bScannerParams.putString("decode_audio_feedback_uri", "Pollux");
+
+    i.putExtra("com.symbol.datawedge.api.SWITCH_SCANNER_PARAMS", bScannerParams);
+
+// generate result codes
+    i.putExtra(“SEND_RESULT”,"true");
+    i.putExtra("COMMAND_IDENTIFIER", "123456789"); //returned as it is with the result
+
+// send the intent
+    this.sendBroadcast(i);
+
+// register the broadcast receiver (for result codes)
+    :::javascript
+    String command = intent.getStringExtra("COMMAND");
+    String commandidentifier = intent.getStringExtra("COMMAND_IDENTIFIER");
+    String result = intent.getStringExtra("RESULT");
+
+    Bundle bundle = new Bundle();
+    String resultInfo = "";
+
+    if (intent.hasExtra("RESULT_INFO")) {
+        bundle = intent.getBundleExtra("RESULT_INFO");
+        Set&lt;String&gt; keys = bundle.keySet();
+            for (String key : keys) {
+                if(key.equalsIgnoreCase("RESULT_CODE")){
+                    resultInfo += key + ": " + Arrays.toString(bundle.getStringArray(key));
+                }else {
+                    resultInfo += key + ": " + bundle.getString(key) + "\n";
+            }
+        }
+    }
+</code></pre>
+
+<h3 id="notes" class="anchor"><a class="heading-anchor" href="#notes"><span></span></a>Notes</h3>
+
+<p><strong>Pre-conditions and assumptions</strong>:</p>
+
+<ul>
+<li>DataWedge and the respective Profile must be enabled</li>
+
+<li>Barcode scanning should be enabled in the active Profile</li>
+
+<li>If Intent contains an invalid or unsupported scanner parameter or value, result code(s) will be sent</li>
+</ul>
+
+<hr>
+
+<p><strong>SEE ALSO</strong>:</p>
+
+<p><a href="https://www.zebra.com/us/en/support-downloads.html">Zebra Support Central</a> | Integrator Guides, Product Manuals, Software Downloads and Support</p>
+
+<p><a href="https://developer.zebra.com/welcome">LaunchPad</a> | Zebra Developer Community</p>
+
+<p><a href="https://developer.android.com/reference/android/content/Intent.html">Intent</a> | Android Developers</p>
+
+<p><a href="https://developer.android.com/guide/components/intents-filters.html">Intents and Intent Filters</a> | Android Developers</p>
+
+<p><a href="https://www.vogella.com/tutorials/AndroidIntent/article.html">Android Intents</a> | Tutorial</p><p></p>
+                                        
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
                                     </div>
                                 </div>
@@ -144,9 +284,9 @@
                     <div class="col-sm-2">
                         <!--
                         <ul class="social-icons">
-                            <li><a href="http://www.facebook.com/pages/Zebra-Technologies/107703715989073"><i class="fa fa-facebook"></i></a></li>
+                            <li><a href="https://www.facebook.com/pages/Zebra-Technologies/107703715989073"><i class="fa fa-facebook"></i></a></li>
                             <li><a href="https://twitter.com/ZebraDevs"><i class="fa fa-twitter"></i></a></li>
-                            <li><a href="http://www.youtube.com/zebratechnologies/"><i class="fa fa-youtube"></i></a></li>
+                            <li><a href="https://www.youtube.com/zebratechnologies/"><i class="fa fa-youtube"></i></a></li>
                             <li><a href="https://www.linkedin.com/groups?home=&gid=3220074&trk=anet_ug_hm&goback=%2Egmr_3220074"><i class="fa fa-linkedin"></i></a></li>
                             <li><a href="https://github.com/developer-zebra"><i class="fa fa-github"></i></a></li>
                         </ul>

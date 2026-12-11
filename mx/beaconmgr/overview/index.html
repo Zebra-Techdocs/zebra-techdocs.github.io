@@ -1,0 +1,218 @@
+
+
+        <p>Beacon Manager (BeaconMgr) controls the signal emitted by the <strong>secondary Bluetooth Low Energy (BLE) radio</strong> of supported devices (see below) when powered off. To configure the <strong><em>primary</em> BLE radio</strong>, please see the <a href="https://developer.android.com/guide/topics/connectivity/bluetooth/ble-overview">Android BLE APIs</a> <i class="fa fa-external-link" style="color:#45AED6;"></i> and <a href="https://developer.android.com/reference/android/bluetooth/le/package-summary">Bluetooth LE classes</a> <i class="fa fa-external-link" style="color:#45AED6;"></i>.  </p>
+
+<p>The BLE beacon emitted from a device can be detected by an app running on another device. This can be useful for a variety of purposes, including finding misplaced devices. <strong>Beacon Manager facilitates administrative control over beacon contents and settings</strong> such as emission power and interval, which can help balance battery consumption with detectable range. </p>
+
+<p><strong>One solution that leverages BLE beaconing is Zebra Device Guardian</strong>, which is designed to locate misplaced devices by honing in on their BLE beacons. See <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <a href="/deviceguardian">Zebra Device Guardian</a> documentation for more information and the Zebra Support Portal for <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <a href="https://www.zebra.com/us/en/support-downloads/software/productivity-apps/device-tracker.html">compatible hardware</a>.</p>
+
+<blockquote>
+  <p><strong>Beacon Manager works with Google's Find My Device</strong> feature. <i class="fa fa-arrow-circle-down" style="color:#27AE60;"></i> <a href="#findmydevice">Learn more</a>. </p>
+</blockquote>
+
+<h3 id="supporteddevices" class="anchor"><a class="heading-anchor" href="#supporteddevices"><span></span></a>Supported Devices</h3>
+
+<ul>
+<li><a href="https://www.zebra.com/us/en/products/mobile-computers/handheld/ec50-ec55.html">EC50, EC55</a></li>
+
+<li><a href="https://www.zebra.com/us/en/support-downloads/mobile-computers/handheld/mc3300ax.html">MC3300ax</a> * </li>
+
+<li><a href="https://www.zebra.com/us/en/products/mobile-computers/handheld/mc3300.html">MC3300x</a> * </li>
+
+<li><a href="https://www.zebra.com/us/en/products/spec-sheets/mobile-computers/handheld/tc5x-series.html">TC5X series</a> *</li>
+</ul>
+
+<p>* <i><font size="1" color="DimGrey"> <em>Optional BLE-enabled battery required</em>. <i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> <strong>Some devices require a software update to operate with BeaconMgr</strong>.</font></i> </p>
+
+<!-- 
+Undated note: 
+Beacon Manager is supported on select GMS devices **that contain a secondary BLE radio** and are running Android 8.x Oreo and Android 10 (or later). This list currently includes:
+
+12/2/22- below removed per TUT-76621:
+### Licensing Notes
+
+* **An Extended BLE License is required** for access to Beacon Manager features on some devices. 
+* **If the license is expired or not present, the secondary BLE cannot be remotely configured** on the device and queries of the device return "**BLE beacon disabled**" until a license is applied.
+-->
+
+<h3 id="mainfunctionality" class="anchor"><a class="heading-anchor" href="#mainfunctionality"><span></span></a>Main Functionality</h3>
+
+<ul>
+<li><strong>Turn On/Off Beaconing</strong>: 
+
+
+<ul>
+<li>By secondary BLE radio when device is powered off </li>
+
+<li>If device was in "Airplane mode" before being powered off</li>
+
+<li>After battery is reinserted in powered-off device</li></ul>
+</li>
+
+<li>Set the beacon transmission power level  </li>
+
+<li>Set the transmission interval</li>
+
+<li><strong>Set beacon parameters for</strong>: 
+
+
+<ul>
+<li>Beacon type</li>
+
+<li>AltBeacon UUID </li>
+
+<li>AltBeacon ID1, ID2</li>
+
+<li>Custom beacon data</li>
+
+<li>Manufacturer Byte value</li>
+
+<li>Reference Received Signal Strength Indicator (RSSI) value</li></ul>
+</li>
+</ul>
+
+<p><em><strong>Note</strong>: In this document, the terms <strong>emission</strong> and <strong>transmission</strong> are used interchangeably</em>. </p>
+
+<hr>
+
+<h3 id="batterybasedblebehavior" class="anchor"><a class="heading-anchor" href="#batterybasedblebehavior"><span></span></a>Battery-based BLE Behavior</h3>
+
+<p><strong>The secondary BLE radio of some devices is located in the battery. Such devices are subject to the following behaviors</strong>: </p>
+
+<ul>
+<li><strong>Beacon Manager configuration settings are stored in the device <em>and</em> its BLE-equipped battery</strong>, if present. </li>
+
+<li><strong>Settings</strong> stored in the device <strong>are replicated in the battery only when the device is powered on</strong>. </li>
+
+<li>When BLE beaconing is enabled and the device is powered off, the battery emits a beacon using the preconfigured values as long as the battery remains in the device.</li>
+
+<li>If beaconing is enabled and the battery is removed from a device, beaconing stops. </li>
+
+<li><strong>When a BLE-configured and enabled battery is placed in a device, beaconing resumes</strong> within about 30 seconds <strong>according to the following</strong>: 
+
+
+<ul>
+<li>If the battery is reinserted into the device on which it was configured or that contains no Beacon Manager configuration values, the battery's last-saved values are used.</li>
+
+<li>If the battery is placed in a <strong>powered-off</strong> device other than the one in which it was configured, the battery behaves according to its last preconfigured values until the device is powered on, at which time the battery receives and applies the BLE settings stored on the device. </li></ul>
+</li>
+
+<li><strong>A beaconing-enabled battery removed from a device consumes a small amount of power</strong> to periodically detect whether it has been inserted into a device and should resume beaconing. </li>
+
+<li><strong>If beaconing is disabled</strong> on a BLE-equipped battery, <strong>it draws no power</strong> when removed from the device.   </li>
+</ul>
+
+<hr>
+
+<h3 id="findmydevice" class="anchor"><a class="heading-anchor" href="#findmydevice"><span></span></a>Find My Device</h3>
+
+<p><strong>Google's Find My Device (FMD) feature allows the registered owner of an Android device to locate a device remotely using a browser</strong>, <u>even if the device is powered-off</u>. FMD uses the device's primary BLE chip for offline beaconing, and supports all the device tracking capabilities previously associated only with secondary (battery) BLE. FMD is supported on some <a href="https://support.zebra.com/article/000022440">Zebra 6690-platform devices</a> running Android 15, including those listed below.   </p>
+
+<h4 id="devicesupport" class="anchor"><a class="heading-anchor" href="#devicesupport"><span></span></a>Device Support</h4>
+
+<p>FMD is supported only on Standard and Premium variants of the devices below; not supported on Essential/Professional-series devices. </p>
+
+<ul>
+<li>ET401 </li>
+
+<li>TC201<strong>*</strong> </li>
+
+<li>TC501</li>
+
+<li>TC701</li>
+</ul>
+
+<p><strong>*</strong> <i><font size="1" color="DimGrey"> Supports secondary BLE <u>and</u> FMD. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <b>When both secondary BLE and FMD are present in a device, secondary BLE takes precedence</b>. </font></i> </p>
+
+<h4 id="devicerequirements" class="anchor"><a class="heading-anchor" href="#devicerequirements"><span></span></a>Device Requirements</h4>
+
+<ul>
+<li>Android 15</li>
+
+<li>April, 2026 (or later) LifeGuard update<i>†</i> </li>
+
+<li>Zebra Device Guardian 2.5.1 (or later)</li>
+</ul>
+
+<p><i>†</i> <i><font size="1" color="DimGrey"> View the version on the device in <b>Settings &gt; About phone &gt; Build number</b>. FMD requires <code>ER-FULL-UPDATE-15-16-15-04-VG-U00-STD-ERS-04</code> or later. </font></i> </p>
+
+<h4 id="behaviornotes" class="anchor"><a class="heading-anchor" href="#behaviornotes"><span></span></a>Behavior Notes</h4>
+
+<ul>
+<li><strong>Unsupported BeaconMgr features</strong>: 
+
+
+<ul>
+<li>Beaconing In AirplaneMode</li>
+
+<li>Beaconing On Reinsert </li></ul>
+</li>
+
+<li><strong>If device is powered off</strong>... 
+
+
+<ul>
+<li>...while in Airplane Mode, FMD is disabled.</li>
+
+<li>...while Bluetooth or BLE are disabled, FMD is disabled.</li></ul>
+</li>
+
+<li><strong>If device shuts down following a critical battery event</strong>, beacon emissions continue<i>‡</i> for about...
+
+
+<ul>
+<li>Six (6) days on ET401 devices. </li>
+
+<li>Five (5) days TC501 and TC701 devices.</li>
+
+<li>Three (3) to seven (7) days on TC201 devices. </li></ul>
+</li>
+</ul>
+
+<p><i>‡</i> <i><font size="1" color="DimGrey"> FMD beaconing time while on battery varies based on <a href="#transmit-interval">Transmit Interval</a> and <a href="#transmit-power-level">Transmit Power Level</a> parameter settings.</font></i> </p>
+
+<hr>
+
+<h3 id="firmwareupdates" class="anchor"><a class="heading-anchor" href="#firmwareupdates"><span></span></a>Firmware Updates</h3>
+
+<p><strong>Secondary BLE radio firmware is updated as part of a device OS update</strong>, subject to the conditions and behaviors shown below.</p>
+
+<ul>
+<li><strong>On devices with battery firmware 3.08 (or later), a BLE firmware update is initiated after the final reboot</strong> following an OS update.</li>
+
+<li><strong>Battery firmware 3.08 (or later) is updated following an OS update only if</strong>: 
+
+
+<ul>
+<li><strong>New firmware is available</strong></li>
+
+<li><strong>The device is not in provisioning mode</strong> (i.e. "Device Owner" mode or SOTI lockdown)</li></ul>
+</li>
+
+<li><strong>Firmware updates are performed over the primary BLE radio</strong>, which requires the following: 
+
+
+<ul>
+<li><strong>Bluetooth turned on</strong> (see <a href="/mx/wirelessmgr">Wireless Manager</a>) </li>
+
+<li><strong>Device battery level <u>greater than 50 percent</u></strong></li></ul>
+</li>
+
+<li><strong>If Bluetooth is off, the Beacon Configuration service requests user consent to Turn On Bluetooth</strong> and allow the update to be performed after the reboot. If consent is not immediately given, consent is requested on subsequent device reboots and/or when the Bluetooth radio is reset.</li>
+
+<li><strong>A firmware update procedure requires about one (1) minute to complete</strong>; update progress is displayed in the Notification pull-down panel for each of the two Bluetooth components being updated.</li>
+
+<li><strong>Failed updates of secondary BLE firmware timeout after five (5) minutes</strong>.  </li>
+
+<li><strong>The current firmware version</strong> (if a BLE battery is present in device) can be <strong>seen in About Phone &gt; SW Components &gt; BLE FW</strong>.</li>
+
+<li>Downgrading firmware is NOT supported. </li>
+</ul>
+
+<!-- 10/13/22- (TUT-73936) removed as 2nd item per eng.  
+* **Devices with firmware _prior_ to 3.08** can be upgraded to 3.08 or later using the **[nRF app](https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp&hl=en_US&gl=US)** (and userdebug builds).
+-->
+
+<hr>
+
+

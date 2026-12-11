@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en"><head>
+
     <meta charset="utf-8">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
@@ -32,9 +33,20 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -59,6 +71,7 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             ZDS
+                                            14.0.3.1016
                         </p>
 
                     </ul>
@@ -200,6 +213,7 @@
                                     <h1 id="frequently-asked-questions" class="anchor"><a class="heading-anchor" href="#frequently-asked-questions"><span></span></a>Frequently Asked Questions</h1>
                                     <p>
                                             ZDS
+                                            14.0.3.1016
                                     </p>
                                 </div>
                             </section>                    
@@ -212,14 +226,55 @@
                                 <div class="service-box wow fadeInRight">
                                     <div class="">
 
-                                        <p></p><h3 id="qwhatistheapplicationnameofthezdsagentonthedevice" class="anchor"><a class="heading-anchor" href="#qwhatistheapplicationnameofthezdsagentonthedevice"><span></span></a>Q: What is the application name of the ZDS agent on the device?</h3>
+                                        <p></p><blockquote>
+  <p><i class="fa fa-calendar" style="color:#27AE60;"></i> <strong>PAGE UPDATED: April 10, 2026</strong></p>
+</blockquote>
 
-<p><strong>A: The current ZDS agent is implemented as two files</strong>:</p>
+<hr>
+
+<p></p><h2 id="generalquestions" class="anchor"><a class="heading-anchor" href="#generalquestions"><span></span></a>General Questions</h2>
+
+<h3 id="canideterminewhendatawaslastuploaded" class="anchor"><a class="heading-anchor" href="#canideterminewhendatawaslastuploaded"><span></span></a>Can I determine when data was last uploaded?</h3>
+
+<p><strong>Yes. Open the Zebra Data Service app on the device and scroll to the bottom of the screen</strong>. The date and time of the most recent upload is shown in the "Device data last uploaded" box. </p>
+
+<hr>
+
+<h3 id="isthereawaytodeterminewhethertheselfupdateanduploadurlsarereachablefromthedevice" class="anchor"><a class="heading-anchor" href="#isthereawaytodeterminewhethertheselfupdateanduploadurlsarereachablefromthedevice"><span></span></a>Is there a way to determine whether the self-update and upload URLs are reachable from the device?</h3>
+
+<p><strong>Yes. Open the Zebra Data Service app and tap the gear icon in the top right corner</strong>. The settings screen should display "Reachable" for "Data Upload" and "Self Update" connectivity. </p>
+
+<hr>
+
+<h3 id="howcaniseewhichdatacollectionpointsareenabledafteranupdate" class="anchor"><a class="heading-anchor" href="#howcaniseewhichdatacollectionpointsareenabledafteranupdate"><span></span></a>How can I see which data-collection points are enabled after an update?</h3>
+
+<p><strong>To view the data points being collected on the device</strong>: </p>
+
+<ol>
+<li><strong>Open the Zebra Data Service app</strong>.</li>
+
+<li><strong>Tap the gear icon</strong> in the top-right corner. </li>
+
+<li><strong>Scroll to the bottom</strong> of the Settings screen.</li>
+
+<li><strong>Tap the download config button</strong>, which downloads the current ZDS configuration in <code>.csv</code> file format. </li>
+
+<li><strong>Pull the file from</strong>:<br>
+<code>/sdcard/zds_config.csv</code> </li>
+</ol>
+
+<hr>
+
+<h3 id="qwhatistheapplicationnameofthezdsagentonthedevice" class="anchor"><a class="heading-anchor" href="#qwhatistheapplicationnameofthezdsagentonthedevice"><span></span></a>Q: What is the application name of the ZDS agent on the device?</h3>
+
+<p><strong>A: The current ZDS agent is implemented as three files</strong>:</p>
 
 <ul>
-<li><strong>Zebra Data Service</strong> | Main analytics engine (2 MB)</li>
+<li><strong>Zebra Data Service</strong> | Main analytics engine (11MB)</li>
 
-<li><strong>Zebra Data Service Plugin</strong> | Data collection plug-in (0.2 MB)</li>
+<li><strong>Zebra Data Service Plugin</strong> | Data collection plug-in (3MB)</li>
+
+<li><strong>System helper</strong> | Privileged data collection (~ 1MB)</li>
 </ul>
 
 <blockquote>
@@ -237,8 +292,6 @@
 <ul>
 <li><strong>URL</strong>: <code>https://analytics.zebra.com</code></li>
 
-<li><strong>IP Address</strong>: <code>104.198.59.61</code></li>
-
 <li><strong>Port</strong>: <code>443</code></li>
 </ul>
 
@@ -247,19 +300,26 @@
 <ul>
 <li><strong>URL</strong>: <code>https://device-https.savannacore.zebra.com</code></li>
 
-<li><strong>IP Address</strong>: <code>34.68.84.87</code></li>
-
 <li><strong>Port</strong>: <code>443</code><br>
 <em>This server uses Certificate-based Mutual Authentication</em>.</li>
 </ul>
 
+<<<<<<< HEAD
 <blockquote>
   <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Zebra recommends using DNS server names (instead of IP addresses) when whitelisting</strong> (aka "allowlisting") to avoid service interruptions and required router changes if IP addresses change in the future.</p>
 </blockquote>
 
 <hr>
+=======
+<!-- 4/23/26 now dynamic, removed per eng
+* **IP Address**: `104.198.59.61`
+* **IP Address**: `34.68.84.87`
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
-<!-- 5/6/21- changed but not published. To undo, also remove IP addresses from above. 
+> <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> **Zebra recommends using DNS server names (instead of IP addresses) when whitelisting** (aka "allow-listing") to avoid service interruptions and required router changes if IP addresses change in the future.
+
+
+5/6/21- changed but not published. To undo, also remove IP addresses from above. 
 
 ###Q: Can Zebra provide the ZDS server's IP address to help facilitate firewall setup?
 
@@ -274,15 +334,154 @@
 ----- 
 -->
 
-<h3 id="qhowfrequentlydoesthezdsagentuploaddevicedatatotheserver" class="anchor"><a class="heading-anchor" href="#qhowfrequentlydoesthezdsagentuploaddevicedatatotheserver"><span></span></a>Q: How frequently does the ZDS Agent upload device data to the server?</h3>
+<hr>
 
-<p><strong>A: The default upload frequency is once every 15 days</strong> (<code>ZDS 10.0.6</code> and later). Prior versions update once every 24 hours. </p>
+<h3 id="qhowcanideterminewhethertherequiredserversarevisibletozdsfromdevices" class="anchor"><a class="heading-anchor" href="#qhowcanideterminewhethertherequiredserversarevisibletozdsfromdevices"><span></span></a>Q: How can I determine whether the required servers are visible to ZDS from devices?</h3>
+
+<p><strong>A: Zebra recommends using ping or a similar network tool to confirm communication</strong> between the device network and the ZDS server(s). Once such a connection is verified, all devices on that network should be able to connect to and send collected data to the server(s).</p>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> The Zebra Data Service itself uses the following sites, <strong>all of which must be visible on the network</strong> for ZDS operation: </p>
+
+<ul>
+<li><code>connectivitycheck.android.com</code></li>
+
+<li><code>connectivitycheck.gstatic.com</code></li>
+
+<li><code>www.google.com</code> </li>
+</ul>
 
 <hr>
 
 <h3 id="qisthetimeoftheuploadthesameforeverydevice" class="anchor"><a class="heading-anchor" href="#qisthetimeoftheuploadthesameforeverydevice"><span></span></a>Q: Is the time of the upload the same for every device?</h3>
 
-<p><strong>A: No, the upload time is different for each device. It begins when the device is first powered up and cannot be changed or configured to vary by connection or network type. The first upload occurs approximately 24 hours after first boot. Upload times are designed to vary randomly by three minutes (plus or minus) to help spread inbound server traffic throuhgout the period. To view the latest upload time for a device, see <a href="../setup/#checkzdsstatus">Check ZDS Status</a> in the Setup guide</strong>. </p>
+<p><strong>A: No, the upload time is different for each device. It begins when the device is first powered up and cannot be changed or configured to vary by connection or network type. The first upload occurs approximately 24 hours after first boot. Upload times are designed to vary randomly by three minutes (plus or minus) to help spread inbound server traffic throughout the period. To view the latest upload time for a device, see <a href="../setup/#checkzdsstatus">Check ZDS Status</a> in the Setup guide</strong>. </p>
+
+<hr>
+
+<h3 id="qwhatisthesizeofthezdsupdatedownload" class="anchor"><a class="heading-anchor" href="#qwhatisthesizeofthezdsupdatedownload"><span></span></a>Q: What is the size of the ZDS update download?</h3>
+
+<p><strong>A: The size of ZDS components can vary, but its maximum download size is about 10MB* in total. The system consists of the following components</strong>: </p>
+
+<ul>
+<li>ZDS Client and Plug-in components (combined size: 15MB)</li>
+
+<li>Zebra Common Transport Layer (~ 11MB)</li>
+
+<li>Zebra Life Guard Enablement (LGE) Client (~ 2MB)</li>
+
+<li>Zebra License Manager (~ 54MB)</li>
+
+<li>System Helper (~ 43KB)</li>
+</ul>
+
+<p>*<i><font size="2" color="grey">Not all components are updated with every download.</font></i></p>
+
+<hr>
+
+<h3 id="qdoeszdsselfupdate" class="anchor"><a class="heading-anchor" href="#qdoeszdsselfupdate"><span></span></a>Q: Does ZDS self-update?</h3>
+
+<p><strong>A: Yes</strong>. The preinstalled Zebra applications listed below are configured to self-update as new versions become available. This ensures that Zebra devices always have the latest features and capabilities. </p>
+
+<ul>
+<li><strong>Zebra Data Service</strong></li>
+
+<li><strong>LifeGuard-Over-the-Air client app</strong></li>
+
+<li><strong>Zebra Common Transport Layer</strong> (CTL)</li>
+</ul>
+
+<hr>
+
+<h3 id="qwhatserverendpointsareusedtoupdatethezdsandlifeguardotaclientapps" class="anchor"><a class="heading-anchor" href="#qwhatserverendpointsareusedtoupdatethezdsandlifeguardotaclientapps"><span></span></a>Q: What server endpoints are used to update the ZDS and Lifeguard OTA client apps?</h3>
+
+<p>A: All such apps are downloaded from <a href="https://analytics.zebra.com">https://analytics.zebra.com</a>, TCP port: 443</p>
+
+<hr>
+
+<h3 id="qhowoftendoeszdscheckforavailableupdates" class="anchor"><a class="heading-anchor" href="#qhowoftendoeszdscheckforavailableupdates"><span></span></a>Q: How often does ZDS check for available updates?</h3>
+
+<p><strong>A: ZDS polls Zebra servers for updates once every 24 hours and every time the device reboots</strong>. One or more ZDS components are generally updated once every 3-4 months.</p>
+
+<hr>
+
+<h3 id="qcanupdatesofthezdsagentbedisabled" class="anchor"><a class="heading-anchor" href="#qcanupdatesofthezdsagentbedisabled"><span></span></a>Q: Can updates of the ZDS agent be disabled?</h3>
+
+<p><strong>A: Not directly, but ZDS updates can be prevented by using an enterprise mobile management (EMM) system to lock device apps to a specific ZDS version. However, <u>Zebra recommends keeping ZDS updates enabled</u> to ensure the highest levels of security, stability, feature enhancement and bug fixes</strong>. </p>
+
+<hr>
+
+<h3 id="qcananyzdsparameterscanbechanged" class="anchor"><a class="heading-anchor" href="#qcananyzdsparameterscanbechanged"><span></span></a>Q: Can any ZDS parameters can be changed?</h3>
+
+<p><strong>A: Yes, Zebra allows organizations to request changes to the following ZDS parameters</strong>: </p>
+
+<ul>
+<li>Data collection (On/Off)</li>
+
+<li>Upload frequency (default = once every 24 hrs.)</li>
+
+<li>Data collection for certain individual events</li>
+</ul>
+
+<p><strong>Contact <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">Zebra support</a> for more information about changing ZDS parameters</strong>. </p>
+
+<hr>
+
+<h3 id="qhowcanthecurrentzdsparametersbechanged" class="anchor"><a class="heading-anchor" href="#qhowcanthecurrentzdsparametersbechanged"><span></span></a>Q: How can the current ZDS parameters be changed?</h3>
+
+<p><strong>A: The ZDS settings on a device can be changed in two ways</strong>: </p>
+
+<ul>
+<li>Through the device UI (see <a href="../setup">Setup section</a>). </li>
+
+<li>By scanning a barcode that contains changes to the <a href="/mx/analyticsmgr">Analytics Manager CSP</a>. </li>
+</ul>
+
+<p><strong>Contact <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">Zebra support</a> for more information about changing ZDS parameters</strong>. </p>
+
+<hr>
+
+<!-- ### Q: Where does the ZDS device-settings barcode come from? 
+
+**A: The barcode for changing ZDS settings on a device is generated using Zebra StageNow. [Learn more](/stagenow)**. 
+
+-----
+-->
+
+<h3 id="qwhichzebradevicesaresupported" class="anchor"><a class="heading-anchor" href="#qwhichzebradevicesaresupported"><span></span></a>Q: Which Zebra devices are supported?</h3>
+
+<p><strong>A: Most Zebra devices support data collection. See the About ZDS page for the full list of <a href="../about/#supporteddevices">supported devices</a></strong>. </p>
+
+<hr>
+
+<p><a id="rul"></a></p>
+
+<h3 id="qwhyisntremainingusefulliferulinformationvisibleandoraccurateformydevices" class="anchor"><a class="heading-anchor" href="#qwhyisntremainingusefulliferulinformationvisibleandoraccurateformydevices"><span></span></a>Q: Why isn't Remaining Useful Life (RUL) information visible and/or accurate for my devices?</h3>
+
+<p><strong>A: Reporting of RUL information is best supported on devices running Android 7, 8 and 10</strong> (and later). On devices running Android 4, 5, 6 and 9, RUL reports are less accurate. </p>
+
+<hr>
+
+<h3 id="qwhycantiseetheeulascreenonmydevice" class="anchor"><a class="heading-anchor" href="#qwhycantiseetheeulascreenonmydevice"><span></span></a>Q: Why can't I see the EULA screen on my device?</h3>
+
+<p><strong>A: Some older versions of the ZDS agent did not display the end-user license agreement screen. To view the EULA, update ZDS to the latest version. Contact <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">Zebra support</a> for more information</strong>. </p>
+
+<hr>
+
+<h3 id="qwherecanigetzdsconfigurationfilesforvisibilityiqforesightviqfandproactivebatteryreplacementpbrservices" class="anchor"><a class="heading-anchor" href="#qwherecanigetzdsconfigurationfilesforvisibilityiqforesightviqfandproactivebatteryreplacementpbrservices"><span></span></a>Q: Where can I get ZDS configuration files for VisibilityIQ Foresight (VIQF) and Proactive Battery Replacement (PBR) services?</h3>
+
+<p><strong>A: ZDS configuration files for VIQF and PBR customers can be found on the <a href="https://www.zebra.com/us/en/support-downloads/hdn/visibilityiq-foresight-order-onboarding.html">VIQF landing page</a></strong>.</p>
+
+<p><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> VIQF and PBR configurations are required only for customers of those services. Applying their configurations without a subscription can cause unwanted device behavior. </p>
+
+<hr>
+
+<h2 id="datacollection" class="anchor"><a class="heading-anchor" href="#datacollection"><span></span></a>Data Collection</h2>
+
+<hr>
+
+<h3 id="qhowfrequentlydoesthezdsagentuploaddevicedatatotheserver" class="anchor"><a class="heading-anchor" href="#qhowfrequentlydoesthezdsagentuploaddevicedatatotheserver"><span></span></a>Q: How frequently does the ZDS Agent upload device data to the server?</h3>
+
+<p><strong>A: The default upload frequency is once every 24 hours</strong>. </p>
 
 <hr>
 
@@ -304,99 +503,37 @@
 
 <hr>
 
-<h3 id="qwhatisthesizeofthezdsupdatedownload" class="anchor"><a class="heading-anchor" href="#qwhatisthesizeofthezdsupdatedownload"><span></span></a>Q: What is the size of the ZDS update download?</h3>
-
-<p><strong>A: The size of ZDS components can vary, but its maximum download size is about 10MB* in total. The system consists of the following components</strong>: </p>
-
-<ul>
-<li>ZDS Client and Plug-in components (combined size: 2.2–4MB)</li>
-
-<li>Zebra Common Transport Layer (about 4MB)</li>
-
-<li>Zebra Life Guard Enablement (LGE) Client (about 2MB)</li>
-</ul>
-
-<p>*<i><font size="2" color="grey">Not all components are downloaded with every update.</font></i></p>
-
-<hr>
-
-<h3 id="qdoeszdsselfupdate" class="anchor"><a class="heading-anchor" href="#qdoeszdsselfupdate"><span></span></a>Q: Does ZDS self-update?</h3>
-
-<p><strong>A: Yes, Zebra updates one or more ZDS components every 3-4 months</strong>.</p>
-
-<hr>
-
-<h3 id="qhowoftendoeszdscheckforavailableupdates" class="anchor"><a class="heading-anchor" href="#qhowoftendoeszdscheckforavailableupdates"><span></span></a>Q: How often does ZDS check for available updates?</h3>
-
-<p><strong>A: ZDS polls Zebra servers for updates once every 24 hours and every time the device reboots</strong>.</p>
-
-<hr>
-
-<h3 id="qcanupdatesofthezdsagentbedisabled" class="anchor"><a class="heading-anchor" href="#qcanupdatesofthezdsagentbedisabled"><span></span></a>Q: Can updates of the ZDS agent be disabled?</h3>
-
-<p><strong>A: Not directly, but ZDS updates can be prevented by using an enterprise mobile management (EMM) system to lock device apps to a specific ZDS version. However, <u>Zebra recommends keeping ZDS updates enabled</u> to ensure the highest levels of security, stability, feature enhancement and bug fixes</strong>. </p>
-
-<hr>
-
-<h3 id="qcananyzdsparameterscanbechanged" class="anchor"><a class="heading-anchor" href="#qcananyzdsparameterscanbechanged"><span></span></a>Q: Can any ZDS parameters can be changed?</h3>
-
-<p><strong>A: Yes, ZDS allows changes to the following parameters</strong>: </p>
-
-<ul>
-<li>Data collection (On/Off)</li>
-
-<li>Upload frequency (default = once every 24 hrs.)</li>
-
-<li>Data collection for certain individual events</li>
-</ul>
-
-<hr>
-
-<h3 id="qhowcanthecurrentzdsparametersbechanged" class="anchor"><a class="heading-anchor" href="#qhowcanthecurrentzdsparametersbechanged"><span></span></a>Q: How can the current ZDS parameters be changed?</h3>
-
-<p><strong>A: The ZDS settings on a device can be changed in two ways</strong>: </p>
-
-<ul>
-<li>Through the device UI (see <a href="../setup">Setup section</a>). </li>
-
-<li>By scanning a barcode that contains changes to the <a href="/mx/analyticsmgr">Analytics Manager CSP</a>. </li>
-</ul>
-
-<p><strong>Contact <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">Zebra support</a> for more information about changing ZDS parameters</strong>. </p>
-
-<hr>
-
-<h3 id="qwheredoesthezdsdevicesettingsbarcodecomefrom" class="anchor"><a class="heading-anchor" href="#qwheredoesthezdsdevicesettingsbarcodecomefrom"><span></span></a>Q: Where does the ZDS device-settings barcode come from?</h3>
-
-<p><strong>A: The barcode for changing ZDS settings on a device is generated using Zebra StageNow. <a href="/stagenow">Learn more</a></strong>. </p>
-
-<hr>
-
 <h3 id="qwhatdataiscollectedfromthedevice" class="anchor"><a class="heading-anchor" href="#qwhatdataiscollectedfromthedevice"><span></span></a>Q: What data is collected from the device?</h3>
 
 <p><strong>A: ZDS collects data about device hardware, app info and usage, network communications, location and many other parameters. See the About ZDS page for a complete <a href="../about/#datacollected">list of data collected</a></strong>. </p>
 
 <hr>
 
-<h3 id="qwhichzebradevicesaresupported" class="anchor"><a class="heading-anchor" href="#qwhichzebradevicesaresupported"><span></span></a>Q: Which Zebra devices are supported?</h3>
-
-<p><strong>A: Most Zebra devices support data collection. See the About ZDS page for the full list of <a href="../about/#supporteddevices">supported devices</a></strong>. </p>
+<h2 id="android13devices" class="anchor"><a class="heading-anchor" href="#android13devices"><span></span></a>Android 13 Devices</h2>
 
 <hr>
 
-<p><a id="rul"></a></p>
+<h3 id="qwillandroid7810and11zdsconfigurationprofilesandorbarcodesworkwithandroid13" class="anchor"><a class="heading-anchor" href="#qwillandroid7810and11zdsconfigurationprofilesandorbarcodesworkwithandroid13"><span></span></a>Q: Will Android 7, 8, 10 and 11 ZDS configuration Profiles and/or barcodes work with Android 13?</h3>
 
-<h3 id="qwhyisntremainingusefulliferulinformationvisibleandoraccurateformydevices" class="anchor"><a class="heading-anchor" href="#qwhyisntremainingusefulliferulinformationvisibleandoraccurateformydevices"><span></span></a>Q: Why isn't Remaining Useful Life (RUL) information visible and/or accurate for my devices?</h3>
-
-<p><strong>A: Reporting of RUL information is best supported on devices running Android 7, 8 and 10</strong> (and later). On devices running Android 4, 5, 6 and 9, Remaining Useful Life reports are less accurate. </p>
+<p><strong>A: No. XML-based files and barcodes for configuring ZDS on devices with Android 7, 8, 10 and 11 will NOT work on devices with Android 13 or later. Such devices require new configuration files and/or barcodes to be created for all ZDS configuration changes</strong> from default settings. For more information, please contact your Zebra account manager, sales engineer or VisibilityIQ representative. </p>
 
 <hr>
 
-<h3 id="qwhycantiseetheeulascreenonmydevice" class="anchor"><a class="heading-anchor" href="#qwhycantiseetheeulascreenonmydevice"><span></span></a>Q: Why can't I see the EULA screen on my device?</h3>
+<h3 id="whathappenstozdsconfigurationsettingswhenadeviceisupgradedfromandroid10or11toandroid13" class="anchor"><a class="heading-anchor" href="#whathappenstozdsconfigurationsettingswhenadeviceisupgradedfromandroid10or11toandroid13"><span></span></a>What happens to ZDS configuration settings when a device is upgraded from Android 10 or 11 to Android 13?</h3>
 
-<p><strong>A: Some older versions of the ZDS agent did not display the end-user license agreement screen. To view the EULA, update ZDS to the latest version. Contact <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">Zebra support</a> for more information</strong>. </p>
+<p><strong>A: All previously applied configurations are preserved</strong>; no additional actions are required to restore settings.</p>
 
-<hr><p></p>
+<hr>
+
+<h3 id="qwhathappenstothezdsconfigurationwhenadeviceupgradesfromandroid8toandroid13" class="anchor"><a class="heading-anchor" href="#qwhathappenstothezdsconfigurationwhenadeviceupgradesfromandroid8toandroid13"><span></span></a>Q: What happens to the ZDS configuration when a device upgrades from Android 8 to Android 13?</h3>
+
+<p><strong>A: After a device is upgraded to Android 13 from Android 8, previously applied ZDS settings (e.g. WLAN, GPS, etc.) are removed and the ZDS data collection frequency reverts to once every 24 hours</strong>. If configuration changes are needed, new configuration files must be created and applied. For more information, please contact your Zebra account manager, sales engineer or VisibilityIQ representative.</p>
+
+<hr>
+
+<h3 id="qdoesmigrationtoandroid13requireanyadditionalstepsforzds" class="anchor"><a class="heading-anchor" href="#qdoesmigrationtoandroid13requireanyadditionalstepsforzds"><span></span></a>Q: Does migration to Android 13 require any additional steps for ZDS ?</h3>
+
+<p><strong>A: No. <a href="https://techdocs.zebra.com/lifeguard/a13/#migrationprocedure">Upgrading a device to Android 13</a> requires no additional steps for ZDS</strong> unless changes are required to its default settings (see above). </p><p></p>
                                         
 
 
@@ -430,7 +567,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -448,6 +585,15 @@
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

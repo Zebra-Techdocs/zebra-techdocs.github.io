@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="secure-nfc-programmers" class="anchor"><a class="heading-anchor" href="#secure-nfc-programmers"><span></span></a>Secure NFC Programmer’s</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -263,7 +264,7 @@
 <p>The EMDK for Android provides developers with a comprehensive set of tools to easily create Secure NFC application for use with the Zebra Technologies Corporation mobility device.</p>
 
 <blockquote>
-  <p>NOTE: Your application should leverage the <a href="http://developer.android.com/reference/android/nfc/package-summary.html">android NFC APIs</a> to read standard NFC tags. The EMDK Secure NFC API allows you to securely communicate with the tags such as  MifareDesfire, MifarePlus SL3 using the Secure Access Module (SAM).</p>
+  <p>NOTE: Your application should leverage the <a href="http://developer.android.com/reference/android/nfc/package-summary.html">android NFC APIs</a> to read standard NFC tags. The EMDK Secure NFC API allows you to securely communicate with the tags such as MifareDesfire, MifarePlus SL3 using the Secure Access Module (SAM).</p>
   
   <p><code>At this time only MifarePlus 4K memory contactless Security level 3 cards are not supported, only 2k cards are supported.</code></p>
 </blockquote>
@@ -448,7 +449,7 @@
 
 <p><strong>Reset Record</strong></p>
 
-<p>Resets cyclic or linear record file to empty state. Preceding authentication, with key specified for Read&amp;Write access is required. The transaction  has to be committed after reset call without which the changes will get invalidated.</p>
+<p>Resets cyclic or linear record file to empty state. Preceding authentication, with key specified for Read&amp;Write access is required. The transaction has to be committed after reset call without which the changes will get invalidated.</p>
 
 <h3 id="exampleusage-2" class="anchor"><a class="heading-anchor" href="#exampleusage-2"><span></span></a>Example Usage</h3>
 
@@ -457,7 +458,7 @@
 <pre class="prettyprint"><code>    
     SamKey lSamKeyForReadWrite = new SamKey();
     lSamKeyForReadWrite.keyNum = 0x05;   //Samkey on MifareSam
-    lSamKeyForReadWrite.keyVer = 0x00;  
+    lSamKeyForReadWrite.keyVer = 0x00;
     mifareDesfire.enable(lTag);
 
     mifareDesfire.selectApplication( application_Id);
@@ -481,7 +482,7 @@
 <pre class="prettyprint"><code>    
     SamKey lSamKeyForReadWrite = new SamKey();
             lSamKeyForReadWrite.keyNum = 0x05;   //Samkey on MifareSam
-        lSamKeyForReadWrite.keyVer = 0x00;  
+        lSamKeyForReadWrite.keyVer = 0x00;
     mifareDesfire.selectApplication( application_Id);
 
     // Authenticating with Read&amp;Write access key. If we authenticate
@@ -500,7 +501,7 @@
 
 <h2 id="mifareplussl3apiusage" class="anchor"><a class="heading-anchor" href="#mifareplussl3apiusage"><span></span></a>MifarePlusSL3 API Usage</h2>
 
-<p>The APIs provided by this class is used to enable the connection with the tag ,authenticate the sectors before performing any read/write operation, read/write the data from/to the data block, and also the API to increment/decrement the  integer value from the value block.</p>
+<p>The APIs provided by this class is used to enable the connection with the tag ,authenticate the sectors before performing any read/write operation, read/write the data from/to the data block, and also the API to increment/decrement the integer value from the value block.</p>
 
 <h3 id="apioperations" class="anchor"><a class="heading-anchor" href="#apioperations"><span></span></a>API operations</h3>
 
@@ -509,13 +510,13 @@
 
 <li><p><strong>First authentication</strong> - The first authentication is used to authenticate the sectors before performing any read/write operation.</p></li>
 
-<li><p><strong>Following authentication</strong> - This authentication should be performed after successful first authentication. Following authentication helps to save the protocol time. It is also possible to use only  firstAuthentication always.</p></li>
+<li><p><strong>Following authentication</strong> - This authentication should be performed after successful first authentication. Following authentication helps to save the protocol time. It is also possible to use only firstAuthentication always.</p></li>
 
 <li><p><strong>Reset authentication</strong> - Resets authentication status of the card. After execution of this method card will not be in an authenticated state. Hence host must authenticate the card by calling firstAuthentication before further communication.</p></li>
 
 <li><p><strong>WriteValue</strong> - This converts the data block to the value block by writing the given value to the specified block.</p></li>
 
-<li><p><strong>ReadValue</strong> - This  is used to read the value from the specified value block.</p></li>
+<li><p><strong>ReadValue</strong> - This is used to read the value from the specified value block.</p></li>
 
 <li><p><strong>Transfer</strong> - This is used to transfer the contents from the transfer buffer to the specific value block.</p></li>
 
@@ -629,7 +630,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -647,6 +648,15 @@
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

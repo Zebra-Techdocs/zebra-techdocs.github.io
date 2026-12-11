@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="data-capture-intent-api-reference" class="anchor"><a class="heading-anchor" href="#data-capture-intent-api-reference"><span></span></a>Data Capture Intent API Reference</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -267,14 +268,14 @@
 <p>Knowledge of Android programming and familiarity with the Android intent mechanism are assumed. Also assumed is some familiarity with DataWedge and that you have read the DataWedge section in the Integrator Guide for your device.</p>
 
 <ul>
-<li>Android Versions: <br>
+<li>Android Versions:
 
 
 <ul>
 <li>2.3.4 and later</li></ul>
 </li>
 
-<li>Devices: <br>
+<li>Devices:
 
 
 <ul>
@@ -302,7 +303,7 @@
 
 <h2 id="datawedgeprofiles" class="anchor"><a class="heading-anchor" href="#datawedgeprofiles"><span></span></a>DataWedge Profiles</h2>
 
-<p>The DataCapture APIs use the DataWedge profiles for collecting and formatting data.  For example, each user application can have a profile which outputs scanned data in the required format when that application comes to the foreground. DataWedge can be configured to process the same set of captured data differently based on the requirements of each application.  Refer to the DataWedge section in your devices Integrator Guide for more information on DataWedge profiles.</p>
+<p>The DataCapture APIs use the DataWedge profiles for collecting and formatting data. For example, each user application can have a profile which outputs scanned data in the required format when that application comes to the foreground. DataWedge can be configured to process the same set of captured data differently based on the requirements of each application. Refer to the DataWedge section in your devices Integrator Guide for more information on DataWedge profiles.</p>
 
 <h2 id="programminginterface" class="anchor"><a class="heading-anchor" href="#programminginterface"><span></span></a>Programming Interface</h2>
 
@@ -317,8 +318,8 @@
 <h4 id="functionprototype" class="anchor"><a class="heading-anchor" href="#functionprototype"><span></span></a>Function Prototype</h4>
 
 <pre class="prettyprint"><code>
-Intent i = new Intent();  
-i.setAction(ACTION);  
+Intent i = new Intent();
+i.setAction(ACTION);
 i.putExtra(EXTRA_DATA, "&lt;parameter&gt;");
 </code></pre>
 
@@ -329,7 +330,7 @@ i.putExtra(EXTRA_DATA, "&lt;parameter&gt;");
 
 <li>EXTRA_DATA: String "com.motorolasolutions.emdk.datawedge.api.EXTRA_PARAMETER"</li>
 
-<li><code>&lt;parameter&gt;</code>:    The parameter as a string, either of the following:
+<li><code>&lt;parameter&gt;</code>: The parameter as a string, either of the following:
 
 
 <ul>
@@ -356,17 +357,17 @@ i.putExtra(EXTRA_DATA, "&lt;parameter&gt;");
 <h4 id="example" class="anchor"><a class="heading-anchor" href="#example"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>
-// define action and data strings  
-String softScanTrigger = "com.motorolasolutions.emdk.datawedge.api.ACTION_SOFTSCANTRIGGER";  
-String extraData = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PARAMETER";  
+// define action and data strings
+String softScanTrigger = "com.motorolasolutions.emdk.datawedge.api.ACTION_SOFTSCANTRIGGER";
+String extraData = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PARAMETER";
 
-// create the intent  
-Intent I = new Intent();  
-// set the action to perform  
-i.setAction(softScanTrigger);  
-// add additional info  
-i.putExtra(extraData, "START_SCANNING");  
-// send the intent to DataWedgecontext.this.sendBroadcast(i);  
+// create the intent
+Intent I = new Intent();
+// set the action to perform
+i.setAction(softScanTrigger);
+// add additional info
+i.putExtra(extraData, "START_SCANNING");
+// send the intent to DataWedgecontext.this.sendBroadcast(i);
 </code></pre>
 
 <h4 id="comments" class="anchor"><a class="heading-anchor" href="#comments"><span></span></a>Comments</h4>
@@ -374,16 +375,16 @@ i.putExtra(extraData, "START_SCANNING");
 <p>The received API commands are not queued; API commands are processed immediately. Commands received while the current API command is still being processed may be ignored. For example, attempting to send the soft scan trigger start command immediately after sending the scanner enable command will result in the soft scan trigger command being ignored because the scanner enable will not have had time to complete. In this case, the soft scan trigger command should be delayed sufficiently for the scanner enable to complete; one example of how this could be done is given below.</p>
 
 <pre class="prettyprint"><code>
-int triggerDelay = 250; // delay in milliseconds  
+int triggerDelay = 250; // delay in milliseconds
 
-Handler handler = new Handler();  
-handler.postDelayed(new Runnable() {       
-      public void run()  
-      {               
-          // for clarity, assume the following method contains the code in the example above               
-          startSoftScan();       
-      }  
-}, triggerDelay);  
+Handler handler = new Handler();
+handler.postDelayed(new Runnable() {
+      public void run()
+      {
+          // for clarity, assume the following method contains the code in the example above
+          startSoftScan();
+      }
+}, triggerDelay);
 </code></pre>
 
 <h3 id="scannerinputplugin" class="anchor"><a class="heading-anchor" href="#scannerinputplugin"><span></span></a>ScannerInputPlugin</h3>
@@ -395,9 +396,9 @@ handler.postDelayed(new Runnable() {
 <h4 id="functionprototype-1" class="anchor"><a class="heading-anchor" href="#functionprototype-1"><span></span></a>Function Prototype</h4>
 
 <pre class="prettyprint"><code>
-Intent i = new Intent();  
-i.setAction(ACTION);  
-i.putExtra(EXTRA_DATA, "&lt;parameter&gt;"); 
+Intent i = new Intent();
+i.setAction(ACTION);
+i.putExtra(EXTRA_DATA, "&lt;parameter&gt;");
 </code></pre>
 
 <h4 id="parameters-1" class="anchor"><a class="heading-anchor" href="#parameters-1"><span></span></a>Parameters</h4>
@@ -407,7 +408,7 @@ i.putExtra(EXTRA_DATA, "&lt;parameter&gt;");
 
 <li>EXTRA_DATA: String "com.motorolasolutions.emdk.datawedge.api.EXTRA_PARAMETER"</li>
 
-<li><code>&lt;parameter&gt;</code>:    The parameter as a string, either of the following:
+<li><code>&lt;parameter&gt;</code>: The parameter as a string, either of the following:
 
 
 <ul>
@@ -435,20 +436,20 @@ i.putExtra(EXTRA_DATA, "&lt;parameter&gt;");
 <h4 id="example-1" class="anchor"><a class="heading-anchor" href="#example-1"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>
-// define action and data strings  
-String scannerInputPlugin = "com.motorolasolutions.emdk.datawedge.api.ACTION_SCANNERINPUTPLUGIN";  
-String extraData = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PARAMETER";  
+// define action and data strings
+String scannerInputPlugin = "com.motorolasolutions.emdk.datawedge.api.ACTION_SCANNERINPUTPLUGIN";
+String extraData = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PARAMETER";
 
-public void onResume() {       
-    // create the intent       
-    Intent I = new Intent();       
-    // set the action to perform       
-    i.setAction(scannerInputPlugin);       
-    // add additional info       
-    i.putExtra(extraData, "DISABLE_PLUGIN");       
-    // send the intent to DataWedge       
-    context.this.sendBroadcast(i);  
-}  
+public void onResume() {
+    // create the intent
+    Intent I = new Intent();
+    // set the action to perform
+    i.setAction(scannerInputPlugin);
+    // add additional info
+    i.putExtra(extraData, "DISABLE_PLUGIN");
+    // send the intent to DataWedge
+    context.this.sendBroadcast(i);
+}
 </code></pre>
 
 <h4 id="comments-1" class="anchor"><a class="heading-anchor" href="#comments-1"><span></span></a>Comments</h4>
@@ -468,14 +469,14 @@ public void onResume() {
 <h4 id="functionprototype-2" class="anchor"><a class="heading-anchor" href="#functionprototype-2"><span></span></a>Function Prototype</h4>
 
 <pre class="prettyprint"><code>
-Intent i = new Intent();  
-i.setAction(ACTION);  
+Intent i = new Intent();
+i.setAction(ACTION);
 </code></pre>
 
 <h4 id="parameters-2" class="anchor"><a class="heading-anchor" href="#parameters-2"><span></span></a>Parameters</h4>
 
 <ul>
-<li>ACTION:    String "com.motorolasolutions.emdk.datawedge.api.ACTION_ENUMERATESCANNERS"</li>
+<li>ACTION: String "com.motorolasolutions.emdk.datawedge.api.ACTION_ENUMERATESCANNERS"</li>
 </ul>
 
 <h4 id="returnvalues-2" class="anchor"><a class="heading-anchor" href="#returnvalues-2"><span></span></a>Return Values</h4>
@@ -496,28 +497,28 @@ i.setAction(ACTION);
 <h4 id="example-2" class="anchor"><a class="heading-anchor" href="#example-2"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>
-// first send the intent to enumerate the available scanners on the device  
-// define action string  
-String enumerateScanners = "com.motorolasolutions.emdk.datawedge.api.ACTION_ENUMERATESCANNERS";  
-// create the intent  
-Intent I = new Intent();  
-// set the action to perform  
-i.setAction(enumerateScanners);  
-// send the intent to DataWedge  
-context.this.sendBroadcast(i);// now we need to be able to receive the enumerate list of available scanners  
-String enumeratedList = "com.motorolasolutions.emdk.datawedge.api.ACTION_ENUMERATEDSCANNERLIST";  
-String KEY_ENUMERATEDSCANNERLIST = "DataWedgeAPI_KEY_ENUMERATEDSCANNERLIST";  
-// Create a filter for the broadcast intentIntentFilter filter = new IntentFilter();  
-filter.addAction(enumeratedList);registerReceiver(myBroadcastReceiver, filter);// now we need a broadcast receiver  
-private BroadcastReceiver myBroadcastReceiver = new BroadcastReceiver() {       
-      @Override        Public void onReceive(Context context, Intent intent) {               
-          String action = intent.getAction();               
-          if (action.equals(enumeratedList)) {                       
-                Bundle b = intent.getExtras();                       
-                String[] scanner_list = b.getStringArray(KEY_ENUMERATEDSCANNERLIST);               
-          }       
-      }  
-};  
+// first send the intent to enumerate the available scanners on the device
+// define action string
+String enumerateScanners = "com.motorolasolutions.emdk.datawedge.api.ACTION_ENUMERATESCANNERS";
+// create the intent
+Intent I = new Intent();
+// set the action to perform
+i.setAction(enumerateScanners);
+// send the intent to DataWedge
+context.this.sendBroadcast(i);// now we need to be able to receive the enumerate list of available scanners
+String enumeratedList = "com.motorolasolutions.emdk.datawedge.api.ACTION_ENUMERATEDSCANNERLIST";
+String KEY_ENUMERATEDSCANNERLIST = "DataWedgeAPI_KEY_ENUMERATEDSCANNERLIST";
+// Create a filter for the broadcast intentIntentFilter filter = new IntentFilter();
+filter.addAction(enumeratedList);registerReceiver(myBroadcastReceiver, filter);// now we need a broadcast receiver
+private BroadcastReceiver myBroadcastReceiver = new BroadcastReceiver() {
+      @Override        Public void onReceive(Context context, Intent intent) {
+          String action = intent.getAction();
+          if (action.equals(enumeratedList)) {
+                Bundle b = intent.getExtras();
+                String[] scanner_list = b.getStringArray(KEY_ENUMERATEDSCANNERLIST);
+          }
+      }
+};
 </code></pre>
 
 <h4 id="comments-2" class="anchor"><a class="heading-anchor" href="#comments-2"><span></span></a>Comments</h4>
@@ -549,19 +550,19 @@ private BroadcastReceiver myBroadcastReceiver = new BroadcastReceiver() {
 <h4 id="functionprototype-3" class="anchor"><a class="heading-anchor" href="#functionprototype-3"><span></span></a>Function Prototype</h4>
 
 <pre class="prettyprint"><code>
-Intent i = new Intent();  
-i.setAction(ACTION);  
+Intent i = new Intent();
+i.setAction(ACTION);
 i.putExtra(EXTRA_DATA, "&lt;profile name&gt;");
 </code></pre>
 
 <h4 id="parameters-3" class="anchor"><a class="heading-anchor" href="#parameters-3"><span></span></a>Parameters</h4>
 
 <ul>
-<li>ACTION:    String "com.motorolasolutions.emdk.datawedge.api.ACTION_SETDEFAULTPROFILE"</li>
+<li>ACTION: String "com.motorolasolutions.emdk.datawedge.api.ACTION_SETDEFAULTPROFILE"</li>
 
-<li>EXTRA_DATA:    String "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME"</li>
+<li>EXTRA_DATA: String "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME"</li>
 
-<li><code>&lt;profile name&gt;</code>:    The profile name to set as the default profile as a string (case-sensitive).</li>
+<li><code>&lt;profile name&gt;</code>: The profile name to set as the default profile as a string (case-sensitive).</li>
 </ul>
 
 <h4 id="returnvalues-3" class="anchor"><a class="heading-anchor" href="#returnvalues-3"><span></span></a>Return Values</h4>
@@ -582,20 +583,20 @@ i.putExtra(EXTRA_DATA, "&lt;profile name&gt;");
 <h4 id="example-3" class="anchor"><a class="heading-anchor" href="#example-3"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>
-// define action and data strings  
-String setDefaultProfile = "com.motorolasolutions.emdk.datawedge.api.ACTION_SETDEFAULTPROFILE";  
-String extraData = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME";  
+// define action and data strings
+String setDefaultProfile = "com.motorolasolutions.emdk.datawedge.api.ACTION_SETDEFAULTPROFILE";
+String extraData = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME";
 
-public void onResume() {       
-    // create the intent       
-    Intent I = new Intent();       
-    // set the action to perform       
-    i.setAction(setDefaultProfile);       
-    // add additional info       
-    i.putExtra(extraData, "myProfile");       
-    // send the intent to DataWedge       
-    context.this.sendBroadcast(i);  
-}  
+public void onResume() {
+    // create the intent
+    Intent I = new Intent();
+    // set the action to perform
+    i.setAction(setDefaultProfile);
+    // add additional info
+    i.putExtra(extraData, "myProfile");
+    // send the intent to DataWedge
+    context.this.sendBroadcast(i);
+}
 </code></pre>
 
 <h4 id="comments-3" class="anchor"><a class="heading-anchor" href="#comments-3"><span></span></a>Comments</h4>
@@ -619,19 +620,19 @@ public void onResume() {
 <h4 id="functionprototype-4" class="anchor"><a class="heading-anchor" href="#functionprototype-4"><span></span></a>Function Prototype</h4>
 
 <pre class="prettyprint"><code>
-Intent i = new Intent();  
-i.setAction(ACTION);  
+Intent i = new Intent();
+i.setAction(ACTION);
 i.putExtra(EXTRA_DATA, "&lt;profile name&gt;");
 </code></pre>
 
 <h4 id="parameters-4" class="anchor"><a class="heading-anchor" href="#parameters-4"><span></span></a>Parameters</h4>
 
 <ul>
-<li>ACTION:    String "com.motorolasolutions.emdk.datawedge.api.ACTION_RESETDEFAULTPROFILE"</li>
+<li>ACTION: String "com.motorolasolutions.emdk.datawedge.api.ACTION_RESETDEFAULTPROFILE"</li>
 
-<li>EXTRA_DATA:    String "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME"</li>
+<li>EXTRA_DATA: String "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME"</li>
 
-<li><code>&lt;profile name&gt;</code>:    The profile name to set as the default profile as a string (case-sensitive).</li>
+<li><code>&lt;profile name&gt;</code>: The profile name to set as the default profile as a string (case-sensitive).</li>
 </ul>
 
 <h4 id="returnvalues-4" class="anchor"><a class="heading-anchor" href="#returnvalues-4"><span></span></a>Return Values</h4>
@@ -652,16 +653,16 @@ i.putExtra(EXTRA_DATA, "&lt;profile name&gt;");
 <h4 id="example-4" class="anchor"><a class="heading-anchor" href="#example-4"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>
-// define action string  
-String resetDefaultProfile = "com.motorolasolutions.emdk.datawedge.api.ACTION_RESETDEFAULTPROFILE";  
+// define action string
+String resetDefaultProfile = "com.motorolasolutions.emdk.datawedge.api.ACTION_RESETDEFAULTPROFILE";
 
-public void onResume() {       
-    // create the intent       
-    Intent I = new Intent();       
-    // set the action to perform       
-    i.setAction(resetDefaultProfile);       
-    context.this.sendBroadcast(i);  
-}  
+public void onResume() {
+    // create the intent
+    Intent I = new Intent();
+    // set the action to perform
+    i.setAction(resetDefaultProfile);
+    context.this.sendBroadcast(i);
+}
 </code></pre>
 
 <h4 id="comments-4" class="anchor"><a class="heading-anchor" href="#comments-4"><span></span></a>Comments</h4>
@@ -709,19 +710,19 @@ public void onResume() {
 <h4 id="functionprototype-5" class="anchor"><a class="heading-anchor" href="#functionprototype-5"><span></span></a>Function Prototype</h4>
 
 <pre class="prettyprint"><code>
-Intent i = new Intent();  
-i.setAction(ACTION);  
-i.putExtra(EXTRA_DATA, "&lt;profile name&gt;");  
+Intent i = new Intent();
+i.setAction(ACTION);
+i.putExtra(EXTRA_DATA, "&lt;profile name&gt;");
 </code></pre>
 
 <h4 id="parameters-5" class="anchor"><a class="heading-anchor" href="#parameters-5"><span></span></a>Parameters</h4>
 
 <ul>
-<li>ACTION:    String "com.motorolasolutions.emdk.datawedge.api.ACTION_SWITCHTOPROFILE"</li>
+<li>ACTION: String "com.motorolasolutions.emdk.datawedge.api.ACTION_SWITCHTOPROFILE"</li>
 
-<li>EXTRA_DATA:    String "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME"</li>
+<li>EXTRA_DATA: String "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME"</li>
 
-<li><code>&lt;profile name&gt;</code>:    The profile name to switch to as a string (case-sensitive).</li>
+<li><code>&lt;profile name&gt;</code>: The profile name to switch to as a string (case-sensitive).</li>
 </ul>
 
 <h4 id="returnvalues-5" class="anchor"><a class="heading-anchor" href="#returnvalues-5"><span></span></a>Return Values</h4>
@@ -742,21 +743,21 @@ i.putExtra(EXTRA_DATA, "&lt;profile name&gt;");
 <h4 id="example-5" class="anchor"><a class="heading-anchor" href="#example-5"><span></span></a>Example</h4>
 
 <pre class="prettyprint"><code>
-// define action and data strings  
-String switchToProfile = "com.motorolasolutions.emdk.datawedge.api.ACTION_SWITCHTOPROFILE";  
-String extraData = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME";  
+// define action and data strings
+String switchToProfile = "com.motorolasolutions.emdk.datawedge.api.ACTION_SWITCHTOPROFILE";
+String extraData = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PROFILENAME";
 
-public void onResume() {       
-    super.onResume();       
-    // create the intent       
-    Intent I = new Intent();       
-    // set the action to perform       
-    i.setAction(switchToProfile);       
-    // add additional info       
-    i.putExtra(extraData, "myProfile");       
-    // send the intent to DataWedge       
-    context.this.sendBroadcast(i);  
-}  
+public void onResume() {
+    super.onResume();
+    // create the intent
+    Intent I = new Intent();
+    // set the action to perform
+    i.setAction(switchToProfile);
+    // add additional info
+    i.putExtra(extraData, "myProfile");
+    // send the intent to DataWedge
+    context.this.sendBroadcast(i);
+}
 </code></pre>
 
 <h4 id="comments-5" class="anchor"><a class="heading-anchor" href="#comments-5"><span></span></a>Comments</h4>
@@ -784,8 +785,8 @@ public void onResume() {
 <p>DataWedge auto profile switching works as follows:</p>
 
 <ul>
-<li>Every second:
-
+<li>Every second:</li>
+</ul>
 
 <ol>
 <li>Set newProfileId to the associated profile id of the current foreground activity</li>
@@ -805,9 +806,8 @@ public void onResume() {
 <li>activate new profile (newProfileId)</li>
 
 <li>set currentProfileId = newProfileId</li></ul>
-</li></ol>
 </li>
-</ul><p></p>
+</ol><p></p>
                                         
 
 
@@ -841,7 +841,7 @@ public void onResume() {
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -859,6 +859,15 @@ public void onResume() {
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

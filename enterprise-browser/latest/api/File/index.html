@@ -51,10 +51,10 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> Enterprise Browser 3.3
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> Enterprise Browser 5.6
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
-                                <li><a onclick="changeVersion('3-3','1-4','/enterprise-browser/3-3/guide/about')">Enterprise Browser 1.4</a></li>
+                                <li><a onclick="changeVersion('3-5','1-4','/enterprise-browser/5-6/guide/about')">Enterprise Browser 1.4</a></li>
                           </ul>
                         </li>                    
                     </ul>
@@ -65,47 +65,47 @@
 
 
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/about">
+                            <a href="/enterprise-browser/5-6/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/gettingstarted/">
+                            <a href="/enterprise-browser/5-6/guide/gettingstarted/">
                                     Start Here
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/tutorial/">
+                            <a href="/enterprise-browser/5-6/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/samples">
+                            <a href="/enterprise-browser/5-6/guide/samples">
                                     Sample Apps
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide">
+                            <a href="/enterprise-browser/5-6/guide">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/licensing">
+                            <a href="/enterprise-browser/5-6/guide/licensing">
                                     License
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/migration">
+                            <a href="/enterprise-browser/5-6/guide/migration">
                                     Migrate
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/configreference">
+                            <a href="/enterprise-browser/5-6/guide/configreference">
                                     Config.xml
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/api">
+                            <a href="/enterprise-browser/5-6/api">
                                     APIs
                             </a>
                         </li>
@@ -115,12 +115,12 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/download">
+                            <a href="/enterprise-browser/5-6/download">
                                     <i class="fa fa-download"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/search">
+                            <a href="/enterprise-browser/5-6/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -235,7 +235,7 @@
                                     <h1 id="rhofile" class="anchor"><a class="heading-anchor" href="#rhofile"><span></span></a>RhoFile</h1>
                                     <p>
                                             Enterprise Browser
-                                            3.3
+                                            5.6
                                     </p>
                                 </div>
                             </section>                    
@@ -412,7 +412,7 @@
 
 <h3 id="deletedirspanclasstextinfostringspanpath" class="anchor"><a class="heading-anchor" href="#deletedirspanclasstextinfostringspanpath"><span></span></a>deleteDir(<span class="text-info">STRING</span> path)</h3>
 
-<p>Deletes specified directory. The specified directory must be empty to be deleted.</p>
+<p>Deletes specified directory and all directory contents (if any). Supports the <code>%INSTALLDIR%</code> substitution variable. See <a href="#deletedir">code example</a>.</p>
 
 <h4 id="parameters-3" class="anchor"><a class="heading-anchor" href="#parameters-3"><span></span></a>Parameters</h4>
 
@@ -1132,61 +1132,60 @@
 </li>
 </ul>
 
-<h3 id="renamespanclasstextinfostringspanfromspanclasstextinfostringspanto" class="anchor"><a class="heading-anchor" href="#renamespanclasstextinfostringspanfromspanclasstextinfostringspanto"><span></span></a>rename(<span class="text-info">STRING</span> from, <span class="text-info">STRING</span> to)</h3>
+<h3 id="readimagefromcontentprovidertobase64hashimagedatamap" class="anchor"><a class="heading-anchor" href="#readimagefromcontentprovidertobase64hashimagedatamap"><span></span></a>readImageFromContentProviderToBase64(HASH imageDataMap)</h3>
 
-<p>Renames / moves file.</p>
+<p>Transfers an image from the specified DataWedge contentURI to a user-specified path accessible by EB apps. Supports the <code>%INSTALLDIR%</code> substitution variable. See <a href="#readimagefromcontentprovidertobase64">code example</a>.</p>
 
 <h4 id="parameters-21" class="anchor"><a class="heading-anchor" href="#parameters-21"><span></span></a>Parameters</h4>
 
-<ul><li>from : <span class="text-info">STRING</span><p>Original path / name. </p></li><li>to : <span class="text-info">STRING</span><p>New path / name. </p></li><li>callback : <span class="text-info">CallBackHandler</span></li></ul>
+<ul><li>imageDetailsJson : <span class="text-info">STRING</span></li>
+Source contentURI information
+
+<li>destinationPath : <span class="text-info">STRING</span></li>
+EB-accessible path to location of transferred image. Path argument supports substitution variable <code>%INSTALLDIR%</code></ul>
+
+<p><strong>callback</strong> : <span class="text-info">CallBackHandler</span></p>
 
 <h4 id="callback-16" class="anchor"><a class="heading-anchor" href="#callback-16"><span></span></a>Callback</h4>
 
-<p>Async Callback Returning Parameters: <span class="text-info">INTEGER</span></p><ul></ul><p></p>
+<ul><li>Async Callback Returning Parameters: <span class="text-info">STRING</span><p></p></li></ul>
 
 <h4 id="returns-21" class="anchor"><a class="heading-anchor" href="#returns-21"><span></span></a>Returns</h4>
 
 <p>Synchronous Return:</p>
 
 <ul>
-<li>INTEGER : Error code raised on move / rename. 0 on success, -1 otherwise.</li>
+<li>STRING : Returns the absolute imagePath, which can be used to access the image from the EB app.</li>
 </ul>
 
 <h4 id="platforms-21" class="anchor"><a class="heading-anchor" href="#platforms-21"><span></span></a>Platforms</h4>
 
 <ul>
 <li>Android</li>
-
-<li>Windows Mobile</li>
-
-<li>Windows CE</li>
 </ul>
 
 <h4 id="methodaccess-21" class="anchor"><a class="heading-anchor" href="#methodaccess-21"><span></span></a>Method Access:</h4>
 
-<ul>
-<li>Class Method: This method can only be accessed via the API class object. 
+<p><code>EB.Camera.readImageFromContentProviderToBase64(HASH imageDataMap)</code>;</p>
 
+<h3 id="renamespanclasstextinfostringspanfromspanclasstextinfostringspanto" class="anchor"><a class="heading-anchor" href="#renamespanclasstextinfostringspanfromspanclasstextinfostringspanto"><span></span></a>rename(<span class="text-info">STRING</span> from, <span class="text-info">STRING</span> to)</h3>
 
-<ul>
-<li><code>EB.RhoFile.rename(<span class="text-info">STRING</span> from, <span class="text-info">STRING</span> to)</code> </li></ul>
-</li>
-</ul>
-
-<h3 id="seekspanclasstextinfointegerspanpos" class="anchor"><a class="heading-anchor" href="#seekspanclasstextinfointegerspanpos"><span></span></a>seek(<span class="text-info">INTEGER</span> pos)</h3>
-
-<p>Sets file position to specified value from the beginning of the file.</p>
+<p>Renames / moves file.</p>
 
 <h4 id="parameters-22" class="anchor"><a class="heading-anchor" href="#parameters-22"><span></span></a>Parameters</h4>
 
-<ul><li>pos : <span class="text-info">INTEGER</span><p>Position within the file. </p></li><li>callback : <span class="text-info">CallBackHandler</span></li></ul>
+<ul><li>from : <span class="text-info">STRING</span><p>Original path / name. </p></li><li>to : <span class="text-info">STRING</span><p>New path / name. </p></li><li>callback : <span class="text-info">CallBackHandler</span></li></ul>
+
+<h4 id="callback-17" class="anchor"><a class="heading-anchor" href="#callback-17"><span></span></a>Callback</h4>
+
+<p>Async Callback Returning Parameters: <span class="text-info">INTEGER</span></p><ul></ul><p></p>
 
 <h4 id="returns-22" class="anchor"><a class="heading-anchor" href="#returns-22"><span></span></a>Returns</h4>
 
 <p>Synchronous Return:</p>
 
 <ul>
-<li>Void</li>
+<li>INTEGER : Error code raised on move / rename. 0 on success, -1 otherwise.</li>
 </ul>
 
 <h4 id="platforms-22" class="anchor"><a class="heading-anchor" href="#platforms-22"><span></span></a>Platforms</h4>
@@ -1202,32 +1201,28 @@
 <h4 id="methodaccess-22" class="anchor"><a class="heading-anchor" href="#methodaccess-22"><span></span></a>Method Access:</h4>
 
 <ul>
-<li>Instance Method: This method can be accessed via an instance object of this class: 
+<li>Class Method: This method can only be accessed via the API class object. 
 
 
 <ul>
-<li><code>myObject.seek(<span class="text-info">INTEGER</span> pos)</code></li></ul>
+<li><code>EB.RhoFile.rename(<span class="text-info">STRING</span> from, <span class="text-info">STRING</span> to)</code> </li></ul>
 </li>
 </ul>
 
-<h3 id="size" class="anchor"><a class="heading-anchor" href="#size"><span></span></a>size()</h3>
+<h3 id="seekspanclasstextinfointegerspanpos" class="anchor"><a class="heading-anchor" href="#seekspanclasstextinfointegerspanpos"><span></span></a>seek(<span class="text-info">INTEGER</span> pos)</h3>
 
-<p>Returns file size.</p>
+<p>Sets file position to specified value from the beginning of the file.</p>
 
 <h4 id="parameters-23" class="anchor"><a class="heading-anchor" href="#parameters-23"><span></span></a>Parameters</h4>
 
-<ul><li>callback : <span class="text-info">CallBackHandler</span></li></ul>
-
-<h4 id="callback-17" class="anchor"><a class="heading-anchor" href="#callback-17"><span></span></a>Callback</h4>
-
-<p>Async Callback Returning Parameters: <span class="text-info">INTEGER</span></p><ul></ul><p></p>
+<ul><li>pos : <span class="text-info">INTEGER</span><p>Position within the file. </p></li><li>callback : <span class="text-info">CallBackHandler</span></li></ul>
 
 <h4 id="returns-23" class="anchor"><a class="heading-anchor" href="#returns-23"><span></span></a>Returns</h4>
 
 <p>Synchronous Return:</p>
 
 <ul>
-<li>INTEGER : File size in bytes.</li>
+<li>Void</li>
 </ul>
 
 <h4 id="platforms-23" class="anchor"><a class="heading-anchor" href="#platforms-23"><span></span></a>Platforms</h4>
@@ -1247,17 +1242,17 @@
 
 
 <ul>
-<li><code>myObject.size()</code></li></ul>
+<li><code>myObject.seek(<span class="text-info">INTEGER</span> pos)</code></li></ul>
 </li>
 </ul>
 
-<h3 id="writespanclasstextinfostringspanval" class="anchor"><a class="heading-anchor" href="#writespanclasstextinfostringspanval"><span></span></a>write(<span class="text-info">STRING</span> val)</h3>
+<h3 id="size" class="anchor"><a class="heading-anchor" href="#size"><span></span></a>size()</h3>
 
-<p>Writes the provided string at current position in the file.</p>
+<p>Returns file size.</p>
 
 <h4 id="parameters-24" class="anchor"><a class="heading-anchor" href="#parameters-24"><span></span></a>Parameters</h4>
 
-<ul><li>val : <span class="text-info">STRING</span><p>String to be written to the file. </p></li><li>callback : <span class="text-info">CallBackHandler</span></li></ul>
+<ul><li>callback : <span class="text-info">CallBackHandler</span></li></ul>
 
 <h4 id="callback-18" class="anchor"><a class="heading-anchor" href="#callback-18"><span></span></a>Callback</h4>
 
@@ -1268,7 +1263,7 @@
 <p>Synchronous Return:</p>
 
 <ul>
-<li>INTEGER : Number of bytes written.</li>
+<li>INTEGER : File size in bytes.</li>
 </ul>
 
 <h4 id="platforms-24" class="anchor"><a class="heading-anchor" href="#platforms-24"><span></span></a>Platforms</h4>
@@ -1282,6 +1277,47 @@
 </ul>
 
 <h4 id="methodaccess-24" class="anchor"><a class="heading-anchor" href="#methodaccess-24"><span></span></a>Method Access:</h4>
+
+<ul>
+<li>Instance Method: This method can be accessed via an instance object of this class: 
+
+
+<ul>
+<li><code>myObject.size()</code></li></ul>
+</li>
+</ul>
+
+<h3 id="writespanclasstextinfostringspanval" class="anchor"><a class="heading-anchor" href="#writespanclasstextinfostringspanval"><span></span></a>write(<span class="text-info">STRING</span> val)</h3>
+
+<p>Writes the provided string at current position in the file.</p>
+
+<h4 id="parameters-25" class="anchor"><a class="heading-anchor" href="#parameters-25"><span></span></a>Parameters</h4>
+
+<ul><li>val : <span class="text-info">STRING</span><p>String to be written to the file. </p></li><li>callback : <span class="text-info">CallBackHandler</span></li></ul>
+
+<h4 id="callback-19" class="anchor"><a class="heading-anchor" href="#callback-19"><span></span></a>Callback</h4>
+
+<p>Async Callback Returning Parameters: <span class="text-info">INTEGER</span></p><ul></ul><p></p>
+
+<h4 id="returns-25" class="anchor"><a class="heading-anchor" href="#returns-25"><span></span></a>Returns</h4>
+
+<p>Synchronous Return:</p>
+
+<ul>
+<li>INTEGER : Number of bytes written.</li>
+</ul>
+
+<h4 id="platforms-25" class="anchor"><a class="heading-anchor" href="#platforms-25"><span></span></a>Platforms</h4>
+
+<ul>
+<li>Android</li>
+
+<li>Windows Mobile</li>
+
+<li>Windows CE</li>
+</ul>
+
+<h4 id="methodaccess-25" class="anchor"><a class="heading-anchor" href="#methodaccess-25"><span></span></a>Method Access:</h4>
 
 <ul>
 <li>Instance Method: This method can be accessed via an instance object of this class: 
@@ -1310,9 +1346,9 @@
 
 <h2 id="examples" class="anchor"><a class="heading-anchor" href="#examples"><span></span></a>Examples</h2>
 
-<h3 id="createandreadthefileusingfileapi" class="anchor"><a class="heading-anchor" href="#createandreadthefileusingfileapi"><span></span></a>Create and Read the file using File API</h3>
+<h3 id="createfilereadfile" class="anchor"><a class="heading-anchor" href="#createfilereadfile"><span></span></a>createFile(), readFile()</h3>
 
-<p>This example demonstrate how to create and read the file using File API.</p>
+<p>The sample code below shows how to create and read a file using the EB File API.</p>
 
 <pre class="prettyprint"><code>
 //Set the file path
@@ -1339,7 +1375,57 @@ function readFile()
    fOpen.close();
 }
 
-</code></pre><p></p>
+</code></pre>
+
+<h3 id="deletedir" class="anchor"><a class="heading-anchor" href="#deletedir"><span></span></a>deleteDir()</h3>
+
+<p>The sample code below shows how to delete a directory on the device along with all directory contents (if any). </p>
+
+<pre class="prettyprint"><code>
+function deleteFolder(){
+  let path = '/sdcard/Android/data/com.zebra.mdna.enterprisebrowser/files/scanningImages'
+  var result =  EB.RhoFile.deleteDir(path);
+ } 
+
+function deleteFolder(){
+  let path = 'file://%INSTALLDIR%/files/scanningImages' 
+  var result = EB.RhoFile.deleteDir(path); 
+} 
+
+</code></pre>
+
+<h3 id="readimagefromcontentprovidertobase64" class="anchor"><a class="heading-anchor" href="#readimagefromcontentprovidertobase64"><span></span></a>readImageFromContentProviderToBase64()</h3>
+
+<p>The sample code below shows how to pass an image from a DataWedge contentURI to an EB-accessible location on the device. </p>
+
+<ul>
+<li><strong>Supported destination paths</strong>:
+
+
+<ul>
+<li>'<code>/enterprise/device/enterprisebrowser/</code>'</li>
+
+<li>'<code>file://%INSTALLDIR%/files/scanningImages/</code>'</li></ul>
+</li>
+</ul>
+
+<pre class="prettyprint"><code>
+    function readImageFromContentProviderToBase64(contenturi)
+{    
+    let destinationPathData = '/sdcard/Android/data/com.zebra.mdna.enterprisebrowser/files/scanningImages/' 
+     var imageDataMap = {      
+     imageDetailsJson: contenturi, destinationPath: destinationPathData   
+    };
+
+    EB.Camera.readImageFromContentProviderToBase64(imageDataMap, function (results) { 
+     let finalImagePath=results['imagePath'];
+     document.getElementById("imgTag0").src = finalImagePath;
+    }); 
+}
+
+</code></pre>
+
+<p><i class="fa fa-check-circle" style="color:#27AE60;"></i> <strong>Also see <a href="../../guide/samples/#datawedgeocrworkflowapp">DataWedge OCR Workflow App</a></strong> on the Sample Apps page, which shows full use of this API.  </p><p></p>
                                         
 
 
@@ -1373,7 +1459,7 @@ function readFile()
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
                     </div>
                      <!--
                      <div class="col-sm-2">

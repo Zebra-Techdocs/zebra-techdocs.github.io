@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en"><head>
+
     <meta charset="utf-8">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
@@ -32,9 +33,20 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -58,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
-                                            LifeGuard
+                                            LifeGuard for Android
                         </p>
 
                     </ul>
@@ -76,6 +88,21 @@
                         <li>
                             <a href="/lifeguard/update">
                                     Device Update
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/lifeguard/relaymode">
+                                    Relay Mode
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/lifeguard/a13">
+                                    A13+ Upgrade (SD660)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/lifeguard/a14">
+                                    A14+ Upgrade (others)
                             </a>
                         </li>
                         <li>
@@ -199,7 +226,7 @@
                                 <div class="">
                                     <h1 id="device-update" class="anchor"><a class="heading-anchor" href="#device-update"><span></span></a>Device Update</h1>
                                     <p>
-                                            LifeGuard
+                                            LifeGuard for Android
                                     </p>
                                 </div>
                             </section>                    
@@ -212,9 +239,17 @@
                                 <div class="service-box wow fadeInRight">
                                     <div class="">
 
-                                        <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
+                                        <p></p><blockquote>
+  <p><i class="fa fa-calendar" style="color:#27AE60;"></i> <strong>PAGE UPDATED: July 20, 2026</strong></p>
+</blockquote>
 
-<p><strong>The mechanism for delivering LifeGuard OS updates to Zebra devices is called LifeGuard Over the Air, or LifeGuard OTA</strong>. The solution includes a set of REST APIs that can be used by EMM solution providers to interface with Zebra servers and automate updates of managed devices. Organizations using an Enterprise Mobility Management (EMM) system integrated with LifeGuard OTA can view, select and apply updates from within compatible EMM systems. In addition, StageNow 5.0 and later integrates with the LifeGuard update database, allowing administrators to easily identify the OS and LifeGuard image(s) required for upgrade operation(s) in StageNow Profiles. See <a href="#stagenowupdates">StageNow section</a> for more information. </p>
+<hr>
+
+<p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
+
+<p><strong>Zebra LifeGuard system delivers OS updates and security patches</strong> to Zebra devices running Android through its <a href="/mx/fotamgr">Firmware Over the Air (FOTA)</a> Client app and the Zebra <a href="https://play.google.com/store/apps/details?id=com.zebra.commontransportlayer&amp;hl=en_US">Common Transport Layer (CTL)</a> <i class="fa fa-external-link" style="color:#45AED6;"></i> service. Updates include patches and fixes to Zebra embedded systems, as well as security updates from Google, which publishes a monthly list of OS vulnerabilities tracked as the Security Patch Level (SPL). The SPL on Zebra devices can be found in <strong>Settings &gt; System &gt; System update</strong> and are cumulative; each includes vulnerability fixes from all previous updates. </p>
+
+<p><strong>Built on Google Firebase Cloud Messaging (FCM), the solution includes a set of REST APIs that can be used by EMM solution providers to interface with Zebra servers and automate updates of managed devices</strong>. Organizations using an Enterprise Mobility Management (EMM) system integrated with LifeGuard OTA can view, select and apply updates from within compatible EMM systems. In addition, StageNow 5.0 and later integrates with the LifeGuard update database, allowing administrators to easily identify the OS and LifeGuard image(s) required for upgrade operation(s) in StageNow Profiles. See <a href="#stagenowupdates">StageNow section</a> for more information. </p>
 
 <p>EMM solution providers interested in integrating with Zebra LifeGuard APIs can learn more at the <a href="https://developer.zebra.com/apis">Zebra Developer Portal (login required)</a>. <i class="fa fa-external-link" aria-hidden="true"></i></p>
 
@@ -237,20 +272,24 @@
 
 
 <ul>
-<li>Android 11: All devices, app packages </li>
+<li><strong>Android 14: All devices, all packages</strong> </li>
 
-<li>Android 10: For full OTA packages (baseline only) </li>
+<li><strong>Android 13: All devices, all packages</strong> </li>
+
+<li><strong>Android 11: All devices, all packages</strong> </li>
+
+<li>Android 10: Full OTA packages (baseline only) </li>
 
 <li>Android 8.x (Oreo): Supported only on PS20J devices with BSP 1.30.04 Patch 19 (or later) </li>
 
 <li>Android 7.x (Nougat): With Patch 19 (or later)</li></ul>
 </li>
 
-<li><strong>FOTA client enabled</strong> on device(s)</li>
+<li><strong>FOTA client must be enabled</strong> on device(s)</li>
 
-<li><strong>Internet connectivity</strong> (for downloads to device)</li>
+<li><strong>Internet connectivity must be active</strong> (for downloads to device)</li>
 
-<li><strong>The following open network ports</strong> with no IP restrictions: 
+<li><strong>The following network ports must be open for LifeGuard and FCM operations</strong>: 
 
 
 <ul>
@@ -260,17 +299,112 @@
 
 <li><strong>5229</strong></li>
 
-<li><strong>5230</strong> </li></ul>
+<li><strong>5230</strong> <br>
+<strong>Select one of these IP options</strong> (to apply to FCM ports listed above):</li>
+
+<li>No internet protocol (IP) restrictions (recommended)   </li>
+
+<li>All IP addresses for default domains</li></ul>
 </li>
+
+<li>The following LifeGuard servers are accessed over port 443 for device enrollment and downloads: 
+
+
+<ul>
+<li><code>fts.zebra.com</code></li>
+
+<li><code>downloads.zebra.com</code></li>
+
+<li><code>zbr-entitled-downloads-prod.s3.amazonaws.com</code></li>
+
+<li><code>s3-1-w.amazonaws.com</code></li>
+
+<li><code>s3-w.us-east-1.amazonaws.com</code></li>
+
+<li><code>payloads.zebra.com</code></li></ul>
+</li>
+</ul>
+
+<hr>
+
+<h3 id="fotanotes" class="anchor"><a class="heading-anchor" href="#fotanotes"><span></span></a>FOTA Notes</h3>
+
+<h4 id="directbootawareness" class="anchor"><a class="heading-anchor" href="#directbootawareness"><span></span></a>Direct Boot Awareness</h4>
+
+<ul>
+<li>The OS upgrade package is downloaded only after a device is unlocked.</li>
+
+<li>Prior to unlocking, the deployment remains in a new pending state: <code>WAITING_FOR_USER_UNLOCK</code> </li>
+
+<li><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Important</strong>: Upgrades to Android 14 from Android 11 or Android 13: <br>
+
+
+<ul>
+<li>Final update status is not immediately reported after a successful upgrade. This is because the factory-shipped FOTA client inside the initial A14 LifeGuard images does not yet support Direct Boot.</li>
+
+<li>Once the device is unlocked for the first time post-upgrade, the device automatically self-updates to the latest FOTA client (which supports Direct Boot), and the correct status is then reported. </li>
+
+<li><i class="fa fa-info-circle" style="color:#108CED;"></i> A Direct Boot-enabled FOTA client pre-built into the system image is scheduled to be delivered with the Android 14 and Android 15 LifeGuard updates in August, 2026.  </li></ul>
+</li>
+</ul>
+
+<h4 id="generaloperation" class="anchor"><a class="heading-anchor" href="#generaloperation"><span></span></a>General Operation:</h4>
+
+<ul>
+<li><p><strong>FOTA deployments can occur only if the previous update either COMPLETED SUCCESSFULLY or FAILED gracefully</strong>.  </p></li>
+
+<li><p>If a FOTA update fails in an irregular way, subsequent updates also fail, and a non-FOTA update might be required. (<strong>See <a href="../update/#nonfotaupdatemethods">Update Guide</a></strong>).</p></li>
+
+<li><p>Non-FOTA updates can be performed with <a href="/stagenow">Zebra StageNow</a> or an EMM system with Zebra <a href="/oemconfig">OEMConfig</a>. (<a href="../update/#nonfotaupdatemethods">Learn more</a>.</p></li>
+
+<li><p>If <a href="/mx/gmsmgr/#gmsrestrictedmode">GMS Restricted Mode</a> is desired, the <u>device MUST be enrolled in FOTA <strong>before</strong> the restricted mode is enabled</u>.</p></li>
+
+<li><p><strong>Devices with Android 13 and later</strong>:</p>
+
+<p></p><ul>
+<li><strong>The CTL service is built into Zebra devices running Android 13</strong> (and later), and is no longer available from Google Play. The service is updated by Zebra automatically. </li></ul><p></p>
+
+<p></p></li><li><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>DO NOT DISABLE OR REMOVE THE CTL</strong>; it could lead to unpredictable device behavior. </li><p></p>
+
+<p></p><li>To prevent patches, updates or upgrades, Zebra recommends setting the appropriate <a href="/mx/appmgr/#:~:text=DisallowApplicationUpgrade">App Manager Action</a> or <a href="/mx/fotamgr/#lifeguard-ota-client-onoff">LifeGuard Over the Air Manager</a> preference.  </li><p></p></ul><p></p>
+
+<li><p><strong>The Enrollment Manager app is built into Zebra devices running Android A13</strong> (and later), but can be installed/updated through <a href="https://play.google.com/store/apps/details?id=com.zebra.enrollmentmgr&amp;hl=en_US">Google Play</a>.</p></li>
+
+<li><p><strong>LifeGuard OTA upgrade requests expire after 28 days</strong> by default. A shorter duration can be selected when creating the request.</p></li>
+
+<li><p><strong>In the absence of Google Play Services</strong> (e.g. non-GMS devices or those in GMS Restricted Mode):</p>
+
+<ul>
+<li>Updates to Enrollment Manager and CTL must be explicitly requested by <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">contacting Zebra Support</a>. </li>
+
+<li>The over-the-air upgrades reach the device within 24hrs. </li></ul></li>
+
+<li><p>Subsequent deployments will be honored by the FOTA client only if the ongoing deployment is either COMPLETED or FAILED. </p></li>
+
+<li><p>If a requirement arises to upgrade devices via non-FOTA mode then suggestion can be made to either use Zebra StageNow tool or FileSync mechanism provided by EMMs. </p></li>
+
+
+<hr>
+
+<h4 id="moreinformation" class="anchor"><a class="heading-anchor" href="#moreinformation"><span></span></a>More Information</h4>
+
+<ul>
+<li><strong><a href="/zds/faq/">Zebra Data Services FAQ</a></strong> | Frequently asked questions about Zebra's data transportation  </li>
+
+<li><strong><a href="/bestpractices/traffic/">Zebra Network Traffic</a></strong> | All Zebra device traffic explained on a single page</li>
+
+<li><strong><a href="http://cloud.google.com/vpc/docs/configure-private-google-access#ip-addr-defaults">FCM networking policies and restrictions</a></strong> <i class="fa fa-external-link" style="color:#45AED6;"></i> | Google's Firebase firewall docs </li>
 </ul>
 
 <hr>
 
 <h3 id="otaupdateinstructions" class="anchor"><a class="heading-anchor" href="#otaupdateinstructions"><span></span></a>OTA Update Instructions</h3>
 
-<p>The instructions linked below describe the manual process for upgrading SDM660-platform devices from Android 8.x Oreo (or later) to the Android version indicated. The instructions also can be used as a basis for EMM-driven updates.</p>
+<p>The instructions linked below describe the manual process for upgrading SDM660- and 6490-platform devices from Android 8.x Oreo (or later) to the Android version indicated. The instructions also can be used as a basis for developing an EMM-driven update process.</p>
 
-<p><strong>Instructions for 8956-platform devices can be found within their respective release notes.</strong>  </p>
+<blockquote>
+  <p><i class="fa fa-check-circle" style="color:#27AE60;"></i> <strong>Before attempting to upgrade, find out <a href="https://www.zebra.com/us/en/products/android-operating-system.html">which Android version is current</a></strong> for the intended target device(s).</p>
+</blockquote>
 
 <table class="faceliftCenter" style="width:100%" border="1" padding="5px">
 <tbody>
@@ -280,6 +414,55 @@
     <th>Platform or Device(s)</th>
     <th>Instructions<br>(R-click to download)</th>
   </tr>
+
+<tr>
+  <td><b>Android 8.x (Oreo) or later</b></td>
+  <td><b>Android 13</b></td>
+  <td><b>SDM660</b></td>
+  <td><b><a href="../a13">View Guide</a></b></td>
+</tr>
+
+<tr>
+  <td><b>Android 8 (or later)</b></td>
+  <td><b>Android 13 </b></td>
+  <td><b>TC21 GMS and other SDM660-platform devices</b></td>
+  <td><b><a href="https://www.zebra.com/content/dam/zebra_new_ia/en-us/software/operating-system/helios/SDM660-A13-os-update-instructions.pdf">View PDF</a></b> </td>
+</tr>
+
+<tr>
+  <td><b>Android 8 (or later)</b></td>
+  <td><b>Android 13 </b></td>
+  <td><b>TC53 GMS</b></td>
+  <td><b><a href="https://www.zebra.com/content/dam/zebra_new_ia/en-us/software/operating-system/athena/a13/6490-A13-os-update-instructions.pdf">View PDF</a></b> </td>
+</tr>
+
+<tr>
+  <td><b>Android 8 (or later)</b></td>
+  <td><b>Android 13 </b></td>
+  <td><b>TC73 GMS</b></td>
+  <td><b><a href="https://www.zebra.com/content/dam/zebra_new_ia/en-us/software/operating-system/athena/a13/6490-A13-os-update-instructions.pdf">View PDF</a></b> </td>
+</tr>
+
+<tr>
+  <td><b>Android 8 (or later)</b></td>
+  <td><b>Android 13 </b></td>
+  <td><b>6490-platform devices</b></td>
+  <td><b><a href="https://www.zebra.com/content/dam/zebra_new_ia/en-us/software/operating-system/athena/a13/6490-A13-os-update-instructions.pdf">View PDF</a></b> </td>
+</tr>
+
+<tr>
+  <td>Android 11 (factory)</td>
+  <td>Android 11 (latest)</td>
+  <td>6490</td>
+  <td><a href="https://www.zebra.com/content/dam/zebra_new_ia/en-us/software/operating-system/athena/6490-A11-os-update-instructions.pdf">View PDF</a> </td>
+</tr>
+
+<tr>
+  <td>Android 8 (or later)</td>
+  <td>Android 11 (latest)</td>
+  <td>6490</td>
+  <td><a href="https://www.zebra.com/content/dam/zebra_new_ia/en-us/software/operating-system/athena/6490-A11-os-update-instructions.pdf">View PDF</a> </td>
+</tr>
 
 <tr>
   <td>Android 8.x (Oreo) or later</td>
@@ -312,21 +495,54 @@
 </tbody>
 </table>
 
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Upgrade instructions for 8956-platform devices can be found within their respective release notes.</strong>  </p>
+</blockquote>
+
 <hr>
 
 <h3 id="automaticupdates" class="anchor"><a class="heading-anchor" href="#automaticupdates"><span></span></a>Automatic Updates</h3>
 
-<p>The LifeGuard system gives administrators the option of applying device updates automatically whenever an one is available from Zebra. There are two options for enabling auto-updates, and <strong>a device can be enrolled in one or the other</strong>:</p>
+<p>The LifeGuard system gives administrators the option of applying device updates automatically whenever one is available from Zebra. There are two options for enabling auto-updates; <u><strong>a device can be enrolled in one or the other</strong></u>:</p>
 
-<h3 id="zebramanagedautoupdates" class="anchor"><a class="heading-anchor" href="#zebramanagedautoupdates"><span></span></a>Zebra-managed Auto Updates</h3>
+<h4 id="zebramanagedautomaticupdates" class="anchor"><a class="heading-anchor" href="#zebramanagedautomaticupdates"><span></span></a>Zebra-managed Automatic Updates</h4>
 
-<p>Zebra-managed updates can be enabled simply by flipping a switch in the Android Settings panel on the device (if not disabled by the administrator) or by doing so using OEMConfig. <strong>Enabling this option disables any prior enrollment in enterprise-managed automatic updates</strong>. </p>
+<p>If not disabled on the device by the administrator, Zebra-managed updates can be enabled by toggling Automatic System Updates in the FOTA client UI: </p>
 
-<h3 id="enterprisemanagedautoupdates" class="anchor"><a class="heading-anchor" href="#enterprisemanagedautoupdates"><span></span></a>Enterprise-managed Auto Updates</h3>
+<ul>
+<li><strong>Settings &gt; System &gt; System update &gt; Gear icon &gt; Automatic System Update</strong> (toggle) </li>
+</ul>
 
-<p>For companies with an EMM system integrated with Zebra LifeGuard OTA, this option is enabled by enrolling the device using Zebra Enrollment Manager and setting an auto-update deployment policy for the device(s). This option affords additional controls for setting update schedules and other rules. </p>
+<p><i class="fa fa-check-circle" style="color:#27AE60;"></i> The FOTA client also can be enabled using <a href="/stagenow">Zebra StageNow</a> or an EMM system with <a href="/oemconfig">Zebra OEMConfig</a>. </p>
 
-<h3 id="featurecomparison" class="anchor"><a class="heading-anchor" href="#featurecomparison"><span></span></a>Feature Comparison</h3>
+<h4 id="iclassfafaexclamationtrianglestylecolorffa500iimportantnotes" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationtrianglestylecolorffa500iimportantnotes"><span></span></a><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Important Notes:</h4>
+
+<ul>
+<li>Enabling this option <strong>disables any prior enrollment</strong> in enterprise-managed automatic updates. </li>
+
+<li>If an EMM system was previously managing the device, <strong>the device loses enterprise tenancy</strong> and enrollment status on the FOTA client changes to "Enrolled to Zebra Services" (after about 10 minutes).  </li>
+
+<li><strong>Devices can opt out of FOTA-service updates</strong> by moving the toggle to the disabled position. After about 10 minutes, the enrollment status should read "Not Enrolled."</li>
+
+<li><strong>After enabling the FOTA service, an OS upgrade request is triggered if</strong>: 
+
+
+<ul>
+<li>Any device(s) were enrolled in the last 24 hours. </li>
+
+<li>A new BSP has been released in the last 24 hours (applies to previously enrolled devices).  </li></ul>
+</li>
+</ul>
+
+<hr>
+
+<h3 id="enterprisemanagedautomaticupdates" class="anchor"><a class="heading-anchor" href="#enterprisemanagedautomaticupdates"><span></span></a>Enterprise-managed Automatic Updates</h3>
+
+<p>For companies with an EMM system integrated with Zebra LifeGuard OTA, this option is enabled by enrolling the device using <a href="https://play.google.com/store/apps/details?id=com.zebra.enrollmentmgr">Zebra Enrollment Manager</a> and setting an auto-update deployment policy for the device(s). This option enables additional controls for setting update schedules and other rules. </p>
+
+<hr>
+
+<h3 id="autoupdatefeaturescompared" class="anchor"><a class="heading-anchor" href="#autoupdatefeaturescompared"><span></span></a>Auto-update Features Compared</h3>
 
 <table class="faceliftCenter" style="width:100%" border="1" padding="5px">
 <tbody>
@@ -394,11 +610,35 @@
 
 <hr>
 
-<h2 id="stagenowupdates" class="anchor"><a class="heading-anchor" href="#stagenowupdates"><span></span></a>StageNow Updates</h2>
+<h3 id="nonfotaupdatemethods" class="anchor"><a class="heading-anchor" href="#nonfotaupdatemethods"><span></span></a>Non-FOTA Update Methods</h3>
 
-<h4 id="underconstruction" class="anchor"><a class="heading-anchor" href="#underconstruction"><span></span></a><code>UnDER ConSTRuctIOn</code></h4>
+<p>Device updates can be performed without the use of FOTA, if desired. Also, a non-FOTA update can sometimes be used to restore a device that failed to complete a FOTA update or got hung up during update. Zebra recommends considering these methods to restore device(s) to operation before sending out for repair. </p>
+
+<ul>
+<li><strong>Non-FOTA update methods</strong>: 
+
+
+<ul>
+<li><strong><a href="/stagenow">Zebra StageNow</a></strong> and its Smart Update* feature can be used to manually build a staging Profile to upgrade to a newer OS version. </li>
+
+<li><strong>EMM system with <a href="/oemconfig">Zebra OEMConfig</a></strong> using one of the device-specific <a href="https://www.zebra.com/us/en/support-downloads/lifeguard-security.html">LifeGuard builds</a> downloaded for the intended target.</li></ul>
+</li>
+
+<li>If the target device contains a build without the "STD" (standard) designation, the build selected for the staging Profile must be selected manually.</li>
+
+<li>Upon a successful non-FOTA upgrade using a STD-designated build, the device can be enabled to receive automatic system updates via FOTA. </li>
+</ul>
+
+<p>* <i><font size="1" color="DimGrey"> Smart Update requires a "STD" build on the device; not compatible with "PRD" or other designations.</font></i></p>
+
+<hr>
 
 <!-- 
+
+## StageNow Updates
+
+#### `UnDER ConSTRuctIOn`
+
 
 StageNow supports all Zebra devices running Android
 
@@ -494,7 +734,7 @@ For instructions on enrolling devices through an EMM, please refer to the instru
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -512,6 +752,15 @@ For instructions on enrolling devices through an EMM, please refer to the instru
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

@@ -122,6 +122,8 @@
                 </div>
             </div><!--/.container-->
         </nav><!--/nav-->
+            <div class="alert alert-danger alert-dismissible fade in" role="alert"> <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button> <h4 id="-a-newer-version-of-this-documentation-is-available-see-the-latest" class="anchor"><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> A newer version of this product and documentation are available.  <a href="https://techdocs.zebra.com/datawedge" class="btn btn-danger">See the latest</a></h4></div>
+
     </header><!--/header-->
 <div class="container-fluid">
     <section id="blog">
@@ -137,7 +139,171 @@
                                 <div class="service-box wow fadeInRight">
                                     <div class="">
 
+<<<<<<< HEAD
                                         <h2 id="redirecting-to-techdocs-archive-site" class="anchor"><a class="heading-anchor" href="#redirecting-to-techdocs-archive-site"><span></span></a>Redirecting to TechDocs archive site...</h2>
+=======
+                                        <p></p><h2 id="get_scanner_status" class="anchor"><a class="heading-anchor" href="#get_scanner_status"><span></span></a>GET_SCANNER_STATUS</h2>
+
+<p>Introduced in DataWedge 6.5.</p>
+
+<p>Returns the status of the scanner currently selected by DataWedge as the default.</p>
+
+<h3 id="functionprototype" class="anchor"><a class="heading-anchor" href="#functionprototype"><span></span></a>Function Prototype</h3>
+
+<pre class="prettyprint"><code>Intent i = new Intent();
+i.setAction("com.symbol.datawedge.api.ACTION");
+i.putExtra("com.symbol.datawedge.api.GET_SCANNER_STATUS", "");
+</code></pre>
+
+<h3 id="parameters" class="anchor"><a class="heading-anchor" href="#parameters"><span></span></a>Parameters</h3>
+
+<p><strong>ACTION</strong> [String]: "com.symbol.datawedge.api.ACTION"</p>
+
+<p><strong>EXTRA_DATA</strong> [String]: "com.symbol.datawedge.api.GET_SCANNER_STATUS"</p>
+
+<p><strong>EXTRA VALUE</strong>: Empty string</p>
+
+<h3 id="returnvalues" class="anchor"><a class="heading-anchor" href="#returnvalues"><span></span></a>Return Values</h3>
+
+<p>Returns a String of the name of the active DataWedge Profile</p>
+
+<p><strong>EXTRA NAME</strong>: "com.symbol.datawedge.api.RESULT_SCANNER_STATUS" </p>
+
+<p><strong>EXTRA TYPE</strong> [String]: [ ] <strong>Possible values</strong>:</p>
+
+<ul>
+<li><strong>WAITING</strong> - Scanner is ready to be triggered</li>
+
+<li><strong>SCANNING</strong> - Scanner is emitting a scanner beam </li>
+
+<li><strong>DISABLED</strong> - Scanner is disabled</li>
+
+<li><strong>CONNECTED</strong> - An external (Bluetooth or serial) scanner is connected</li>
+
+<li><strong>DISCONNECTED</strong> - The external scanner is disconnected</li>
+</ul>
+
+<p>Error and debug messages are logged to the Android logging system, which can be viewed and filtered by the logcat command. Use logcat from an ADB shell to view the log messages:</p>
+
+<pre class="prettyprint"><code>
+$ adb logcat -s DWAPI
+</code></pre>
+
+<p>Error messages are logged for invalid actions and parameters.</p>
+
+<h2 id="examplecode" class="anchor"><a class="heading-anchor" href="#examplecode"><span></span></a>Example Code</h2>
+
+<h3 id="queryscannerstatus" class="anchor"><a class="heading-anchor" href="#queryscannerstatus"><span></span></a>Query Scanner Status</h3>
+
+<pre class="prettyprint"><code>//Sending the intent to query scanner status
+    Intent i = new Intent();
+    i.setAction("com.symbol.datawedge.api.ACTION");
+    i.putExtra("com.symbol.datawedge.api.GET_SCANNER_STATUS","");
+    i.putExtra("SEND_RESULT","true");
+    i.putExtra("com.symbol.datawedge.api.RESULT_CATEGORY","android.intent.category.DEFAULT");
+    this.sendBroadcast(i);
+</code></pre>
+
+<!-- removed due to redundancy, NOT per eng. 
+
+    // call in onResume()
+    private void registerReceivers(){
+        IntentFilter filter = new IntentFilter();
+        filter.addAction("com.symbol.datawedge.api.RESULT_ACTION");
+        filter.addCategory(Intent.CATEGORY_DEFAULT);
+        registerReceiver(receiver,filter);
+    }
+
+    //call in onPause()
+    private void unRegisterReceivers(){
+        unregisterReceiver(receiver);
+    }
+
+ -->
+
+<h3 id="registertoreceivequeryresults" class="anchor"><a class="heading-anchor" href="#registertoreceivequeryresults"><span></span></a>Register to Receive Query Results</h3>
+
+<pre class="prettyprint"><code>private void registerReceivers(){
+    IntentFilter filter = new IntentFilter();
+    filter.addAction("com.symbol.datawedge.api.RESULT_ACTION");
+    filter.addCategory(Intent.CATEGORY_DEFAULT);
+    registerReceiver(receiver,filter);
+}
+</code></pre>
+
+<h3 id="receivequeryresults" class="anchor"><a class="heading-anchor" href="#receivequeryresults"><span></span></a>Receive Query Results</h3>
+
+<pre class="prettyprint"><code>// Receiving the results 
+
+ResultIntentReceiver receiver = new ResultIntentReceiver();
+
+class ResultIntentReceiver extends BroadcastReceiver {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+            if(intent.hasExtra("com.symbol.datawedge.api.RESULT_SCANNER_STATUS")) {
+                String scannerStatus = intent.getStringExtra("com.symbol.datawedge.api.RESULT_SCANNER_STATUS");
+                Log.d(TAG,"Scanner status:"+scannerStatus);
+            }
+    }
+}
+</code></pre>
+
+<!-- 6/29/18- replaced existing code (below) with the code above, per eng. 
+
+    // Receiving the results 
+
+        private BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver(){
+        @Override
+        public void onReceive(Context context, Intent intent){
+
+        if (intent != null) {
+            String command = intent.getStringExtra("COMMAND");
+            String commandidentifier = intent.getStringExtra("COMMAND_IDENTIFIER");
+            String result = intent.getStringExtra("RESULT");
+            Bundle bundle = new Bundle();
+            String resultInfo = "";
+            if (intent.hasExtra("RESULT_INFO")) {
+                bundle = intent.getBundleExtra("RESULT_INFO");
+                Set<String> keys = bundle.keySet();
+                for (String key : keys) {
+                    resultInfo += key + ": " + bundle.getString(key) + "\n";
+                }
+            }
+            String text = "Command: " + command + "\n" +
+                    "Result: " + result + "\n" +
+                    "Result Info: \n" + resultInfo + "\n" +
+                    "CID:" + commandidentifier;
+
+            Log.d("TAG", "#DataWedgeTestApp# \nCommand: " + command + "\nResult: " + result + "\nReason:\n" + resultInfo);
+            Toast.makeText(context, text, Toast.LENGTH_LONG).show();
+            }
+        };
+    };
+ -->
+
+<h3 id="unregistertoreleaseresources" class="anchor"><a class="heading-anchor" href="#unregistertoreleaseresources"><span></span></a>Unregister (to Release Resources)</h3>
+
+<pre class="prettyprint"><code>private void unRegisterReceivers(){
+    unregisterReceiver(receiver);
+}
+</code></pre>
+
+<hr>
+
+<p><strong>SEE ALSO</strong>:</p>
+
+<p><a href="https://www.zebra.com/us/en/support-downloads.html">Zebra Support Central</a> | Integrator Guides, Product Manuals, Software Downloads and Support</p>
+
+<p><a href="https://developer.zebra.com/welcome">LaunchPad</a> | Zebra Developer Community</p>
+
+<p><a href="https://developer.android.com/reference/android/content/Intent.html">Intent</a> | Android Developers</p>
+
+<p><a href="https://developer.android.com/guide/components/intents-filters.html">Intents and Intent Filters</a> | Android Developers</p>
+
+<p><a href="https://www.vogella.com/tutorials/AndroidIntent/article.html">Android Intents</a> | Tutorial</p><p></p>
+                                        
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
                                     </div>
                                 </div>
@@ -186,10 +352,15 @@
                     <div class="col-sm-2">
                         <!--
                         <ul class="social-icons">
-                            <li><a href="http://www.facebook.com/pages/Zebra-Technologies/107703715989073"><i class="fa fa-facebook"></i></a></li>
+                            <li><a href="https://www.facebook.com/pages/Zebra-Technologies/107703715989073"><i class="fa fa-facebook"></i></a></li>
                             <li><a href="https://twitter.com/ZebraDevs"><i class="fa fa-twitter"></i></a></li>
+<<<<<<< HEAD
                             <li><a href="http://www.youtube.com/zebratechnologies/"><i class="fa fa-youtube"></i></a></li>
                             <li><a href="https://www.linkedin.com/groups?home=&gid=3220074&trk=anet_ug_hm&goback=%2Egmr_3220074"><i class="fa fa-linkedin"></i></a></li>
+=======
+                            <li><a href="https://www.youtube.com/zebratechnologies/"><i class="fa fa-youtube"></i></a></li>
+                            <li><a href="https://www.linkedin.com/groups?home=&amp;gid=3220074&amp;trk=anet_ug_hm&amp;goback=%2Egmr_3220074"><i class="fa fa-linkedin"></i></a></li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                             <li><a href="https://github.com/developer-zebra"><i class="fa fa-github"></i></a></li>
                         </ul>
                         -->

@@ -51,10 +51,10 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> Enterprise Browser 3.3
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> Enterprise Browser 5.6
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
-                                <li><a onclick="changeVersion('3-3','1-4','/enterprise-browser/3-3/guide/about')">Enterprise Browser 1.4</a></li>
+                                <li><a onclick="changeVersion('3-5','1-4','/enterprise-browser/5-6/guide/about')">Enterprise Browser 1.4</a></li>
                           </ul>
                         </li>                    
                     </ul>
@@ -65,47 +65,47 @@
 
 
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/about">
+                            <a href="/enterprise-browser/5-6/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/gettingstarted/">
+                            <a href="/enterprise-browser/5-6/guide/gettingstarted/">
                                     Start Here
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/tutorial/">
+                            <a href="/enterprise-browser/5-6/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/samples">
+                            <a href="/enterprise-browser/5-6/guide/samples">
                                     Sample Apps
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide">
+                            <a href="/enterprise-browser/5-6/guide">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/licensing">
+                            <a href="/enterprise-browser/5-6/guide/licensing">
                                     License
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/migration">
+                            <a href="/enterprise-browser/5-6/guide/migration">
                                     Migrate
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/configreference">
+                            <a href="/enterprise-browser/5-6/guide/configreference">
                                     Config.xml
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/api">
+                            <a href="/enterprise-browser/5-6/api">
                                     APIs
                             </a>
                         </li>
@@ -115,12 +115,12 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/download">
+                            <a href="/enterprise-browser/5-6/download">
                                     <i class="fa fa-download"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/search">
+                            <a href="/enterprise-browser/5-6/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -235,7 +235,7 @@
                                     <h1 id="configure-datawedge-from-eb" class="anchor"><a class="heading-anchor" href="#configure-datawedge-from-eb"><span></span></a>Configure DataWedge from EB</h1>
                                     <p>
                                             Enterprise Browser
-                                            3.3
+                                            5.6
                                     </p>
                                 </div>
                             </section>                    
@@ -250,7 +250,7 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p>Apps running on Enterprise Browser 2.0 (and higher) can control DataWedge–Zebra's built-in scanning engine–using DataWedge intents. This makes it possible to adjust DataWedge settings from an EB app to adapt to changing data acquisition requirements without exiting the app. </p>
+<p>Apps running on Enterprise Browser 2.0 (and later) can control DataWedge–Zebra's built-in scanning engine–using DataWedge intents. This makes it possible to adjust DataWedge settings from an EB app to adapt to changing data acquisition requirements without exiting the app. </p>
 
 <p>This guide illustrates the feature using a real-world example. It explains how to configure an EB app to scan and process barcode data, enter the captured data as keystrokes into any EB input field, and reconfigure DataWedge to switch the input type&amp;nsdash; all using DataWedge intents from within the EB app. </p>
 
@@ -264,14 +264,21 @@
 <ul>
 <li>Zebra device that supports EB and SimulScan</li>
 
-<li>Enterprise Browser 2.0 (or higher) installed on the device and on a Windows PC</li>
+<li>Enterprise Browser 2.0 (or later) installed on the device and on a Windows PC</li>
 
-<li>DataWedge 6.5 (or higher) on the device. <a href="../../../../datawedge/latest/guide/about/#whichversionisinstalled">Which version is installed?</a></li>
+<li>DataWedge 6.5 (or later) on the device. <a href="../../../../datawedge/latest/guide/about/#whichversionisinstalled">Which version is installed?</a></li>
 
 <li>EB API module <code>ebapi-modules.js</code> on the device. (<a href="../apioverview">More about EB APIs</a>). </li>
 
 <li>Knowledge of <code>Config.xml</code> file editing. (<a href="../ConfigEditor">About config-file editing</a>).</li>
 </ul>
+
+<!-- 
+* **For support of all DataWedge intent APIs**:
+ * **Android 11** devices require **DataWedge 11.4.205**  
+ * **Android 13** devices require **DataWedge 13.0.103**  
+
+ -->
 
 <hr>
 
@@ -370,17 +377,34 @@
 <p><img alt="" style="height:350px" src="eb-dw_sample.png">
 <em>Sample <code>.HTML</code> page easily switches between DataWedge Profiles</em>.</p>
 
+<h4 id="iclassfafacheckcirclestylecolor27ae60itheebappcannowsenddatawedgeintents" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60itheebappcannowsenddatawedgeintents"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> The EB app can now send DataWedge intents.</h4>
+
+<hr>
+
 <h4 id="samplefiles" class="anchor"><a class="heading-anchor" href="#samplefiles"><span></span></a>Sample files</h4>
 
-<p><code>dw_profilebarcode.db</code> - Barcode Profile for import to DataWedge (do not edit manually) 
-<code>dw_profilesimulscan.db</code> - SimulScan Profile for import to DataWedge (do not edit manually)
-<code>Config.xml</code> - Sample EB configuration file can be edited or copied as needed <br>
-<code>DataWedgeIntent.html</code> - Sample EB start page</p>
+<ul>
+<li><code>dw_profilebarcode.db</code> - Barcode Profile for import to DataWedge (do not edit manually) </li>
 
-<p><a href="EB_SwitchDWProfile.zip">Download the sample files (.zip)</a>
-<a href="/datawedge/latest/guide/settings/#importaprofile">Importing a DataWedge Profile</a></p>
+<li><code>dw_profilesimulscan.db</code> - SimulScan Profile for import to DataWedge (do not edit manually)</li>
 
-<h5 id="theebappcannowsenddatawedgeintents" class="anchor"><a class="heading-anchor" href="#theebappcannowsenddatawedgeintents"><span></span></a>The EB app can now send DataWedge intents.</h5>
+<li><code>Config.xml</code> - Sample EB configuration file can be edited or copied as needed  </li>
+
+<li><code>DataWedgeIntent.html</code> - Sample EB start page<br>
+<i class="fa fa-download" style="color:#3498DB;"></i> <a href="EB_SwitchDWProfile.zip">Download the sample files (.zip)</a></li>
+</ul>
+
+<blockquote>
+  <p><i class="fa fa-check-circle" style="color:#27AE60;"></i> <strong>Also see <a href="/datawedge/latest/guide/settings/#importaprofile">Importing a DataWedge Profile</a></strong></p>
+</blockquote>
+
+<hr>
+
+<h2 id="ocrworkflowapp" class="anchor"><a class="heading-anchor" href="#ocrworkflowapp"><span></span></a>OCR Workflow App</h2>
+
+<p>Enterprise Browser 5.5 (and later) supports DataWedge OCR workflow intent APIs. The methods for creating a custom profile and configuring the individual configuration attributes for each workflow is demonstrated in the <a href="../samples/#datawedgeocrworkflowapp">DataWedge OCR Workflow app</a>. </p>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Some workflows could require a DataWedge license. Learn more about <a href="/datawedge/latest/guide/input/workflow/">DataWedge Workflow Input</a> and <a href="/datawedge/latest/guide/input/workflow/#requirements">OCR licensing requirements</a>. </p>
 
 <!--  WE'LL PROBABLY TAKE ALL THIS OUT: 
 ### DW 6.0.1 - 6.4
@@ -480,7 +504,7 @@ DataWedge will now be disabled whenever an Enterprise Browser app is running.
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
                     </div>
                      <!--
                      <div class="col-sm-2">

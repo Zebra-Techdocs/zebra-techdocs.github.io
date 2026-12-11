@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="barcode-profile-feature-reference" class="anchor"><a class="heading-anchor" href="#barcode-profile-feature-reference"><span></span></a>Barcode Profile Feature Reference</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -285,7 +286,7 @@
 <p>The name field is used by the EMDK to identify this particular feature parameter set when you want to manage just part of the profile programmatically using the EMDK <a href="../../../api">ProfileManager</a> API. This can be useful if you have multiple types of the same feature and want to update only one of them without having to update the whole profile. See <a href="../../../guide/profile-manager">EMDK Profiles Overview</a> for more information.</p>
 
 <blockquote>
-  <p><strong>Note</strong>: As of EMDK 6.8, DataWedge can no longer be configured for data capture through Profile Manager. Zebra recommends using the <a href="/datawedge/latest/guide/api">DataWedge APIs</a> instead. </p>
+  <p><strong>Note</strong>: As of EMDK 6.8, DataWedge can no longer be configured for data capture through Profile Manager. Zebra recommends using the <a href="/datawedge/latest/guide/api">DataWedge APIs</a> instead.</p>
 </blockquote>
 
 <h2 id="enabled" class="anchor"><a class="heading-anchor" href="#enabled"><span></span></a>Enabled</h2>
@@ -313,16 +314,16 @@
 
 <li><strong>RS6000 Bluetooth Imager -</strong> Scanning is performed using an RS6000 over Bluetooth.</li>
 
-<li><strong>DS3678 Bluetooth Imager -</strong> Scanning is performed using a DS3678 over Bluetooth. </li>
+<li><strong>DS3678 Bluetooth Imager -</strong> Scanning is performed using a DS3678 over Bluetooth.</li>
 
 <li><strong>DS3608 Pluggable Imager -</strong> Scanning is performed using a DS3608 pluggable scanner.</li>
 </ul>
 
 <!-- removed 1/26/18 per eng TUT-22329
-The following Bluetooth scanners are supported: 
+The following Bluetooth scanners are supported:
 
 * **Zebra RS507** Cordless Ring Scanner
-* **RS6000 Bluetooth Ring Scanner** (when used with WT6000 only)  
+* **RS6000 Bluetooth Ring Scanner** (when used with WT6000 only)
  -->
 
 <p>Bluetooth scanners are supported according to the following rules:</p>
@@ -336,17 +337,17 @@ The following Bluetooth scanners are supported:
 
 <li><strong>Auto-selection and Battery Swap -</strong> If Scanner selection is set to Auto and the RS507 was enabled prior to a battery swap, DataWedge will continue working with that RS507 scanner upon reconnection after the battery is swapped. If the RS507 does not reconnect with after the swap, DataCapture will revert to the current default scanner.
 <!-- <!-- 1/30/18 removed per eng. TUT-22683
-* **The RS6000 Bluetooth scanner when used with Android N devices-** does not support the `disconnectOnExit` API even though the `isParamSupported`("disconnectonExit") method call might return a "true" value. 
- --></li>
+- **The RS6000 Bluetooth scanner when used with Android N devices-** does not support the `disconnectOnExit` API even though the `isParamSupported`("disconnectonExit") method call might return a "true" value.
+  --></li>
 </ul>
 
 <h2 id="useautowhennotsupported" class="anchor"><a class="heading-anchor" href="#useautowhennotsupported"><span></span></a>Use Auto when not supported</h2>
 
-<p>When importing a Profile, this option sets the Scanner Selection to Auto if the scanner type contained in the incoming Profile is not supported on the target device. </p>
+<p>When importing a Profile, this option sets the Scanner Selection to Auto if the scanner type contained in the incoming Profile is not supported on the target device.</p>
 
 <h2 id="keepenabledonsuspend" class="anchor"><a class="heading-anchor" href="#keepenabledonsuspend"><span></span></a>Keep Enabled on Suspend</h2>
 
-<p>This mode is supported on Bluetooth and pluggable scanners only, and might result in faster battery drain than would otherwise be expected while in suspend mode. </p>
+<p>This mode is supported on Bluetooth and pluggable scanners only, and might result in faster battery drain than would otherwise be expected while in suspend mode.</p>
 
 <p><strong>Note: The Zebra computing device will wake from suspend mode when the RS507 scan trigger is pressed</strong>.</p>
 
@@ -525,7 +526,7 @@ The following Bluetooth scanners are supported:
 <li>Security Level 3 - If Security Level 2 is selected and misdecodes still occur, select this security level. Be advised, selecting this option is an extreme measure against mis-decoding severely out of spec barcodes. Selecting this level of security significantly impairs the decoding ability of the scanner. If this level of security is needed, try to improve the quality of the barcodes.</li></ul>
 </li>
 
-<li>Code128 Reduced Quiet Zone -     Code128 Reduced Quiet Zone</li>
+<li>Code128 Reduced Quiet Zone - Code128 Reduced Quiet Zone</li>
 
 <li>Ignore Code128 FNC4 - Ignore Code128 FNC4</li>
 </ul>
@@ -656,8 +657,8 @@ The following Bluetooth scanners are supported:
 
 
 <p>Select the algorithm used to encode the check digit.
-    * Mod-11-10 - First check digit is MOD 11 and second check digit is MOD 10.
-    * Mod-10-10 - Both check digits are MOD 10.</p>
+_ Mod-11-10 - First check digit is MOD 11 and second check digit is MOD 10.
+_ Mod-10-10 - Both check digits are MOD 10.</p>
 
 <ul>
 <li>Report Check Digit - Transmit MSI data with or without the check digit.</li>
@@ -865,7 +866,7 @@ scanner decodes UPC/EAN and ignores the supplemental characters.</li>
 <p>Allows the configuration of parameters specific to the selected barcode reader.</p>
 
 <ul>
-<li><p><strong>Aim Mode -</strong> Switch on/off scanner aiming while scanning. </p></li>
+<li><p><strong>Aim Mode -</strong> Switch on/off scanner aiming while scanning.</p></li>
 
 <li><p><strong>Beam Timer -</strong> Sets the maximum amount of time that the reader remains on (0 - 60,000 ms in increments of 100 ms). A value of 0 sets the reader to stay on indefinitely.</p></li>
 
@@ -941,11 +942,11 @@ code length.</li>
 
 <li>Continuous Read - A press and hold of the scan trigger will continuously scan barcodes. Not supported with the Zebra RS507 Bluetooth Ring Scanner.</li>
 
-<li>Press and Sustain - Continue the decode session until the Beam Timer is expired, barcode is decoded or read is canceled. This avoids unexpected cancellations of a read by subsequently pressing the trigger button of the device. If the trigger button of the device is pressed while the beam is ON, it has no effect. </li></ul></li>
+<li>Press and Sustain - Continue the decode session until the Beam Timer is expired, barcode is decoded or read is canceled. This avoids unexpected cancellations of a read by subsequently pressing the trigger button of the device. If the trigger button of the device is pressed while the beam is ON, it has no effect.</li></ul></li>
 
-<li><p><strong>Aim Timer -</strong> Sets the duration (in ms) for timed aim modes. Supports values from 0-60000, in steps of 100 (i.e. 0, 100, 200, 300...). </p></li>
+<li><p><strong>Aim Timer -</strong> Sets the duration (in ms) for timed aim modes. Supports values from 0-60000, in steps of 100 (i.e. 0, 100, 200, 300...).</p></li>
 
-<li><p><strong>Same Zebra Timeout -</strong> Suppress decoding the same symbol within the specified time interval (in ms) while in Continuous Trigger Mode. Supports values from 0-5000, in steps of 500 (i.e. 0, 500, 1000, 1500...). </p></li>
+<li><p><strong>Same Zebra Timeout -</strong> Suppress decoding the same symbol within the specified time interval (in ms) while in Continuous Trigger Mode. Supports values from 0-5000, in steps of 500 (i.e. 0, 500, 1000, 1500...).</p></li>
 
 <li><p><strong>Different Zebra Timeout -</strong> Suppress decoding an additional symbol within the specified time interval (in ms) while in Continuous Trigger Mode. Supports values from 0-5000 in steps of 500 (i.e. 0, 500, 1000, 1500...).</p></li>
 
@@ -964,7 +965,7 @@ code length.</li>
 <p><strong>Note: When using the LCD mode</strong>, a degradation in performance might be observed and the aiming crosshair might blink until the barcode is decoded.</p>
 
 <ul>
-<li><p>HW Engine Low Power Timeout - Timeout value (in ms) for the scanner engine to enter Low Power mode. Supports values from 0-1000 in steps of 50 (i.e. 0, 50, 100, 150...). </p></li>
+<li><p>HW Engine Low Power Timeout - Timeout value (in ms) for the scanner engine to enter Low Power mode. Supports values from 0-1000 in steps of 50 (i.e. 0, 50, 100, 150...).</p></li>
 
 <li><p>Time Delay to Low Power - Time delay for scanner to enter low power mode</p>
 
@@ -1000,10 +1001,9 @@ code length.</li>
 <ul>
 <li><p>Viewfinder size - Viewfinder window size in camera scanner as a percentage of device display size from 0-100.</p></li>
 
-<li><p>Viewfinder X offset - Viewfinder window position in X axis as a percentage of device screen width from 0-100.</p>
+<li><p>Viewfinder X offset - Viewfinder window position in X axis as a percentage of device screen width from 0-100.</p></li>
 
-<ul>
-<li>Viewfinder Y offset - Viewfinder window position in Y axis as a percentage of device screen height from 0-100.</li></ul></li>
+<li><p>Viewfinder Y offset - Viewfinder window position in Y axis as a percentage of device screen height from 0-100.</p></li>
 
 <li><p>1D Quiet Zone Level - Sets the effort at which the decoder will attempt to decode "marginless" barcodes:</p>
 
@@ -1031,10 +1031,10 @@ code length.</li>
 <p>Note: Performance is the same from Level 1 to Level 3.</p>
 
 <ul>
-<li><p>Character Set Selection - Allows the user to convert the barcode data if different from default encoding type. </p>
+<li><p>Character Set Selection - Allows the user to convert the barcode data if different from default encoding type.</p>
 
 <ul>
-<li>UTF-8 </li>
+<li>UTF-8</li>
 
 <li>ISO-8859-1</li>
 
@@ -1057,15 +1057,15 @@ code length.</li>
 <p></p><li>Multi-barcode – Scan multiple barcodes simultaneously.</li><p></p></ul><p></p>
 
 
-<p><strong>Note</strong>: The Unique Device Identification (UDI) system was established in 2007 by the U.S. Food and Drug Administration as a means to track medical devices. </p>
+<p><strong>Note</strong>: The Unique Device Identification (UDI) system was established in 2007 by the U.S. Food and Drug Administration as a means to track medical devices.</p>
 
-<!-- 1/29/21- note removed; UDI support restored. 
+<!-- 1/29/21- note removed; UDI support restored.
 > **`IMPORTANT:`** Support for Unique Device Identification (UDI) standard barcodes such as GS1, HIBCC and ICCBBA in Barcode APIs has been deprecated. **UDI support will end when EMDK targets devices running Android 10 Q**.
  -->
 
 <h3 id="multibarcodenotes" class="anchor"><a class="heading-anchor" href="#multibarcodenotes"><span></span></a>Multi-barcode Notes</h3>
 
-<p><strong>Picklist Behavior -</strong> In multi-barcode scanning mode, when a picklist reader parameter is set to a value other than “Disabled," the user is expected to move the crosshair to the specified number of barcodes to be scanned. Set this value (from 2-10) using the <code>BarcodeCount</code> parameter. <strong>Data is returned only after the specified number of barcodes is read</strong>. </p>
+<p><strong>Picklist Behavior -</strong> In multi-barcode scanning mode, when a picklist reader parameter is set to a value other than “Disabled," the user is expected to move the crosshair to the specified number of barcodes to be scanned. Set this value (from 2-10) using the <code>BarcodeCount</code> parameter. <strong>Data is returned only after the specified number of barcodes is read</strong>.</p>
 
 <p><strong>Decoding with duplicate barcodes -</strong> If a label to be scanned contains multiple barcodes, some of which are duplicates (with the same data and label type), only one barcode from the duplicates will be decoded; the remainder are ignored. If the label has two duplicate barcodes plus another two different barcodes, a maximum of three barcodes will be decoded and one will be ignored as a duplicate.</p>
 
@@ -1203,7 +1203,7 @@ code length.</li>
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -1221,6 +1221,15 @@ code length.</li>
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

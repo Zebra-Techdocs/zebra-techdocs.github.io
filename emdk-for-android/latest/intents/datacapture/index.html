@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="data-capture-intent-apis" class="anchor"><a class="heading-anchor" href="#data-capture-intent-apis"><span></span></a>Data Capture Intent APIs</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -266,49 +267,53 @@
 
 <p>DataWedge on Android has the ability to output captured data via Intents. This article describes how to use the DataWedge Intent output plug-in and the Data Capture API to receive captured data in your native Android application.</p>
 
+<<<<<<< HEAD
 <p>Knowledge of Android programming and familiarity with the Android intent mechanism are assumed. Also assumed is some familiarity with DataWedge and that you have read the DataWedge section in the Integrator Guide for your device. </p>
+=======
+<p>Knowledge of Android programming and familiarity with the Android intent mechanism are assumed. Also assumed is some familiarity with DataWedge and that you have read the DataWedge section in the Integrator Guide for your device.</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <h2 id="applicationlayout" class="anchor"><a class="heading-anchor" href="#applicationlayout"><span></span></a>Application Layout</h2>
 
 <p>For this tutorial we created an Android application with a blank activity, to which we added the following layout.</p>
 
 <pre class="prettyprint"><code>
-&lt;?xml version="1.0" encoding="utf-8"?&gt;  
-&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"  
-    android:layout_width="fill_parent"  
-    android:layout_height="fill_parent"  
-    android:orientation="vertical" &gt;  
-    &lt;LinearLayout  
-        android:layout_width="fill_parent"  
-        android:layout_height="wrap_content"  
-        android:orientation="horizontal" &gt;  
-        &lt;ImageView  
-            android:id="@+id/logo"  
-            style="@style/logo"  
-            android:contentDescription="@string/title" /&gt;  
-        &lt;LinearLayout  
-            android:layout_width="fill_parent"  
-            android:layout_height="wrap_content"  
-            android:orientation="vertical" &gt;  
-            &lt;TextView style="@style/title" /&gt;  
-            &lt;TextView style="@style/copyright" /&gt;  
-        &lt;/LinearLayout&gt;  
-    &lt;/LinearLayout&gt;  
-    &lt;View style="@style/hr" /&gt;  
-    &lt;TextView style="@style/intro" /&gt;  
-    &lt;EditText  
-        android:id="@+id/editbox"  
-        style="@style/editbox"  
-        android:inputType="textMultiLine"  
-        /&gt;  
-&lt;/LinearLayout&gt; 
+&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" &gt;
+    &lt;LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal" &gt;
+        &lt;ImageView
+            android:id="@+id/logo"
+            style="@style/logo"
+            android:contentDescription="@string/title" /&gt;
+        &lt;LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" &gt;
+            &lt;TextView style="@style/title" /&gt;
+            &lt;TextView style="@style/copyright" /&gt;
+        &lt;/LinearLayout&gt;
+    &lt;/LinearLayout&gt;
+    &lt;View style="@style/hr" /&gt;
+    &lt;TextView style="@style/intro" /&gt;
+    &lt;EditText
+        android:id="@+id/editbox"
+        style="@style/editbox"
+        android:inputType="textMultiLine"
+        /&gt;
+&lt;/LinearLayout&gt;
 </code></pre>
 
-<p>The things to note in the above layout are the ImageView and the EditText widgets.  The ImageView widget will effectively act as a button which can be used to toggle the scanner instead of pressing the trigger button on the device. The EditText widget will be used to display the data that we receive in the intent.</p>
+<p>The things to note in the above layout are the ImageView and the EditText widgets. The ImageView widget will effectively act as a button which can be used to toggle the scanner instead of pressing the trigger button on the device. The EditText widget will be used to display the data that we receive in the intent.</p>
 
 <h2 id="intentstrings" class="anchor"><a class="heading-anchor" href="#intentstrings"><span></span></a>Intent Strings</h2>
 
-<p>The intent we will receive from DataWedge will contain a bundle of data which we will be retrieving using the Intent.getStringtExtra() and Intent.getSerializableExtra() methods.  </p>
+<p>The intent we will receive from DataWedge will contain a bundle of data which we will be retrieving using the Intent.getStringtExtra() and Intent.getSerializableExtra() methods.</p>
 
 <h3 id="dataitems" class="anchor"><a class="heading-anchor" href="#dataitems"><span></span></a>Data Items</h3>
 
@@ -452,7 +457,7 @@ The MSR related data added to the intent's bundle can be retrieved using the Int
 
 
 <ul>
-<li>Parameter passed in the intent to specify the action the soft scan trigger should perform.  The following actions are recognized:</li></ul>
+<li>Parameter passed in the intent to specify the action the soft scan trigger should perform. The following actions are recognized:</li></ul>
 </li>
 
 <li>String DWAPI_START_SCANNING = "START_SCANNING";
@@ -486,102 +491,102 @@ The MSR related data added to the intent's bundle can be retrieved using the Int
 <p>Incoming intents can be handled by overriding the onNewIntent method.</p>
 
 <pre class="prettyprint"><code>
-@Override  
-public void onNewIntent(Intent i) {  
-    handleDecodeData(i);  
-}  
+@Override
+public void onNewIntent(Intent i) {
+    handleDecodeData(i);
+}
 </code></pre>
 
 <p>Our <em>handleDecodeData()</em> method will responsible for getting the data from the intent, formatting it and adding it to the end of the edit box; something like this:</p>
 
 <pre class="prettyprint"><code>
-private void handleDecodeData(Intent i) {  
-    // check the intent action is for us  
-    if ( i.getAction().contentEquals(com.motorolasolutions.emdk.sample.dwdemosample.RECVR) ) {       
-        // define a string that will hold our output  
+private void handleDecodeData(Intent i) {
+    // check the intent action is for us
+    if ( i.getAction().contentEquals(com.motorolasolutions.emdk.sample.dwdemosample.RECVR) ) {
+        // define a string that will hold our output
 
 
-        String out = "";  
-        // get the source of the data  
-        String source = i.getStringExtra(SOURCE_TAG);  
-        // save it to use later  
-        if (source == null) source = "scanner";  
-        // get the data from the intent  
-        String data = i.getStringExtra(DATA_STRING_TAG);  
-        // let's define a variable for the data length  
-        Integer data_len = 0;  
-        // and set it to the length of the data  
-        if (data != null) data_len = data.length();  
-        // check if the data has come from the barcode scanner  
-        if (source.equalsIgnoreCase("scanner")) {  
-            // check if there is anything in the data  
-            if (data != null &amp;&amp; data.length() &gt; 0) {  
-              // we have some data, so let's get it's symbology  
-                String sLabelType = i.getStringExtra(LABEL_TYPE_TAG);  
-                // check if the string is empty  
-                if (sLabelType != null &amp;&amp; sLabelType.length() &gt; 0) {  
-                    // format of the label type string is LABEL-TYPE-SYMBOLOGY  
-                    // so let's skip the LABEL-TYPE- portion to get just the symbology  
-                    sLabelType = sLabelType.substring(11);  
-                }  
-                else {  
-                  // the string was empty so let's set it to "Unknown"  
-                    sLabelType = "Unknown";  
-                }  
-              // let's construct the beginning of our output string  
-                out = "Source: Scanner, " + "Symbology: " + sLabelType + ", Length: " + data_len.toString() + ", Data: ...\r\n";  
-            }  
-        }  
-        // check if the data has come from the MSR  
-        if (source.equalsIgnoreCase("msr")) {  
-            // construct the beginning of our output string  
-          out = "Source: MSR, Length: " + data_len.toString() + ", Data: ...\r\n";  
-        }  
+        String out = "";
+        // get the source of the data
+        String source = i.getStringExtra(SOURCE_TAG);
+        // save it to use later
+        if (source == null) source = "scanner";
+        // get the data from the intent
+        String data = i.getStringExtra(DATA_STRING_TAG);
+        // let's define a variable for the data length
+        Integer data_len = 0;
+        // and set it to the length of the data
+        if (data != null) data_len = data.length();
+        // check if the data has come from the barcode scanner
+        if (source.equalsIgnoreCase("scanner")) {
+            // check if there is anything in the data
+            if (data != null &amp;&amp; data.length() &gt; 0) {
+              // we have some data, so let's get it's symbology
+                String sLabelType = i.getStringExtra(LABEL_TYPE_TAG);
+                // check if the string is empty
+                if (sLabelType != null &amp;&amp; sLabelType.length() &gt; 0) {
+                    // format of the label type string is LABEL-TYPE-SYMBOLOGY
+                    // so let's skip the LABEL-TYPE- portion to get just the symbology
+                    sLabelType = sLabelType.substring(11);
+                }
+                else {
+                  // the string was empty so let's set it to "Unknown"
+                    sLabelType = "Unknown";
+                }
+              // let's construct the beginning of our output string
+                out = "Source: Scanner, " + "Symbology: " + sLabelType + ", Length: " + data_len.toString() + ", Data: ...\r\n";
+            }
+        }
+        // check if the data has come from the MSR
+        if (source.equalsIgnoreCase("msr")) {
+            // construct the beginning of our output string
+          out = "Source: MSR, Length: " + data_len.toString() + ", Data: ...\r\n";
+        }
 
 
-        // let's get our edit box view  
-        EditText et = (EditText)findViewById(R.id.editbox);  
-        // and get it's text into an editable string  
-        Editable txt = et.getText();  
-        // now because we want format our output  
-      // we need to put the edit box text into a spannable string builder  
-        SpannableStringBuilder stringbuilder = new SpannableStringBuilder(txt);  
-        // add the output string we constructed earlier  
-        stringbuilder.append(out);  
-        // now let's highlight our output string in bold type  
-      stringbuilder.setSpan(new StyleSpan(Typeface.BOLD), txt.length(), stringbuilder.length(), SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);  
+        // let's get our edit box view
+        EditText et = (EditText)findViewById(R.id.editbox);
+        // and get it's text into an editable string
+        Editable txt = et.getText();
+        // now because we want format our output
+      // we need to put the edit box text into a spannable string builder
+        SpannableStringBuilder stringbuilder = new SpannableStringBuilder(txt);
+        // add the output string we constructed earlier
+        stringbuilder.append(out);
+        // now let's highlight our output string in bold type
+      stringbuilder.setSpan(new StyleSpan(Typeface.BOLD), txt.length(), stringbuilder.length(), SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);
 
 
-      // then add the barcode or msr data, plus a new line, and add it to the string builder  
-      stringbuilder.append(data + "\r\n");  
-      // now let's update the text in the edit box  
-      et.setText(stringbuilder);  
-        // we want the text cursor to be at the end of the edit box  
-        // so let's get the edit box text again  
-        txt = et.getText();  
-        // and set the cursor position at the end of the text  
-        et.setSelection(txt.length());  
-        // and we are done!  
-  }  
-} 
+      // then add the barcode or msr data, plus a new line, and add it to the string builder
+      stringbuilder.append(data + "\r\n");
+      // now let's update the text in the edit box
+      et.setText(stringbuilder);
+        // we want the text cursor to be at the end of the edit box
+        // so let's get the edit box text again
+        txt = et.getText();
+        // and set the cursor position at the end of the text
+        et.setSelection(txt.length());
+        // and we are done!
+  }
+}
 </code></pre>
 
 <h2 id="togglingthescantrigger" class="anchor"><a class="heading-anchor" href="#togglingthescantrigger"><span></span></a>Toggling The Scan Trigger</h2>
 
-<p>Our activity layout has an ImageView which we will use as a button to toggle the scan trigger.  This is done by using the Data Capture API.  The following code toggles the scan trigger each time the image is tapped.</p>
+<p>Our activity layout has an ImageView which we will use as a button to toggle the scan trigger. This is done by using the Data Capture API. The following code toggles the scan trigger each time the image is tapped.</p>
 
 <pre class="prettyprint"><code>
-ImageView img = (ImageView) findViewById(R.id.dwdemo_logo);  
-img.setOnClickListener(new OnClickListener() {  
-    @Override  
-    public void onClick(View v) {  
-        Intent i = new Intent();  
-        i.setAction(ACTION_SOFTSCANTRIGGER);  
-        i.putExtra(EXTRA_PARAM, DWAPI_TOGGLE_SCANNING);  
-        DWDemoActivity.this.sendBroadcast(i);  
-        Toast.makeText(v.getContext(), "Soft scan trigger toggled.", Toast.LENGTH_SHORT).show();  
-    }  
-}); 
+ImageView img = (ImageView) findViewById(R.id.dwdemo_logo);
+img.setOnClickListener(new OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent i = new Intent();
+        i.setAction(ACTION_SOFTSCANTRIGGER);
+        i.putExtra(EXTRA_PARAM, DWAPI_TOGGLE_SCANNING);
+        DWDemoActivity.this.sendBroadcast(i);
+        Toast.makeText(v.getContext(), "Soft scan trigger toggled.", Toast.LENGTH_SHORT).show();
+    }
+});
 </code></pre>
 
 <h2 id="puttingitalltogether" class="anchor"><a class="heading-anchor" href="#puttingitalltogether"><span></span></a>Putting It All Together</h2>
@@ -589,181 +594,181 @@ img.setOnClickListener(new OnClickListener() {
 <p>Let's put all that code together so that we can see what our final activity class should look like.</p>
 
 <pre class="prettyprint"><code>
-package com.motorolasolutions.emdk.sample.dwdemosample;  
-import android.os.Bundle;  
-import android.app.Activity;  
-import android.content.Intent;  
-import android.graphics.Typeface;  
-import android.view.View;  
-import android.view.View.OnClickListener;  
-import android.widget.EditText;  
-import android.widget.ImageView;  
-import android.widget.Toast;  
-import android.text.Editable;  
-import android.text.SpannableString;  
-import android.text.SpannableStringBuilder;  
-import android.text.style.StyleSpan;  
-public class MainActivity extends Activity {  
-    // Tag used for logging errors  
-    private static final String TAG = MainActivity.class.getSimpleName();  
-    // Let's define some intent strings  
-    // This intent string contains the source of the data as a string  
-    private static final String SOURCE_TAG = "com.motorolasolutions.emdk.datawedge.source";  
-    // This intent string contains the barcode symbology as a string  
-    private static final String LABEL_TYPE_TAG = "com.motorolasolutions.emdk.datawedge.label_type";  
-    // This intent string contains the barcode data as a byte array list  
-    private static final String DECODE_DATA_TAG = "com.motorolasolutions.emdk.datawedge.decode_data";  
-    // This intent string contains the captured data as a string  
-    // (in the case of MSR this data string contains a concatenation of the track data)  
-    private static final String DATA_STRING_TAG = "com.motorolasolutions.emdk.datawedge.data_string";  
-    // Let's define the MSR intent strings (in case we want to use these in the future)  
-    private static final String MSR_DATA_TAG = "com.motorolasolutions.emdk.datawedge.msr_data";  
-    private static final String MSR_TRACK1_TAG = "com.motorolasolutions.emdk.datawedge.msr_track1";  
-    private static final String MSR_TRACK2_TAG = "com.motorolasolutions.emdk.datawedge.msr_track2";  
-    private static final String MSR_TRACK3_TAG = "com.motorolasolutions.emdk.datawedge.msr_track3";  
-    private static final String MSR_TRACK1_STATUS_TAG = "com.motorolasolutions.emdk.datawedge.msr_track1_status";  
-    private static final String MSR_TRACK2_STATUS_TAG = "com.motorolasolutions.emdk.datawedge.msr_track2_status";  
-    private static final String MSR_TRACK3_STATUS_TAG = "com.motorolasolutions.emdk.datawedge.msr_track3_status";  
-    private static final String MSR_TRACK1_ENCRYPTED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track1_encrypted";  
-    private static final String MSR_TRACK2_ENCRYPTED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track2_encrypted";  
-    private static final String MSR_TRACK3_ENCRYPTED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track3_encrypted";  
-    private static final String MSR_TRACK1_HASHED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track1_hashed";  
-    private static final String MSR_TRACK2_HASHED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track2_hashed";  
-    private static final String MSR_TRACK3_HASHED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track3_hashed";  
-    // Let's define the API intent strings for the soft scan trigger    private static final String ACTION_SOFTSCANTRIGGER = "com.motorolasolutions.emdk.datawedge.api.ACTION_SOFTSCANTRIGGER";  
-    private static final String EXTRA_PARAM = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PARAMETER";  
-    private static final String DWAPI_START_SCANNING = "START_SCANNING";  
-    private static final String DWAPI_STOP_SCANNING = "STOP_SCANNING";  
-    private static final String DWAPI_TOGGLE_SCANNING = "TOGGLE_SCANNING";  
-    private static String ourIntentAction = "com.motorolasolutions.emdk.sample.dwdemosample.RECVR";  
+package com.motorolasolutions.emdk.sample.dwdemosample;
+import android.os.Bundle;
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.Toast;
+import android.text.Editable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.StyleSpan;
+public class MainActivity extends Activity {
+    // Tag used for logging errors
+    private static final String TAG = MainActivity.class.getSimpleName();
+    // Let's define some intent strings
+    // This intent string contains the source of the data as a string
+    private static final String SOURCE_TAG = "com.motorolasolutions.emdk.datawedge.source";
+    // This intent string contains the barcode symbology as a string
+    private static final String LABEL_TYPE_TAG = "com.motorolasolutions.emdk.datawedge.label_type";
+    // This intent string contains the barcode data as a byte array list
+    private static final String DECODE_DATA_TAG = "com.motorolasolutions.emdk.datawedge.decode_data";
+    // This intent string contains the captured data as a string
+    // (in the case of MSR this data string contains a concatenation of the track data)
+    private static final String DATA_STRING_TAG = "com.motorolasolutions.emdk.datawedge.data_string";
+    // Let's define the MSR intent strings (in case we want to use these in the future)
+    private static final String MSR_DATA_TAG = "com.motorolasolutions.emdk.datawedge.msr_data";
+    private static final String MSR_TRACK1_TAG = "com.motorolasolutions.emdk.datawedge.msr_track1";
+    private static final String MSR_TRACK2_TAG = "com.motorolasolutions.emdk.datawedge.msr_track2";
+    private static final String MSR_TRACK3_TAG = "com.motorolasolutions.emdk.datawedge.msr_track3";
+    private static final String MSR_TRACK1_STATUS_TAG = "com.motorolasolutions.emdk.datawedge.msr_track1_status";
+    private static final String MSR_TRACK2_STATUS_TAG = "com.motorolasolutions.emdk.datawedge.msr_track2_status";
+    private static final String MSR_TRACK3_STATUS_TAG = "com.motorolasolutions.emdk.datawedge.msr_track3_status";
+    private static final String MSR_TRACK1_ENCRYPTED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track1_encrypted";
+    private static final String MSR_TRACK2_ENCRYPTED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track2_encrypted";
+    private static final String MSR_TRACK3_ENCRYPTED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track3_encrypted";
+    private static final String MSR_TRACK1_HASHED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track1_hashed";
+    private static final String MSR_TRACK2_HASHED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track2_hashed";
+    private static final String MSR_TRACK3_HASHED_TAG = "com.motorolasolutions.emdk.datawedge.msr_track3_hashed";
+    // Let's define the API intent strings for the soft scan trigger    private static final String ACTION_SOFTSCANTRIGGER = "com.motorolasolutions.emdk.datawedge.api.ACTION_SOFTSCANTRIGGER";
+    private static final String EXTRA_PARAM = "com.motorolasolutions.emdk.datawedge.api.EXTRA_PARAMETER";
+    private static final String DWAPI_START_SCANNING = "START_SCANNING";
+    private static final String DWAPI_STOP_SCANNING = "STOP_SCANNING";
+    private static final String DWAPI_TOGGLE_SCANNING = "TOGGLE_SCANNING";
+    private static String ourIntentAction = "com.motorolasolutions.emdk.sample.dwdemosample.RECVR";
 
 
-    @Override  
-    public void onCreate(Bundle savedInstanceState) {  
-        super.onCreate(savedInstanceState);  
-        setContentView(R.layout.activity_main);  
-        // Let's set the cursor at the end of any text in the editable text field        EditText et = (EditText)findViewById(R.id.editbox);  
-        Editable txt = et.getText();  
-        et.setSelection(txt.length());  
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        // Let's set the cursor at the end of any text in the editable text field        EditText et = (EditText)findViewById(R.id.editbox);
+        Editable txt = et.getText();
+        et.setSelection(txt.length());
 
 
-        // Since we will be using the image as a soft scan trigger toggle button        // let's handle the image on onClick event  
-        ImageView img = (ImageView) findViewById(R.id.logo);  
-        img.setOnClickListener(new OnClickListener() {  
-            @Override  
-            public void onClick(View v) {  
-                // the image has been tapped so shoot off the intent to DataWedge                // to toggle the soft scan trigger  
-                // Create a new intent  
-                Intent i = new Intent();  
-                // set the intent action using soft scan trigger action string declared earlier  
-                i.setAction(ACTION_SOFTSCANTRIGGER);  
-                // add a string parameter to tell DW that we want to toggle the soft scan trigger  
-                i.putExtra(EXTRA_PARAM, DWAPI_TOGGLE_SCANNING);  
-                // now broadcast the intent  
-                MainActivity.this.sendBroadcast(i);  
-                // provide some feedback to the user that we did something                Toast.makeText(v.getContext(), "Soft scan trigger toggled.", Toast.LENGTH_SHORT).show();  
-            }  
-        });  
+        // Since we will be using the image as a soft scan trigger toggle button        // let's handle the image on onClick event
+        ImageView img = (ImageView) findViewById(R.id.logo);
+        img.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // the image has been tapped so shoot off the intent to DataWedge                // to toggle the soft scan trigger
+                // Create a new intent
+                Intent i = new Intent();
+                // set the intent action using soft scan trigger action string declared earlier
+                i.setAction(ACTION_SOFTSCANTRIGGER);
+                // add a string parameter to tell DW that we want to toggle the soft scan trigger
+                i.putExtra(EXTRA_PARAM, DWAPI_TOGGLE_SCANNING);
+                // now broadcast the intent
+                MainActivity.this.sendBroadcast(i);
+                // provide some feedback to the user that we did something                Toast.makeText(v.getContext(), "Soft scan trigger toggled.", Toast.LENGTH_SHORT).show();
+            }
+        });
 
 
-        // in case we have been launched by the DataWedge intent plug-in  
-        // using the StartActivity method let's handle the intent  
-        Intent i = getIntent();  
-        handleDecodeData(i);  
-    }  
+        // in case we have been launched by the DataWedge intent plug-in
+        // using the StartActivity method let's handle the intent
+        Intent i = getIntent();
+        handleDecodeData(i);
+    }
 
 
-    // We need to handle any incoming intents, so let override the onNewIntent method  
-    @Override  
-    public void onNewIntent(Intent i) {  
-        handleDecodeData(i);  
-    }  
+    // We need to handle any incoming intents, so let override the onNewIntent method
+    @Override
+    public void onNewIntent(Intent i) {
+        handleDecodeData(i);
+    }
 
 
-    // This method is responsible for getting the data from the intent  
-    // formatting it and adding it to the end of the edit box  
-    private void handleDecodeData(Intent i) {  
-        // check the intent action is for us  
-        if ( i.getAction().contentEquals(ourIntentAction) ) {  
-            // define a string that will hold our output  
-            String out = "";  
-            // get the source of the data  
-            String source = i.getStringExtra(SOURCE_TAG);  
-            // save it to use later  
-            if (source == null) source = "scanner";  
-            // get the data from the intent  
-            String data = i.getStringExtra(DATA_STRING_TAG);  
-            // let's define a variable for the data length  
+    // This method is responsible for getting the data from the intent
+    // formatting it and adding it to the end of the edit box
+    private void handleDecodeData(Intent i) {
+        // check the intent action is for us
+        if ( i.getAction().contentEquals(ourIntentAction) ) {
+            // define a string that will hold our output
+            String out = "";
+            // get the source of the data
+            String source = i.getStringExtra(SOURCE_TAG);
+            // save it to use later
+            if (source == null) source = "scanner";
+            // get the data from the intent
+            String data = i.getStringExtra(DATA_STRING_TAG);
+            // let's define a variable for the data length
 
 
-            Integer data_len = 0;  
-            // and set it to the length of the data  
-            if (data != null) data_len = data.length();  
-            // check if the data has come from the barcode scanner  
-            if (source.equalsIgnoreCase("scanner")) {  
-                // check if there is anything in the data  
-                if (data != null &amp;&amp; data.length() &gt; 0) {  
-                    // we have some data, so let's get it's symbology  
-                    String sLabelType = i.getStringExtra(LABEL_TYPE_TAG);  
-                    // check if the string is empty  
-                    if (sLabelType != null &amp;&amp; sLabelType.length() &gt; 0) {                        // format of the label type string is LABEL-TYPE-SYMBOLOGY  
-                        // so let's skip the LABEL-TYPE- portion to get just the symbology  
-                        sLabelType = sLabelType.substring(11);  
-                    }  
-                    else {  
-                        // the string was empty so let's set it to "Unknown"  
-                        sLabelType = "Unknown";  
-                    }  
+            Integer data_len = 0;
+            // and set it to the length of the data
+            if (data != null) data_len = data.length();
+            // check if the data has come from the barcode scanner
+            if (source.equalsIgnoreCase("scanner")) {
+                // check if there is anything in the data
+                if (data != null &amp;&amp; data.length() &gt; 0) {
+                    // we have some data, so let's get it's symbology
+                    String sLabelType = i.getStringExtra(LABEL_TYPE_TAG);
+                    // check if the string is empty
+                    if (sLabelType != null &amp;&amp; sLabelType.length() &gt; 0) {                        // format of the label type string is LABEL-TYPE-SYMBOLOGY
+                        // so let's skip the LABEL-TYPE- portion to get just the symbology
+                        sLabelType = sLabelType.substring(11);
+                    }
+                    else {
+                        // the string was empty so let's set it to "Unknown"
+                        sLabelType = "Unknown";
+                    }
 
 
-                    // let's construct the beginning of our output string  
-                    out = "Source: Scanner, " + "Symbology: " + sLabelType + ", Length: " + data_len.toString() + ", Data: ...\r\n";  
-                }  
-            }  
-            // check if the data has come from the MSR  
-            if (source.equalsIgnoreCase("msr")) {  
-                // construct the beginning of our output string  
-                out = "Source: MSR, Length: " + data_len.toString() + ", Data: ...\r\n";  
-            }  
+                    // let's construct the beginning of our output string
+                    out = "Source: Scanner, " + "Symbology: " + sLabelType + ", Length: " + data_len.toString() + ", Data: ...\r\n";
+                }
+            }
+            // check if the data has come from the MSR
+            if (source.equalsIgnoreCase("msr")) {
+                // construct the beginning of our output string
+                out = "Source: MSR, Length: " + data_len.toString() + ", Data: ...\r\n";
+            }
 
 
-            // let's get our edit box view  
-            EditText et = (EditText)findViewById(R.id.editbox);  
-            // and get it's text into an editable string  
-            Editable txt = et.getText();  
-            // now because we want format our output  
+            // let's get our edit box view
+            EditText et = (EditText)findViewById(R.id.editbox);
+            // and get it's text into an editable string
+            Editable txt = et.getText();
+            // now because we want format our output
 
 
-            // we need to put the edit box text into a spannable string builder  
-            SpannableStringBuilder stringbuilder = new SpannableStringBuilder(txt);  
-            // add the output string we constructed earlier  
-            stringbuilder.append(out);  
-            // now let's highlight our output string in bold type  
-            stringbuilder.setSpan(new StyleSpan(Typeface.BOLD), txt.length(), stringbuilder.length(), SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);  
-            // then add the barcode or msr data, plus a new line, and add it to the string builder  
-            stringbuilder.append(data + "\r\n");  
-            // now let's update the text in the edit box  
-            et.setText(stringbuilder);  
-            // we want the text cursor to be at the end of the edit box  
-            // so let's get the edit box text again  
-            txt = et.getText();  
-            // and set the cursor position at the end of the text  
-            et.setSelection(txt.length());  
-            // and we are done!  
-        }  
-    }  
-}  
+            // we need to put the edit box text into a spannable string builder
+            SpannableStringBuilder stringbuilder = new SpannableStringBuilder(txt);
+            // add the output string we constructed earlier
+            stringbuilder.append(out);
+            // now let's highlight our output string in bold type
+            stringbuilder.setSpan(new StyleSpan(Typeface.BOLD), txt.length(), stringbuilder.length(), SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);
+            // then add the barcode or msr data, plus a new line, and add it to the string builder
+            stringbuilder.append(data + "\r\n");
+            // now let's update the text in the edit box
+            et.setText(stringbuilder);
+            // we want the text cursor to be at the end of the edit box
+            // so let's get the edit box text again
+            txt = et.getText();
+            // and set the cursor position at the end of the text
+            et.setSelection(txt.length());
+            // and we are done!
+        }
+    }
+}
 </code></pre>
 
 <h2 id="definingintentfilters" class="anchor"><a class="heading-anchor" href="#definingintentfilters"><span></span></a>Defining Intent Filters</h2>
 
-<p>Having dealt with the coding of our activity, we now need to inform the system which implicit intents our application can handle.  For that we need to define an intent-filter as follows.</p>
+<p>Having dealt with the coding of our activity, we now need to inform the system which implicit intents our application can handle. For that we need to define an intent-filter as follows.</p>
 
 <pre class="prettyprint"><code>
-&lt;intent-filter&gt;  
-    &lt;action android:name="com.motorolasolutions.emdk.sample.dwdemosample.RECVR"/&gt;  
-    &lt;category android:name="android.intent.category.DEFAULT"/&gt;  
-&lt;/intent-filter&gt;  
+&lt;intent-filter&gt;
+    &lt;action android:name="com.motorolasolutions.emdk.sample.dwdemosample.RECVR"/&gt;
+    &lt;category android:name="android.intent.category.DEFAULT"/&gt;
+&lt;/intent-filter&gt;
 </code></pre>
 
 <p>We will be using the com.motorolasolutions.emdk.sample.dwdemosample.RECVR action and the android.intent.category.DEFAULT category we have just defined above later on when we come to configure our DataWedge profile.</p>
@@ -774,32 +779,32 @@ android:launchMode="singleTask"</p>
 <p>After adding the above, our AndroidManifest.xml should look something like this</p>
 
 <pre class="prettyprint"><code>
-&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"  
-    package="com.motorolasolutions.emdk.sample.dwdemosample"  
-    android:versionCode="1"  
-    android:versionName="1.0.0" &gt;  
-    &lt;uses-sdk  
-        android:minSdkVersion="10"  
-        android:targetSdkVersion="10" /&gt;  
-    &lt;application  
-        android:icon="@drawable/ic_launcher"  
-        android:label="@string/app_name"  
-        android:theme="@style/AppTheme" &gt;  
-        &lt;activity  
-            android:name=".MainActivity"  
-            android:label="@string/app_name"  
-            android:launchMode="singleTask" &gt;  
-            &lt;intent-filter&gt;  
-                &lt;action android:name="android.intent.action.MAIN" /&gt;  
-                &lt;category android:name="android.intent.category.LAUNCHER" /&gt;  
-            &lt;/intent-filter&gt;  
-            &lt;intent-filter&gt;  
-                &lt;action android:name="com.motorolasolutions.emdk.sample.dwdemosample.RECVR"/&gt;  
-                &lt;category android:name="android.intent.category.DEFAULT"/&gt;  
-            &lt;/intent-filter&gt;  
-            &lt;/activity&gt;  
-    &lt;/application&gt;  
-&lt;/manifest&gt;  
+&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.motorolasolutions.emdk.sample.dwdemosample"
+    android:versionCode="1"
+    android:versionName="1.0.0" &gt;
+    &lt;uses-sdk
+        android:minSdkVersion="10"
+        android:targetSdkVersion="10" /&gt;
+    &lt;application
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme" &gt;
+        &lt;activity
+            android:name=".MainActivity"
+            android:label="@string/app_name"
+            android:launchMode="singleTask" &gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN" /&gt;
+                &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+            &lt;/intent-filter&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="com.motorolasolutions.emdk.sample.dwdemosample.RECVR"/&gt;
+                &lt;category android:name="android.intent.category.DEFAULT"/&gt;
+            &lt;/intent-filter&gt;
+            &lt;/activity&gt;
+    &lt;/application&gt;
+&lt;/manifest&gt;
 </code></pre>
 
 <h2 id="configuringdatawedge" class="anchor"><a class="heading-anchor" href="#configuringdatawedge"><span></span></a>Configuring DataWedge</h2>
@@ -832,7 +837,7 @@ android:launchMode="singleTask"</p>
 
 <h2 id="summary" class="anchor"><a class="heading-anchor" href="#summary"><span></span></a>Summary</h2>
 
-<p>That's it.  You should now be able to scan a bar-code and see it appear in the sample application.
+<p>That's it. You should now be able to scan a bar-code and see it appear in the sample application.
 In this article, we covered:</p>
 
 <ul>
@@ -865,7 +870,7 @@ In this article, we covered:</p>
 
 <!-- 4/24/18- dead link removed. No corresponding folder or sample found. -EC
 ## Sample Code
-Download the source for this project in the [associated sample](/emdk-for-android/11-0/guide/sample/sampledatacaptureintent).
+Download the source for this project in the [associated sample](/emdk-for-android/15-2/guide/sample/sampledatacaptureintent).
 
  --><p></p>
                                         
@@ -901,7 +906,7 @@ Download the source for this project in the [associated sample](/emdk-for-androi
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -919,6 +924,15 @@ Download the source for this project in the [associated sample](/emdk-for-androi
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

@@ -33,7 +33,12 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
+<<<<<<< HEAD
     <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+=======
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -70,7 +75,11 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             Mobile Parcel
+<<<<<<< HEAD
                                             1.0
+=======
+                                            3.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                         </p>
 
                     </ul>
@@ -81,17 +90,29 @@
 
 
                         <li>
+<<<<<<< HEAD
                             <a href="/mobile-parcel/1-0/guide/about">
+=======
+                            <a href="/mobile-parcel/3-0/guide/about">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     About
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/mobile-parcel/1-0/guide/api">
+=======
+                            <a href="/mobile-parcel/3-0/guide/api">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     APIs
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/mobile-parcel/1-0/guide/sample">
+=======
+                            <a href="/mobile-parcel/3-0/guide/sample">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Sample
                             </a>
                         </li>
@@ -101,7 +122,11 @@
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/mobile-parcel/1-0/search">
+=======
+                            <a href="/mobile-parcel/3-0/search">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -217,7 +242,11 @@
                                     <h1 id="mobile-parcel-api" class="anchor"><a class="heading-anchor" href="#mobile-parcel-api"><span></span></a>Mobile Parcel API</h1>
                                     <p>
                                             Mobile Parcel
+<<<<<<< HEAD
                                             1.0
+=======
+                                            3.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     </p>
                                 </div>
                             </section>                    
@@ -232,7 +261,13 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
+<<<<<<< HEAD
 <p>Mobile Parcel API is designed based on the Android Intent architecture, reducing library dependencies and integration time for app developers. To ensure the interface is secure, it uses explicit and pending intents secured using an API token. This section discusses the Mobile Parcel APIs and how they are used. Both Certified Mobile Parcel (legal for trade certifications) and Mobile Parcel are supported by the APIs.</p>
+=======
+<p>The Mobile Parcel API is designed based on the Android intent architecture, reducing library dependencies and integration time for app developers. Pre-installed on supported Zebra mobile computers, the Dimensioning Framework functions as a foreground service, managing all Mobile Parcel intent APIs and supplying dimension data upon successful measurement. For updates, visit the <a href="https://www.zebra.com/us/en/support-downloads/software/productivity-apps/zebra-dimensioning-mobile-parcel.html">Zebra Support Portal</a>. This section discusses the Mobile Parcel APIs and their usage, supporting both Certified Mobile Parcel (legal for trade certifications) and standard Mobile Parcel.</p>
+
+<p><strong>Note:</strong> While the API interface was originally secured with an API token, this method is no longer included as a standard feature due to its added complexity. Developers who still need to use the API token can contact <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">Zebra Technical Support</a>.</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>APIs available:</p>
 
@@ -253,8 +288,11 @@
 <ul>
 <li><strong>Multi-window or split-screen</strong> is not supported due to an Android bug.</li>
 
+<<<<<<< HEAD
 <li>The <strong>API token expires after 24 hours</strong> and must be regenerated, see <a href="#generateapitoken">Generate API token</a>.</li>
 
+=======
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 <li><strong>Camera failure can occur</strong> from rapid succession of start/stop dimensioning after suspend/resume.</li>
 </ul>
 
@@ -270,17 +308,22 @@ The following state diagram for the Mobile Parcel Dimensioning client explains t
 
 <h2 id="requirements" class="anchor"><a class="heading-anchor" href="#requirements"><span></span></a>Requirements</h2>
 
+<<<<<<< HEAD
 <p>The line-of-business (LOB) app must define the Dimensioning service package name and generate the API token. Both are required to be sent with each Mobile Parcel API request. If either the token or package name is incorrect, the Mobile Parcel API reports the error result code with an access denied message. Additionally, API security is enforced by only allowing trusted applications to communicate with the Mobile Parcel API. Make sure to add your app to this allow list.</p>
 
 <h3 id="1definethepackagename" class="anchor"><a class="heading-anchor" href="#1definethepackagename"><span></span></a>1. Define the package name</h3>
 
 <p>Add the <code>&lt;queries&gt;</code> tag in the AndroidManifest.xml of the LOB app to define the Dimensioning service package name. This is required to allow the Mobile Parcel API to communicate with the app.</p>
+=======
+<p>The line-of-business (LOB) app must define the Dimensioning service package name, which is required to allow the Mobile Parcel API to communicate with the app. Add the <code>&lt;queries&gt;</code> tag in the AndroidManifest.xml of the LOB app to define the package name for Mobile Dimensioning.</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <pre class="prettyprint"><code>&lt;queries&gt;
     &lt;package android:name="com.zebra.dimensioning"/&gt;
 &lt;/queries&gt;
 </code></pre>
 
+<<<<<<< HEAD
 <h3 id="2generateapitoken" class="anchor"><a class="heading-anchor" href="#2generateapitoken"><span></span></a>2. Generate API token</h3>
 
 <p>The API token is one of the parameters that must be sent with each API request for authentication. <em>The API token expires after 24 hours and must be regenerated.</em></p>
@@ -302,10 +345,27 @@ The following state diagram for the Mobile Parcel Dimensioning client explains t
 
 <pre class="prettify prettyprint"><code>
     private final BroadCastAuthenticator vIntentprotect = new BroadCastAuthenticator();
+=======
+<!-- // TOKEN API DISABLED STARTING WITH V1.4
+
+### 2. Specify permission
+
+Add the following read permission to AndroidManifest.xml:
+
+    <uses-permission android:name="com.zebra.devicemanager.provider.READ_PERMISSION" />
+
+### 3. Generate API token
+
+The API token is one of the parameters that must be sent with each API request for authentication. _The API token expires after 24 hours and must be regenerated._
+
+To generate the API token:
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     private String token = "";
     private Instant tokenExpiration;
     public static final String SERVICE_IDENTIFIER = "delegation-zebra-com.zebra.mobiledimensioning-Enable";
 
+<<<<<<< HEAD
     @Override
     protected void onCreate(Bundle savedInstanceState)
     {
@@ -404,6 +464,90 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <li><strong>EMM:</strong> Click on <strong>Export the XML for MDM.</strong> Send the XML using either <a href="/oemconfig">OEMConfig</a> or <a href="/mx/overview">MX</a> to place the app in the allow list.</li>
 </ul>
+=======
+    private void generateToken()
+    {
+        Uri ZDM_AUTHORITY_URI = Uri.parse("content://com.zebra.devicemanager.zdmcontentprovider");
+        Uri ACQUIRE_TOKEN_URI = Uri.withAppendedPath(ZDM_AUTHORITY_URI, "AcquireToken");
+
+        try
+        {
+            Cursor cursor = this.getContentResolver().query(ACQUIRE_TOKEN_URI, (String[]) null,
+                    "delegation_scope=?", new String[]{SERVICE_IDENTIFIER}, (String) null);
+            if (cursor != null && cursor.getCount() > 0)
+            {
+                cursor.moveToFirst();
+                int columnIndex = cursor.getColumnIndex("query_result");
+                if (columnIndex >= 0)
+                {
+                    token = cursor.getString(columnIndex);
+                }
+                cursor.close();
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+
+        if (token != null && !token.isEmpty())
+        {
+            tokenExpiration = Instant.now().plus(24, ChronoUnit.HOURS);
+            // Communicate with Service
+        }
+    }
+
+### 4. Add your app to the allow list
+
+Zebra requires developers use an access control method through [MX Access Manager](/mx/accessmgr/) to ensure that only trusted applications communicate with the Mobile Parcel API. To allow the LOB application package to be placed on the allow list, perform the following procedure:
+
+#### A. Extract Client App Certificate
+
+Extract the client app certificate from the LOB app. This is a pre-requisite to create the StageNow profile that places the app in the allow list.
+
+
+<p>Steps to extract the client app certificate:</p>
+
+
+1. Download SigTools.jar from [Zebra’s App Signature Tools](https://techdocs.zebra.com/emdk-for-android/latest/samples/sigtools/).
+2. Follow the instructions provided from the link to extract the certificate from the LOB app APK file using command:<br>
+   `java -jar SigTools.jar GetCert -INFORM APK -OUTFORM DER -IN [filename.apk] -OUTFILE [filename.crt]`<br>
+   where _[filename.apk]_ is the full path and file name of the LOB app APK file and _[filename.crt]_ is the designated certificate file name. The file extensions should be preserved in both file names. The certificate file is extracted as the CRT file. The certificate file is needed to create the StageNow profile.
+
+#### B. Create StageNow Profile
+
+Create a StageNow profile to place the app in the allow list:
+
+1. Download and install [StageNow](https://www.zebra.com/us/en/support-downloads/software/utilities/stagenow.html) on a host computer.
+2. Open StageNow. In the StageNow home screen, click **Create New Profile** from the left menu.
+   <img alt="" style="height:350px" src="create-profile.png" />
+3. Ensure MX version 11.1 or higher is selected at the top drop-down selector. The MX version on the device should match this or higher. See [MX documentation](/mx/mx-version-on-device/) for instructions how to check the version.
+4. Select **Xpert Mode** from the list and click **Create.**
+   <img alt="" style="height:350px"  src="wizard-selection.png" />
+5. Enter the profile name. Click **Start.**
+   <img alt="" style="height:350px"  src="profile-name.png" />
+6. Scroll to **AccessMgr** and click the plus (+) sign to add AccessMgr to the Config tab on the right side.
+   <img alt="" style="height:350px"  src="add-accessmgr.png" />
+7. Click **Add.**
+8. Enter the appropriate information as prompted:
+
+   - **Service Access Action:** Allow Caller to Call Service
+   - **Service Identifier:** delegation-zebra-com.zebra.mobiledimensioning-Enable
+   - **Caller Package Name:** [Enter package name of the client app.]
+   - **Caller Signature:** [Browse to the app certificate generated from [Extract Client App Certificate](#extractclientappcertificate).]
+
+   Click **Continue.**
+   <img alt="" style="height:350px"  src="accessmgr.png" />
+
+9. Click **Complete Profiles.** Profile creation is complete.
+   <img alt="" style="height:350px"  src="complete-profile.png" />
+
+Perform **one** of the following steps based on the staging method. Ensure devices are connected to the network during the staging process:
+
+- **StageNow:** Generate the barcode. Open StageNow on the device and scan the barcode to place the app in the allow list.
+- **EMM:** Click on **Export the XML for MDM.** Send the XML using either [OEMConfig](/oemconfig) or [MX](/mx/overview) to place the app in the allow list.
+-->
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <hr>
 
@@ -413,7 +557,17 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <p>ENABLE_DIMENSION starts the Dimensioning service and enables and configures the time-of-flight (ToF) camera for the app to be ready for dimensioning. This must be called before any other API to ensure the Mobile Parcel API is enabled, allowing communication with the app.</p>
 
+<<<<<<< HEAD
 <p><strong>NOTE:</strong> ENABLE_DIMENSION prevents other apps from accessing the ToF camera until DISABLE_DIMENSION is called. To save battery and reduce resource conflicts, Zebra recommends calling DISABLE_DIMENSION when dimensioning is not in use or when the app is running in the background.</p>
+=======
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>NOTE:</strong></p>
+
+<ul>
+<li><strong>To ensure that the Dimensioning service is properly started,</strong> ENABLE_DIMENSION should be called using the startForegroundService() method rather than the sendBroadcast() method.</li>
+
+<li><strong>ENABLE_DIMENSION prevents other apps from accessing the ToF camera until DISABLE_DIMENSION is called.</strong> To save battery and reduce resource conflicts, Zebra recommends calling DISABLE_DIMENSION when dimensioning is not in use or when the app is running in the background.</li>
+</ul>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <h4 id="request" class="anchor"><a class="heading-anchor" href="#request"><span></span></a>Request</h4>
 
@@ -430,6 +584,7 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <th>Type</th>
     <th>Description/Value</th>
   </tr>
+<<<<<<< HEAD
 
   <tr>
        <td>TOKEN</td>
@@ -443,6 +598,8 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <td>LOB application package name</td>
   </tr>
 
+=======
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   <tr>
        <td>CALLBACK_RESPONSE</td>
     <td>PendingIntent</td>
@@ -479,7 +636,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
   <tr>
        <td>RESULT_MESSAGE</td>
     <td>String</td>
+<<<<<<< HEAD
     <td>Success<br><p style="font-family:'Courier New'">• Success</p>Failure<br><p style="font-family:'Courier New'">• Dimensioning In Use by Another App<br>• Dimensioning Already In Use<br>• Dimensioning Not Supported<br>• Failed to Open Camera<br>• Failed to Enable<br>• Framework Not Installed<br>• Failed Integrity Check <sup>1</sup><br>• Integrity Check Fault <sup>2</sup><br>• Insufficient Permissions</p>Error<br><p style="font-family:'Courier New'">• Access Denied<br>• Invalid Module Parameter</p><br><sup>1</sup> Incorrect Dimensioning framework loaded.<br><sup>2</sup> System failure while running integrity check.</td>
+=======
+    <td>Success<br><p style="font-family:'Courier New'">• Success</p>Failure<br><p style="font-family:'Courier New'">• Dimensioning In Use by Another App<br>• Dimensioning Already In Use<br>• Failed to Open Camera<br>• Failed to Enable<br>• Integrity Check Fault <sup>1</sup></p>Error<br><p style="font-family:'Courier New'">• Access Denied<br>• Dimensioning Not Supported<br>• Failed Integrity Check <sup>2</sup><br>• Framework Not Installed<br>• Invalid Module Parameter<br>• Insufficient Permissions</p><br><sup>1</sup> System failure while running integrity check.<br><sup>2</sup> Incorrect Dimensioning framework loaded.</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   </tr>
 
 </tbody></table>
@@ -504,6 +665,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <p>DISABLE_DIMENSION releases the ToF camera and any other Dimensioning service resources allocated during ENABLE_DIMENSION. To save battery, call DISABLE_DIMENSION when dimensioning is not in use or when the app is running in the background.</p>
 
+<<<<<<< HEAD
+=======
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>NOTE:</strong> On Android 14 and above, FLAG_RECEIVER_FOREGROUND should be set in the intent to ensure DISABLE_DIMENSION API is properly called.</p>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 <h4 id="request-1" class="anchor"><a class="heading-anchor" href="#request-1"><span></span></a>Request</h4>
 
 <p>Use the following action to call DISABLE_DIMENSION:</p>
@@ -517,6 +683,7 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
   <tbody><tr bgcolor="#dce8ef">
     <th>Key</th>
     <th>Type</th>
+<<<<<<< HEAD
     <th>Description/Value</th>
   </tr>
 
@@ -535,6 +702,15 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
   <tr>
        <td>CALLBACK_RESPONSE</td>
     <td>PendingIntent</td>
+=======
+    <th>Required</th>
+    <th>Description/Value</th>
+  </tr>
+  <tr>
+       <td>CALLBACK_RESPONSE</td>
+    <td>PendingIntent</td>
+    <td>No</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     <td>PendingIntent object that receives the response</td>
   </tr>
 
@@ -588,7 +764,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <p>Use the following action to call GET_DIMENSION_PARAMETER:</p>
 
+<<<<<<< HEAD
 <pre class="prettyprint"><code>com.zebra.parceldimensioning.GET_DIMENSION_PARAMETER
+=======
+<pre class="prettyprint"><code>com.zebra.dimensioning.GET_DIMENSION_PARAMETER
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </code></pre>
 
 <p>Add the following keys with the intent:</p>
@@ -599,6 +779,7 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <th>Type</th>
     <th>Description/Value</th>
   </tr>
+<<<<<<< HEAD
 
   <tr>
        <td>TOKEN</td>
@@ -612,6 +793,8 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <td>LOB application package name</td>
   </tr>
 
+=======
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   <tr>
        <td>CALLBACK_RESPONSE</td>
     <td>PendingIntent</td>
@@ -705,13 +888,26 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <td>Enable reporting proof of dimension image with dimension response:<p style="font-family:'Courier New'">• True<br>• False</p></td>
   </tr>
 
+<<<<<<< HEAD
+=======
+  <tr>
+       <td>TIMEOUT</td>
+    <td>Integer</td>
+    <td>Timeout for dimensioning, range: 10-30 seconds</td>
+  </tr>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </tbody></table>
 
 <p><br></p>
 
 <h4 id="samplecode-2" class="anchor"><a class="heading-anchor" href="#samplecode-2"><span></span></a>Sample Code</h4>
 
+<<<<<<< HEAD
 <pre class="prettyprint"><code>    public static final String INTENT_ACTION_GET_DIMENSION_PARAMETER = "com.zebra.parceldimensioning.GET_DIMENSION_PARAMETER";
+=======
+<pre class="prettyprint"><code>    public static final String INTENT_ACTION_GET_DIMENSION_PARAMETER = "com.zebra.dimensioning.GET_DIMENSION_PARAMETER";
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
     sendIntentApi(INTENT_ACTION_GET_DIMENSION_PARAMETER);
 </code></pre>
@@ -722,7 +918,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <h3 id="setdimensionparameter" class="anchor"><a class="heading-anchor" href="#setdimensionparameter"><span></span></a>Set Dimension Parameter</h3>
 
+<<<<<<< HEAD
 <p>SET<em>DIMENSION_PARAMETER configures the parameters supported by the Mobile Parcel API. Set any number of parameters through a single call by adding them as intent extras. _ENABLE_DIMENSION must be called before calling SET_DIMENSION_PARAMETER.</em></p>
+=======
+<p>SET_DIMENSION_PARAMETER configures the parameters supported by the Mobile Parcel API. Set any number of parameters through a single call by adding them as intent extras. ENABLE_DIMENSION must be called before calling SET_DIMENSION_PARAMETER.</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <h4 id="request-3" class="anchor"><a class="heading-anchor" href="#request-3"><span></span></a>Request</h4>
 
@@ -730,7 +930,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <p>Use the following to call SET_DIMENSION_PARAMETER:</p>
 
+<<<<<<< HEAD
 <pre class="prettyprint"><code>com.zebra.parceldimensioning.SET_DIMENSION_PARAMETER
+=======
+<pre class="prettyprint"><code>com.zebra.dimensioning.SET_DIMENSION_PARAMETER
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </code></pre>
 
 <p>Add the following keys to the intent:</p>
@@ -742,21 +946,34 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <th>Required</th>
     <th>Description/Value</th>
   </tr>
+<<<<<<< HEAD
 
+=======
+<!-- 
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   <tr>
        <td>TOKEN</td>
     <td>String</td>
     <td>Yes</td>
     <td>API authentication token</td>
   </tr>
+<<<<<<< HEAD
 
+=======
+-->
+<!--
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   <tr>
        <td>APPLICATION_PACKAGE</td>
     <td>String</td>
     <td>Yes</td>
     <td>LOB application package name</td>
   </tr>
+<<<<<<< HEAD
 
+=======
+-->
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   <tr>
        <td>CALLBACK_RESPONSE</td>
     <td>PendingIntent</td>
@@ -778,6 +995,16 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <td><p style="font-family:'Courier New'">• True<br>• False</p></td>
   </tr>
 
+<<<<<<< HEAD
+=======
+  <tr>
+       <td>TIMEOUT</td>
+    <td>Integer</td>
+    <td>No</td>
+    <td>Timeout for dimensioning, range: 10-30 seconds</td>
+  </tr>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </tbody></table>
 
 <p><br></p>
@@ -811,7 +1038,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <h4 id="samplecode-3" class="anchor"><a class="heading-anchor" href="#samplecode-3"><span></span></a>Sample Code</h4>
 
+<<<<<<< HEAD
 <pre class="prettyprint"><code>    public static final String INTENT_ACTION_SET_DIMENSION_PARAMETER = "com.zebra.parceldimensioning.SET_DIMENSION_PARAMETER";
+=======
+<pre class="prettyprint"><code>    public static final String INTENT_ACTION_SET_DIMENSION_PARAMETER = "com.zebra.dimensioning.SET_DIMENSION_PARAMETER";
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     public static final String DIMENSIONING_UNIT = "DIMENSIONING_UNIT";
 
     sendIntentApi(INTENT_ACTION_SET_DIMENSION_PARAMETER, DIMENSIONING_UNIT, mUnit);
@@ -831,7 +1062,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <p>Use the following action to call GET_DIMENSION:</p>
 
+<<<<<<< HEAD
 <pre class="prettyprint"><code>com.zebra.parceldimensioning.GET_DIMENSION
+=======
+<pre class="prettyprint"><code>com.zebra.dimensioning.GET_DIMENSION
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </code></pre>
 
 <p>Add the following keys to the intent:</p>
@@ -843,6 +1078,7 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <th>Required</th>
     <th>Description/Value</th>
   </tr>
+<<<<<<< HEAD
 
   <tr>
        <td>TOKEN</td>
@@ -858,6 +1094,8 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
     <td>LOB application package name</td>
   </tr>
 
+=======
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   <tr>
        <td>CALLBACK_RESPONSE</td>
     <td>PendingIntent</td>
@@ -866,7 +1104,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
   </tr>
 
   <tr>
+<<<<<<< HEAD
        <td>PARCEL_ID</td>
+=======
+       <td>OBJECT_ID</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     <td>String</td>
     <td>No</td>
     <td>ID of parcel</td>
@@ -947,7 +1189,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
   <tr>
        <td>TIMESTAMP</td>
     <td>Instant</td>
+<<<<<<< HEAD
     <td colspan="2">Time when dimension took place</td>
+=======
+    <td colspan="2">Time when dimension took place (microsecond precision)</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
   </tr>
 
   <tr>
@@ -957,21 +1203,59 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
   </tr>
 
   <tr>
+<<<<<<< HEAD
        <td>PARCEL_ID</td>
+=======
+       <td>OBJECT_ID</td>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     <td>String</td>
     <td colspan="2">Parcel ID set by the app</td>
   </tr>
 
+<<<<<<< HEAD
+=======
+  <tr>
+    <td>OBJECT_TYPE</td>
+    <td>String</td>
+    <td colspan="2">• Cuboidal<br>• Irregular</td>
+  </tr>
+
+  <tr>
+    <td>MESSAGE</td>
+    <td>String</td>
+    <td colspan="2">User feedback message during dimensioning, for example: “Please try another angle”</td>
+  </tr>
+
+  <tr>
+    <td>LEGAL_FOR_TRADE</td>
+    <td>Boolean</td>
+    <td colspan="2">Flag indicating whether the dimension results are legal for trade</td>
+  </tr>
+
+  <tr>
+    <td>DIMENSION_ID</td>
+    <td>String</td>
+    <td colspan="2">Unique identifier for the measurement data set saved in storage</td>
+  </tr>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </tbody></table>
 
 <p><br></p>
 
 <h4 id="samplecode-4" class="anchor"><a class="heading-anchor" href="#samplecode-4"><span></span></a>Sample Code</h4>
 
+<<<<<<< HEAD
 <pre class="prettyprint"><code>    public static final String INTENT_ACTION_GET_DIMENSION = "com.zebra.parceldimensioning.GET_DIMENSION";
     public static final String PARCEL_ID = "PARCEL_ID";
 
     sendIntentApi(INTENT_ACTION_GET_DIMENSION, PARCEL_ID, boxID);
+=======
+<pre class="prettyprint"><code>    public static final String INTENT_ACTION_GET_DIMENSION = "com.zebra.dimensioning.GET_DIMENSION";
+    public static final String OBJECT_ID = "OBJECT_ID";
+
+    sendIntentApi(INTENT_ACTION_GET_DIMENSION, OBJECT_ID, boxID);
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </code></pre>
 
 <p>See <a href="#sendintentapi">sendIntentApi()</a> for the function definition.</p>
@@ -985,11 +1269,40 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 <ul>
 <li><strong>Application life cycle -</strong> Enable dimensioning when the app activity is active and disable it when inactive to ensure the resources are freed when not in use.</li>
 
+<<<<<<< HEAD
 <li><strong>Asynchronous errors -</strong> When camera errors are encountered, multiple responses may be received to enable the API. If this occurs, try re-enabling the Dimensioning Framework.</li>
+=======
+<li><strong>Asynchronous errors -</strong> When asynchronous camera errors are encountered, a second failure response may be received from the ENABLE_DIMENSION API after the initial success response. If this occurs, try re-enabling the Dimensioning Framework.</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </ul>
 
 <hr>
 
+<<<<<<< HEAD
+=======
+<h2 id="configuration" class="anchor"><a class="heading-anchor" href="#configuration"><span></span></a>Configuration</h2>
+
+<blockquote>
+  <p>This configuration applies to <strong>standard (non-certified) Mobile Parcel Dimensioning</strong> only. Certification is hardware-dependent.</p>
+</blockquote>
+
+<h3 id="notlegalfortrade" class="anchor"><a class="heading-anchor" href="#notlegalfortrade"><span></span></a>Not Legal for Trade</h3>
+
+<p>The "Not Legal for Trade" banner can be hidden from the user. To achieve this, set the "HideNotLegalForTradeBanner" value to "true" in the configuration file located at <code>/sdcard/MD/NLFT_Banner.txt</code>:</p>
+
+<pre class="prettyprint"><code>    HideNotLegalForTradeBanner=true
+</code></pre>
+
+<h3 id="optimizeforspeed" class="anchor"><a class="heading-anchor" href="#optimizeforspeed"><span></span></a>Optimize For Speed</h3>
+
+<p>The "OptimizeForSpeed" configuration option disables certain protections designed to reject lower confidence results, enabling faster processing with a potential decrease in accuracy. To enable, set the "OptimizeForSpeed" value to "true" (false by default) in the configuration file located at <code>/sdcard/MD/ParcelConfig.txt</code>:</p>
+
+<pre class="prettyprint"><code>    OptimizeForSpeed=true
+</code></pre>
+
+<hr>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 <h2 id="samplecode-5" class="anchor"><a class="heading-anchor" href="#samplecode-5"><span></span></a>Sample Code</h2>
 
 <p>The following sections provide code samples for developing a Mobile Parcel app.</p>
@@ -999,10 +1312,16 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 <p>Definition for overloaded method sendIntentApi() to be used with any Mobile Parcel API - refer to the Sample Code section of the specific API above for more details:</p>
 
 <pre class="prettyprint"><code>    public static final String ZEBRA_DIMENSIONING_PACKAGE = "com.zebra.dimensioning";
+<<<<<<< HEAD
     public static final String APPLICATION_PACKAGE = "APPLICATION_PACKAGE";
     public static final String TOKEN = "TOKEN";
     public static final String CALLBACK_RESPONSE = "CALLBACK_RESPONSE";
     public static final String INTENT_ACTION_ENABLE_DIMENSION = "com.zebra.dimensioning.ENABLE_DIMENSION";
+=======
+    public static final String CALLBACK_RESPONSE = "CALLBACK_RESPONSE";
+    public static final String INTENT_ACTION_ENABLE_DIMENSION = "com.zebra.dimensioning.ENABLE_DIMENSION";
+    public static final String INTENT_ACTION_DISABLE_DIMENSION = "com.zebra.dimensioning.DISABLE_DIMENSION";
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
     /**
     * sendIntentApi Calling of each action is done in sendIntentApi.
@@ -1013,18 +1332,24 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
     public void sendIntentApi(String action, Bundle extras)
     {
+<<<<<<< HEAD
         if (token == null || token.isEmpty())
         {
             Log.e(TAG, "Token is Null");
             return;
         }
 
+=======
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
         Log.d(TAG, "sendIntentApi " + action);
         Intent intent = new Intent();
         intent.setAction(action);
         intent.setPackage(ZEBRA_DIMENSIONING_PACKAGE);
+<<<<<<< HEAD
         intent.putExtra(APPLICATION_PACKAGE, getPackageName());
         intent.putExtra(TOKEN, token);
+=======
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
         if (extras != null)
         {
@@ -1041,6 +1366,13 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
         }
         else
         {
+<<<<<<< HEAD
+=======
+            if (intent.getAction().equals(INTENT_ACTION_DISABLE_DIMENSION))
+            {
+                intent.setFlags(Intent.FLAG_RECEIVER_FOREGROUND);
+            }
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
             sendBroadcast(intent);
         }
     }
@@ -1151,8 +1483,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
 
 <pre class="prettify prettyprint"><code>
     public static final String ZEBRA_DIMENSIONING_PACKAGE = "com.zebra.dimensioning";
+<<<<<<< HEAD
     public static final String APPLICATION_PACKAGE = "APPLICATION_PACKAGE";
     public static final String TOKEN = "TOKEN";
+=======
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     public static final String INTENT_ACTION_DISABLE_DIMENSION = "com.zebra.dimensioning.DISABLE_DIMENSION";
 
     public class ApplicationDimensioningClient extends Application {
@@ -1170,6 +1505,7 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
         }
 
         public void handleUncaughtException (Thread thread, Throwable e) {
+<<<<<<< HEAD
 
             if (token != null &amp;&amp; !token.isEmpty())          // Validate application token
             {
@@ -1180,6 +1516,12 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
                 intent.putExtra(TOKEN, token);
                 sendBroadcast(intent);
             }
+=======
+            Intent intent = new Intent();
+            intent.setAction(INTENT_ACTION_DISABLE_DIMENSION);
+            intent.setPackage(ZEBRA_DIMENSIONING_PACKAGE);
+            sendBroadcast(intent);
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
         }
     }
 </code>
@@ -1251,7 +1593,11 @@ where <em>[filename.apk]</em> is the full path and file name of the LOB app APK 
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
+<<<<<<< HEAD
                         ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+=======
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                     </div>
                      <!--
                      <div class="col-sm-2">

@@ -1,0 +1,213 @@
+
+
+        <p>The Cellular Manager (CellularMgr) controls the way a device's cellular data connection is used. <strong>This CSP is supported only on Zebra Android devices equipped with a Wireless Wide Area Network (WWAN) adapter and access to a cellular data network</strong>. Attempts to use the CellularMgr on unsupported devices returns an error in the Result XML document.</p>
+
+<p>The CellularMgr provides the ability to control the State (active/inactive) and Usage (enabled/disabled) of features. An option's "State" can be thought of as an "On/Off" switch; the feature is available to the device user and apps to make active or inactive as desired. The term "Usage" would be like a cover over the switch, locking it in its current position. When Usage of an option has been Disabled, the cover is closed and the position of the switch cannot be changed by the user or apps. Enabling Usage lifts the cover, enabling Cellular features to be turned on and off at will.</p>
+
+<!-- 5/4/20- per eng, CellularMgr will require no licensing. 
+**<u>IMPORTANT</u>**: For some devices, the following Cellular Manager parameters might require purchase of a Mobility DNA Enterprise License: 
+
+* DsdsAutoService
+* DSDSCallSubscription
+* DSDSDataSubscription
+* DSDSFeatures
+* DSDSMessageSubscription
+* DsdsUsage
+* DsdsUsage
+* eSIMFeatures
+* eSimProfile
+* eSimSlotId
+* PreferredSimSubscription
+* ProfileSlotId
+* SimSocketSelect
+-->
+
+<h3 id="mainfunctionality" class="anchor"><a class="heading-anchor" href="#mainfunctionality"><span></span></a>Main Functionality</h3>
+
+<ul>
+<li><strong>Enable/Disable</strong> (control Usage of):
+
+
+<ul>
+<li>IMS based on MCCs, MNCs</li>
+
+<li>Data Roaming</li>
+
+<li>Background Data</li>
+
+<li>Change the public land mobile network (PLMN) </li>
+
+<li>Cellular Data</li>
+
+<li>Cellular Data Limit</li>
+
+<li>SIM Slot(s)</li>
+
+<li>Single or mutiple eSIM slots </li></ul>
+</li>
+
+<li><strong>Turn On/Off</strong> (control State of): 
+
+
+<ul>
+<li>5G New Radio features</li>
+
+<li>Voice Over LTE (VoLTE) / Voice Over New Radio (VoNR)</li>
+
+<li>Network type restrictions (GSM, NR, LTE and WCDMA)</li>
+
+<li>Data Roaming </li>
+
+<li>Background Data</li>
+
+<li>Cellular Data</li>
+
+<li>Cellular Data Limit</li>
+
+<li>Call blocking (emergency calls always allowed)</li></ul>
+</li>
+
+<li>Enter the length of time to override call blocking after an emergency call from the device</li>
+
+<li>Enter a custom cellular data limit and warning threshold</li>
+
+<li>Select SIM slot for calls</li>
+
+<li>Select SIM slot for Voice Over LTE </li>
+
+<li>Enter a timeout value for inactive SIM subscription </li>
+
+<li>Set the number of unlock retries before service is required to unlock</li>
+
+<li>Enter a list of acceptable Mobile Country Codes/Mobile Network Operator (MCC/MNO) </li>
+
+<li>Store and erase Lock and Unlock codes</li>
+
+<li>Show/hide PLMN user interface controls</li>
+
+<li><strong>Lock the device to</strong>:
+
+
+<ul>
+<li>A specific network type (GSM, NR, LTE or WCDMA)</li>
+
+<li>A specific public land mobile network (PLMN)</li>
+
+<li>A specific Mobile Network Operator, sometimes referred to as a "subsidy lock"</li>
+
+<li>An individual ICCID (SIM card)</li>
+
+<li>Access only by a service technician</li></ul>
+</li>
+
+<li><strong>On multi-SIM L10, TC57 and TC77 devices running Android 8.x Oreo or Android 10</strong>: 
+
+
+<ul>
+<li>Enable/disable Dual-SIM, Dual Standby (DSDS) mode</li>
+
+<li>Enable/disable additional dual-SIM features: </li>
+
+<li>Automatic or manual SIM selection for voice, data, messaging</li>
+
+<li>Out-of-service counter for SIM auto-switch</li></ul>
+</li>
+
+<li><strong>Select "preferred" SIM slot for</strong>: 
+
+
+<ul>
+<li>Configuring a device "mostly" for Voice or Data (and EPS-only attach mode)</li>
+
+<li>DSDS call "auto-subscription" SIM preference</li>
+
+<li>Network-type restrictions</li>
+
+<li>Cellular services (all)</li>
+
+<li>Text messages</li>
+
+<li>Voice calls</li>
+
+<li>Network mode (GSM, WCDMA, LTE, 5G, etc.)</li></ul>
+</li>
+
+<li>Erase all eSIM memory</li>
+
+<li>Erase specific eSIM profiles from eSIM memory</li>
+
+<li>Select whether to customize band preferences on the device to help optimize speed, range or capacity: 
+
+
+<ul>
+<li>Enter preferred GSM/WCDMA band(s) for use on the device</li>
+
+<li>Enter preferred LTE band(s) for use on the device</li>
+
+<li>Enter preferred 5G-SA band(s) for use on the device</li>
+
+<li>Enter preferred 5G-NSA band(s) for use on the device</li>
+
+<li>Opt to apply selected band preferences only to SIM Slot 1</li>
+
+<li>Opt to apply selected band preferences only to SIM Slot 2 (if so equipped)</li></ul>
+</li>
+</ul>
+
+<h4 id="iclassfafaexclamationcirclestylecolorff0000ithefollowingparametersarenotsupportedon8956platformdevices" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationcirclestylecolorff0000ithefollowingparametersarenotsupportedon8956platformdevices"><span></span></a><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> The following parameters are not supported on 8956-platform devices:</h4>
+
+<ul>
+<li>DA Lock Type</li>
+
+<li>DA Advanced Features (checkbox)</li>
+
+<li>Device Admin Network Lock</li>
+
+<li>Service Tech Features (checkbox)-&gt;Retry Count</li>
+
+<li>DA Unlock Code</li>
+
+<li>Enter ICCID</li>
+
+<li>MNO Advanced Features (checkbox)</li>
+
+<li>MNO Lock Action</li>
+
+<li>MNO Certificate Key</li>
+
+<li>MNO Unlock Code</li>
+
+<li>MNO Control Key</li>
+
+<li>MNO Retry Count</li>
+
+<li>MNO MCC MNC List</li>
+
+<li>Import MNO Lock Info (checkbox)</li>
+
+<li>Export MNO Lock Info (checkbox)</li>
+
+<li>Erase MNO Lock Info (checkbox)</li>
+
+<li>eSIM Features (checkbox)</li>
+
+<li>eSIM Profile Action</li>
+
+<li>Profile Nickname</li>
+
+<li>Change Profile Nickname</li>
+
+<li>Updated Profile Nickname</li>
+
+<li>Add Profile</li>
+
+<li>eSIM Activation Code</li>
+
+<li>SM-DP+ Address </li>
+</ul>
+
+<p><i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong>See <a href="https://support.zebra.com/article/000022440">Zebra device models by platform</a></strong>. </p>
+
+<hr>
+
+

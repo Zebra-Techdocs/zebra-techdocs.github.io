@@ -27,7 +27,18 @@
 
     <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -84,7 +95,12 @@
                         </li>
                         <li>
                             <a href="/rxlogger/7-0/guide/utility">
-                                    Utility
+                                    Log Viewer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://supportcommunity.zebra.com/s/global-search/rxlogger?language=en_US">
+                                    <i class="fa fa-graduation-cap"></i>
                             </a>
                         </li>
                         <li>
@@ -229,6 +245,8 @@
 
 <li><a href="#logcatmodule">Logcat</a></li>
 
+<li><a href="#memorymodule">Memory</a></li>
+
 <li><a href="#ramoopsmodule">Ramoops</a></li>
 
 <li><a href="#resourcemodule">Resource</a></li>
@@ -237,8 +255,6 @@
 
 <li><a href="#tombstonemodule">Tombstone</a></li>
 </ul>
-
-<p><br></p>
 
 <p><b>Disabled by default</b>: </p>
 
@@ -252,9 +268,9 @@
 <li><a href="#recoverymodule">Recovery</a></li>
 
 <li><a href="#tcpdumpmodule">Tcpdump</a></li>
-</ul>
 
-<p><br></p>
+<li><a href="#instantloggingmodule">Instant Logging Module</a></li>
+</ul>
 
 <p><b>Tap the "About" button</b> for a list of active RxLogger modules: 
 <img alt="" style="height:350px" src="rxlogger_about_screen.png">
@@ -278,24 +294,31 @@
 
 <p>Controls collection of data from Android's "application not responding" (ANR) events. Event data is copied directly from the Android system and saved in a file called <code>trace.txt</code> or some variant thereof. For example, the ANR event for a post-loaded app would be similar to <code>trace-&lt;app_package_name&gt;.txt</code>.</p>
 
-<table class="facelift" style="width:80%" border="1" padding="5px">
+<table class="facelift" style="width:100%" border="1" padding="5px">
   <tbody><tr bgcolor="#dce8ef">
     <th>Name</th>
-     <th>Description</th>
+    <th>Description</th>
     <th>Type</th>
     <th>Default Value</th>
   </tr>
   <tr>
       <td>Enable Module</td>
-   <td>Enable or disable collection of ANR files</td>
-   <td>Boolean</td>
+    <td>Enable or disable collection of ANR files</td>
+    <td>Boolean</td>
     <td>true</td>
   </tr>
   <tr>
-      <td>Log path</td>
-   <td>The storage path for ANR files</td>
-   <td>String</td>
-    <td>&lt;RxLogger_Path&gt;/anr/</td>
+      <td>Log Path</td>
+    <td>The storage path for ANR files</td>
+    <td>String</td>
+    <td>&lt;RxLogger_Path&gt;/anr/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+      <td>Secure Log Path</td>
+    <td>The storage path for secure ANR files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/anr/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
   </tr>
 </tbody></table>
 
@@ -331,13 +354,20 @@
       <td>Log path</td>
    <td>The storage path for BTSnooplog files</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;/btsnooplog/</td>
+    <td>&lt;RxLogger_Path&gt;/btsnooplog/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
   </tr>
   <tr>
-      <td>Select Trace Level</td>
-   <td>Determines the amount of information logged</td>
-   <td>List</td>
-    <td>NONE - Index 0<br>ERROR<br>WARNING (default)<br>API<br>EVENT<br>FULL<br>VERBOSE</td>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure BTSnooplog files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/btsnooplog/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
+  </tr>
+  <tr>
+      <td>Choose Log Filter</td>
+    <td>Determines the amount of information logged</td>
+    <td>List</td>
+    <td>NONE<br>ERROR<br>WARNING (default)<br>API<br>EVENT<br>FULL<br>VERBOSE</td>
   </tr>
 </tbody></table>
 
@@ -364,7 +394,14 @@
       <td>Log path</td>
    <td>The storage path for kernel logs</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;</td>
+    <td>&lt;RxLogger_Path&gt;/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure kernel files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
   </tr>
   <tr>
       <td>Kernel Log filename</td>
@@ -449,7 +486,21 @@
       <td>Log path</td>
    <td>The storage path for logcat logs</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;</td>
+    <td>&lt;RxLogger_Path&gt;/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure logcat files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
+  </tr>
+  <tr>
+      <td>Choose Logcat Buffer Size</td>
+    <td>Select the logcat buffer size: 256K, 1M, 4M, 8M, 16M<br><b>Note:</b> For Android 11, the default is 4MB.
+    </td>
+    <td>List</td>
+    <td>Default – Index 0</td>
   </tr>
   <tr>
       <td>Enable main logcat</td>
@@ -632,6 +683,49 @@
     <td></td>
   </tr>
   <tr>
+      <td>Enable Persist Logcat</td>
+    <td>Enable or disable the persist buffer log, which retains log data longer than the standard logcat buffer. This allows for the capture of historical log information that extends further back in time, making it particularly useful for debugging and troubleshooting by providing more log data, including events from hours earlier, depending on the amount of data available. 
+    </td>
+    <td>Boolean</td>
+    <td>true<br>false <i>(default)</i></td>
+  </tr>
+  <tr>
+      <td>Persist log file count</td>
+    <td>The maximum number of persist buffer log files to retain</td>
+    <td>Integer</td>
+    <td>2 <i>(default)</i></td>
+  </tr>
+  <tr>
+      <td>Persist log file size (MB)</td>
+    <td>The size (in megabytes) of each persist buffer log file before it is rotated and overwritten when the buffer reaches its capacity</td>
+    <td>Integer</td>
+    <td>10 <i>(default)</i></td>
+  </tr>
+  <tr>
+      <td>Persist log filename</td>
+    <td>The default base file name for storing persist buffer logs</td>
+    <td>String</td>
+    <td>Persist <i>(default)</i></td>
+  </tr>
+  <tr>
+      <td>Enable Persist Boot log</td>
+    <td>Enable or disable the collection of the persist boot buffer log.<br><b>Important Note:</b> After enabling this option, a device reboot is required to capture the boot logs.</td>
+    <td>Boolean</td>
+    <td>true<br>false <i>(default)</i></td>
+  </tr>
+  <tr>
+      <td>Persist Boot log filename</td>
+    <td>The default base file name and path for storing persist boot buffer logs</td>
+    <td>String</td>
+    <td>bootlog <i>(default)</i></td>
+  </tr>
+  <tr>
+      <td>Persist boot log file count</td>
+    <td>The maximum number of persist boot buffer log files to retain</td>
+    <td>Integer</td>
+    <td>2 <i>(default)</i></td>
+  </tr>
+  <tr>
       <td>Enable combined logcat</td>
    <td>The maximum number of crash buffer log files to keep at any one time</td>
    <td>Integer</td>
@@ -730,7 +824,91 @@
       <td>Log path</td>
    <td>The storage path for LTS files</td>
    <td>String</td>
-    <td>&lt;SDcard&gt;/RxLoggerLTS/</td>
+    <td>&lt;RxLogger_Path&gt;/RxLoggerLTS/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure LTS files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/RxLoggerLTS/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
+  </tr>
+</tbody></table>
+
+<hr>
+
+<h2 id="memorymodule" class="anchor"><a class="heading-anchor" href="#memorymodule"><span></span></a>Memory Module</h2>
+
+<p>The Memory Module captures comprehensive telemetry on device memory consumption, ranging from system-wide physical RAM and kernel-space distribution to per-application heap and native memory metrics.</p>
+
+<p><strong>To configure the Memory Module:</strong></p>
+
+<ul>
+<li>From the RxLogger main screen, tap the settings icon at the top right, then scroll down and tap <strong>Memory Module</strong> to display the configuration screen.</li>
+</ul>
+
+<p><strong>Options:</strong></p>
+
+<table class="facelift" style="width:100%" border="1" padding="5px">
+  <tbody><tr bgcolor="#dce8ef">
+    <th>Option Name</th>
+    <th>Description</th>
+    <th>Type</th>
+    <th>Value(s)</th>
+  </tr>
+  <tr>
+    <td>Enable Module</td>
+    <td>Enable or disable Memory module log collection</td>
+    <td>Boolean</td>
+    <td>true <i>(default)</i><br>false</td>
+  </tr>
+  <tr>
+    <td>Log File Path</td>
+    <td>The storage path for Memory logs</td>
+    <td>String</td>
+    <td><code>&lt;<a href="#log_path">Log_Path</a>&gt;/memory/</code></td>
+  </tr>
+  <tr>
+    <td>Log Interval</td>
+    <td>The frequency (in seconds) at which the Memory module collects information</td>
+    <td>Integer</td>
+    <td>Minimum: 60<br>Maximum: 3000<br>Default: 1800</td>
+  </tr>
+  <tr>
+    <td>Log File Name</td>
+    <td>The base file name of stored Memory log file</td>
+    <td>Integer</td>
+    <td>Minimum: 60<br>Maximum: 3000<br>Default: 1800</td>
+  </tr>
+  <tr>
+    <td>Log File Count</td>
+    <td>The maximum number of Memory log files to keep at any one time</td>
+    <td>Integer</td>
+    <td>Minimum: 1<br>Maximum: 100<br>Default: 50</td>
+  </tr>
+  <tr>
+    <td rowspan="4">Memory Log Field</td>
+    <td>Choose <i>one</i> of the following:<br>• <b>Memory Info [-s system] -</b> Enable/disable running the <code>dumpsys meminfo -s</code> and <code>cat /proc/meminfo</code> commands to collect memory usage of system processes. Enabled by default. <i>Available on all devices except WS50.</i><br>• <b>Memory Info [-a application] -</b> Enable or disable running the <code>dumpsys meminfo -a</code> and <code>cat /proc/meminfo</code> commands to collect memory usage of installed apps. Disabled by default.</td>
+    <td>Integer</td>
+    <td>true (default) <br>false<br><br>true <br> false (default)</td>
+  </tr>
+  <tr>
+    <!-- Second row of the second column -->
+    <td><b>Disk Usage -</b> Disk usage summary for the <code>/data</code> partition</td>
+    <td>Boolean</td>
+    <td>true (default)<br>false</td>
+  </tr>
+  <tr>
+    <!-- Third row of the second column -->
+    <td><b>Disk Usage Details -</b> Disk usage details for each folder within the <code>/data</code> partition</td>
+    <td>Boolean</td>
+    <td>true <br>false (default)</td>
+  </tr>
+  <tr>
+    <!-- Fourth row of the second column -->
+    <td><b>Disk Free -</b> Disk storage available in the <code>/data</code> partition.</td>
+    <td>Boolean</td>
+    <td>true (default)<br>false</td>
   </tr>
 </tbody></table>
 
@@ -742,7 +920,9 @@
 
 <p>For SD660 devices, Qxdm Module appears only for WAN devices. For newer chipsets such as SD6490 and SD6375, it appears on both WAN and WLAN devices due to the added battery filter.</p>
 
-<p><strong>Warning</strong>: Output from this module consumes all available storage space if the log size parameter is left unspecified. <strong>Zebra recommends specifying a log size in accordance with available storage</strong>.</p>
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Output from this module consumes all available storage space if "Custom Log" is not enabled with "Maximum log file number" specified. <strong>Zebra recommends specifying a log size and maximum quantity in accordance with available storage</strong>.</p>
+</blockquote>
 
 <table class="facelift" style="width:80%" border="1" padding="5px">
   <tbody><tr bgcolor="#dce8ef">
@@ -761,7 +941,14 @@
       <td>Log path</td>
    <td>The storage path for Qxdm files</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;/qxdm/logs/</td>
+    <td>&lt;RxLogger_Path&gt;/qxdm/logs/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure Qxdm files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/qxdm/logs/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
   </tr>
   <tr>
       <td>Qxdm Log Size (MB)</td>
@@ -777,7 +964,7 @@
   </tr>
     <tr>
       <td>Choose Log Filter</td>
-   <td>Select the log filter that Qxdm needs to process: <b>Default, Battery, User Defined</b> (from &lt;RxLogger_Path&gt;/qxdm/cfg/Custom_filter.cfg) <br><b>Note:</b> The Battery filter only appears on TC15, TC53/TC58, TC73/TC78, TN28 and ET40/ET45 devices.</td>
+   <td>Select the log filter that Qxdm needs to process: <b>Default-Lite, Default, Battery, Audio, User Defined</b> (from &lt;RxLogger_Path&gt;/qxdm/cfg/Custom_filter.cfg) <br><br><b>Note:</b><br>&nbsp;&nbsp;• The <b>Default-Lite</b> filter is <i>not available</i> on SD660-platform devices, see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices</a>.<br>&nbsp;&nbsp;• The <b>Battery</b> filter only appears on TC15, TC53/TC58, TC73/TC78, TN28 and ET40/ET45 devices.</td>
    <td>List</td>
     <td>Default – Index 0</td>
   </tr>
@@ -789,13 +976,13 @@
   </tr>
   <tr>
       <td>Choose Logging Limit Type</td>
-   <td>Select custom log option to specify the maximum number of log files to be generated</td>
+   <td>Select custom log option to specify the maximum number of log files to be generated: <b>Default Logging, Custom Log (Specify Max log file number)</b></td>
    <td>List</td>
     <td>Default logging – Index 0</td>
   </tr>
   <tr>
-      <td>Custom Logging</td>
-   <td>Number of log files to keep on a test set which must be specified by user</td>
+      <td>Maximum Log File Number</td>
+   <td>Applies to <b>Custom Log,</b> specifies the number of log files to keep on a test set which must be specified by user</td>
    <td>Integer</td>
     <td>3</td>
   </tr>
@@ -824,7 +1011,14 @@
       <td>Log path</td>
    <td>The storage path for Ramoops files</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;/ramoops/</td>
+    <td>&lt;RxLogger_Path&gt;/ramoops/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure Ramoops files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/ramoops/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
   </tr>
   <tr>
       <td>Base filename</td>
@@ -886,7 +1080,14 @@
       <td>Log path</td>
    <td>The storage path for Resource files</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;</td>
+    <td>&lt;RxLogger_Path&gt;/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure Resource files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
   </tr>
   <tr>
       <td>Resource log Interval (sec)</td>
@@ -966,7 +1167,7 @@
 
 <h3 id="batterypower" class="anchor"><a class="heading-anchor" href="#batterypower"><span></span></a>Battery Power</h3>
 
-<p>The availability of battery power data in the resource .CSV file (shown as columns) is based on the RxLogger version:</p>
+<p>The presence of battery power data in the resource .CSV file (displayed in columns) is dependent on the version of RxLogger. The minimum required version is specified as follows:</p>
 
 <table class="facelift" style="width:80%" border="1" padding="5px">
   <tbody><tr bgcolor="#dce8ef">
@@ -1505,7 +1706,14 @@
       <td>Log path</td>
    <td>The storage path for Snapshot logs</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;/snapshots/</td>
+    <td>&lt;RxLogger_Path&gt;/snapshots/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure Snapshot files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/snapshots/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
   </tr>
   <tr>
       <td>Log filename</td>
@@ -1620,6 +1828,54 @@
    <td>Boolean</td>
     <td>false</td>
   </tr>
+
+  <tr><td>ISub</td>
+   <td>Captures information regarding SIM cards and the mobile network subscription</td>
+   <td>Boolean</td>
+    <td>false</td>
+  
+  </tr><tr>
+      <td>Telephony Debug Service</td>
+   <td>System service responsible for capturing debug information related to telephony services and cellular network connectivity. <i>This is only visible when <a href="../settings/#securemode">Secure Mode</a> is on.</i></td>
+   <td>Boolean</td>
+    <td>false</td>
+  </tr>
+  <tr>
+      <td>Telephony Registry</td>
+   <td>Captures state of telephony-related components and services</td>
+   <td>Boolean</td>
+    <td>false</td>
+  </tr>
+  <tr>
+      <td>Telecom</td>
+   <td>Collects telephony-related functionality, such as making and receiving calls, handling SIM cards, and managing call logs</td>
+   <td>Boolean</td>
+    <td>false</td>
+  </tr>
+  <tr>
+      <td>Isms</td>
+   <td>Captures information about the SMS (Short Message Service) functionality through the Isms interface</td>
+   <td>Boolean</td>
+    <td>false</td>
+  </tr>
+  <tr>
+      <td>Location</td>
+   <td>Captures detailed information about the device's location providers, location requests, and other location-related details</td>
+   <td>Boolean</td>
+    <td>false</td>
+  </tr>
+  <tr>
+      <td>Phone</td>
+   <td>Captures information about the phone state, call-related details, signal strength, network information and other phone-related details</td>
+   <td>Boolean</td>
+    <td>false</td>
+  </tr>
+  <tr>
+      <td>Carrier Config</td>
+   <td>Captures detailed information about the configuration settings that are applied by the device for a specific carrier</td>
+   <td>Boolean</td>
+    <td>false</td>
+  </tr>
 </tbody></table>
 
 <hr>
@@ -1645,7 +1901,14 @@
       <td>Log path</td>
    <td>The storage path for tcpdump logs</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;/tcpdump/</td>
+    <td>&lt;RxLogger_Path&gt;/tcpdump/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure tcpdump files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/tcpdump/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
   </tr>
   <tr>
       <td>Base filename</td>
@@ -1692,40 +1955,246 @@
       <td>Log path</td>
    <td>The storage path for tombstone logs</td>
    <td>String</td>
-    <td>&lt;RxLogger_Path&gt;/tombstone/</td>
+    <td>&lt;RxLogger_Path&gt;/tombstone/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;RxLogger_Path&gt;</td>
+  </tr>
+  <tr>
+    <td>Secure Log Path</td>
+    <td>The storage path for secure tombstone files</td>
+    <td>String</td>
+    <td>&lt;Secure_RxLogger_Path&gt;/tombstone/<br><br>See <a href="../settings/#logs">Logs</a> for the expanded path represented by &lt;Secure_RxLogger_Path&gt;
+    </td>
   </tr>
 </tbody></table>
 
 <hr>
 
-<h2 id="backup" class="anchor"><a class="heading-anchor" href="#backup"><span></span></a>Backup</h2>
+<h2 id="instantloggingmodule" class="anchor"><a class="heading-anchor" href="#instantloggingmodule"><span></span></a>Instant Logging Module</h2>
 
-<p>Create a backup of the RxLogger folder on-demand as a .zip file containing all the RxLogger logs. This is particularly useful to save logs on a device at a specific point in time after an issue occurs. Backup logs are saved on the device as a .zip file stored in <code>/sdcard/rxlogger/Backup-&lt;date&gt;-&lt;HHMMSS&gt;.zip</code>, with the date and timestamp as part of the file name. Backups are triggered by any of the following methods:</p>
+<p><strong>Instant Logging</strong> simplifies the process of capturing logs by offering the ability to capture specific logs on-demand when needed. This feature is particularly beneficial for diagnosing issues on the device. Simply select the type of log to capture (such as battery, Bluetooth, scanner, audio, cellular, or WiFi), set the logging duration, and start the capture. The logging process automatically terminates once the designated time period elapses. The logs can then be accessed and retrieved from the device.</p>
 
-<ul>
-<li><strong>RxLogger -</strong> from the main screen, tap on the top right menu and select <strong>BackupNow</strong>.</li>
+<p>Logs captured with <strong>Instant Logging</strong> can be identified by the presence of the text "Single-Touch" at the beginning of the log content, signifying the log type. If <strong>Instant Logging</strong> is not used, this identifier is replaced with the term "Legacy."</p>
 
-<li><strong>RxLogger Utility -</strong> tap on the round save icon, or chat head (cannot be deleted with a long press).</li>
-
-<li><strong>Android intent -</strong> use the BackupNow broadcast intent: <code>com.symbol.rxlogger.intent.action.BACKUP_NOW</code>.</li>
-</ul>
-
-<table>
-  <tbody><tr>
-   <td>
-     <img style="height:350px" src="../utility/toggle_chat_head.jpg">
-   </td>
-   <td> &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;
-   </td>
-   <td>
-     <img style="height:350px" src="../utility/main_screen.jpg">
-   </td>
+<table class="facelift" style="width:100%" border="1" padding="5px">
+  <tbody><tr bgcolor="#dce8ef">
+    <th>Name</th>
+     <th>Description</th>
+    <th>Type</th>
+    <th>Value(s)</th>
+  </tr>
+  <tr>
+      <td>Enable Module</td>
+    <td>Enable or disable Instant Logging</td>
+    <td>Boolean</td>
+    <td>false (default)<br>true</td>
+  </tr>
+  <tr>
+      <td>Select Module</td>
+    <td>Choose zero, one or two log options to capture in addition to the default RxLogger logs. If no selection is made, only the default logs are captured:<br>&nbsp;&nbsp;&nbsp;• <a href="#anrmodule">ANR</a><br>&nbsp;&nbsp;&nbsp;• <a href="#kernelmodule">Kernel</a><br>&nbsp;&nbsp;&nbsp;• <a href="#logcatmodule">Logcat</a><br>&nbsp;&nbsp;&nbsp;• <a href="#ramoopsmodule">Ramoops</a><br>&nbsp;&nbsp;&nbsp;• <a href="#resourcemodule">Resource</a><br>&nbsp;&nbsp;&nbsp;• <a href="#snapshotmodule">Snapshot</a><br>&nbsp;&nbsp;&nbsp;• <a href="#tombstonemodule">Tombstone</a>    
+    <br><br><sup>*</sup> <b>Note:</b> Refer to the table below for use in the configuration file (config.json).</td>
+    <td>List</td>
+    <td><b>Battery</b> (captures <a href="#qxdmmodule">QXDM</a> logs with battery filter applied)<br><b>Bluetooth</b> (captures <a href="#btsnooplogmodule">BTSnooplog</a> logs)<br><b>Scanner</b> (captures default<a href="#logcatmodule">Logcat</a> logs)<br><b>Audio</b> (captures <a href="#qxdmmodule">QXDM</a> logs with audio filter applied)<br><b>Cellular</b> (captures <a href="#qxdmmodule">QXDM</a> logs with default-lite filter applied)<br><b>WiFi</b> (captures <a href="#kernelmodule">Kernel</a> logs with logcat integration for single file output)</td>
+  </tr>
+  <tr>
+    <td>Log Duration (sec)</td>
+    <td>Define the time interval for log capture.<br><br><b>Note:</b> Integers are designated for use in the configuration file (config.json).</td>
+    <td>List</td>
+    <td>None (continuously logs) (0) <br>30 min (1)<br>1 hour (2)<br>2 hours (3)<br>3 hours (4)<br>4 hours (5)</td>
   </tr>
 </tbody></table>
 
-<p><i>Backup via RxLogger main screen (left) or RxUtility (right)</i>
-<br>
-<br></p>
+<p><br></p>
+
+<p><sup>*</sup> <b>Select Module:</b> In the configuration file <code>config.json</code>, <b>Select Module</b> is represented as an integer based on the combination of the 6 available options:</p>
+
+<table class="facelift" style="width:20%" border="1" padding="5px">
+  <tbody><tr bgcolor="#dce8ef">
+    <th>Integer</th>
+    <th>Option(s)</th>    
+  </tr>
+  <tr>
+      <td>1</td>
+    <td>audio</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>audio &amp; battery</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>audio &amp; Bluetooth</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>audio &amp; cellular</td>
+  </tr>
+  <tr>
+    <td>5</td> 
+    <td>audio &amp; scanner</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>audio &amp; WiFi</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>battery</td>
+  </tr>  
+  <tr>
+    <td>8</td>
+    <td>battery &amp; Bluetooth</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>battery &amp; cellular</td>
+  </tr>
+  <tr>
+    <td>10</td> 
+    <td>battery &amp; scnner</td>
+  </tr>
+  <tr>
+    <td>11</td>
+    <td>battery &amp; WiFi</td>
+  </tr>
+  <tr>
+    <td>12</td>
+    <td>Bluetooth</td>
+  </tr>
+  <tr>
+    <td>13</td>
+    <td>Bluetooth &amp; cellular</td>
+  </tr>
+  <tr>
+    <td>14</td>
+    <td>Bluetooth &amp; scanner</td>
+  </tr>
+  <tr>
+    <td>15</td>
+    <td>Bluetooth &amp; WiFi</td>
+  </tr>
+  <tr>
+    <td>16</td>
+    <td>cellular</td>
+  </tr>
+  <tr>
+    <td>17</td>
+    <td>cellular &amp; scanner</td>
+  </tr>
+  <tr>
+    <td>18</td>
+    <td>cellular &amp; WiFi</td>
+  </tr>
+  <tr>
+    <td>19</td>
+    <td>scanner</td>
+  </tr>
+  <tr>
+    <td>20</td>
+    <td>scanner &amp; WiFi</td>
+  </tr>
+  <tr>
+    <td>21</td>
+    <td>WiFi</td>
+  </tr>
+  <tr>
+    <td>22</td>
+    <td>none (default)</td>
+  </tr>
+</tbody></table>
+
+<h3 id="launchinstantlogging" class="anchor"><a class="heading-anchor" href="#launchinstantlogging"><span></span></a>Launch Instant Logging</h3>
+
+<p>Select one of the following methods to launch Instant Logging, which opens the <strong>Report an Issue</strong> screen:</p>
+
+<ul>
+<li><strong>Power Menu -</strong> Launch the power menu (press and release the power button), then tap on <strong>RxLogger.</strong>
+<img alt="image" style="height:350px" src="power-menu.png"></li>
+
+<li><strong>Notification Drawer -</strong> Swipe down the notification drawer on the device, then tap <strong>RxLogger.</strong> 
+<table>
+    <tbody><tr>
+        <td>
+            <img alt="image" style="height:350px" src="notification-drawer-enabled.png">
+        </td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td>
+            <img alt="image" style="height:350px" src="notification-drawer-disabled.png">
+        </td>
+    </tr>
+    <tr>
+        <td><i>Instant Logging shortcut; RxLogger started.</i></td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td><i>Instant Logging shortcut; RxLogger stopped.</i></td>
+    </tr>
+</tbody></table></li>
+
+<li><strong>App Shortcut -</strong> Tap and hold the RxLogger icon, then tap <strong>Report a bug...</strong> from the menu that appears.
+<table>
+    <tbody><tr>
+        <td>
+            <img alt="image" style="height:350px" src="app-shortcut-enabled.png">
+        </td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td>
+            <img alt="image" style="height:350px" src="app-shortcut-disabled.png">
+        </td>
+    </tr>
+    <tr>
+        <td><i>Instant Logging shortcut; RxLogger started.</i></td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td><i>Instant Logging shortcut; RxLogger stopped.</i></td>
+    </tr>
+</tbody></table></li>
+</ul>
+
+<h3 id="logcapture" class="anchor"><a class="heading-anchor" href="#logcapture"><span></span></a>Log Capture</h3>
+
+<p>To quickly capture logs with Instant Logging:</p>
+
+<ol>
+<li><p>In the main RxLogger screen, activate the <strong>Report a bug on single touch</strong> option. The <strong>Settings</strong> tile changes to a different graphic. 
+</p><table>
+    <tbody><tr>
+        <td>
+            <img alt="image" style="height:350px" src="rxlogger-main.jpg">
+        </td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td>
+            <img alt="image" style="height:350px" src="enable-single-touch.jpg">
+        </td>
+    </tr>
+    <tr>
+        <td><i>RxLogger main screen.</i></td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td><i>Enable single touch.</i></td>
+    </tr>
+</tbody></table><p></p></li>
+
+<li><p>Select zero, one or two of the following log types to capture in addition to the default RxLogger logs. If no selection is made, only the default logs are captured. See <a href="#instantloggingmodule">Instant Logging</a> for more information.
+<img alt="image" style="height:350px" src="instant-logging-1.jpg"></p></li>
+
+<li><p>Optionally, enable <strong>Log duration.</strong> Adjust the slider to specify the duration for capturing the logs: </p>
+
+<ul>
+<li>30 minutes</li>
+
+<li>1 hour</li>
+
+<li>2 hours</li>
+
+<li>3 hours</li>
+
+<li>4 hours</li></ul>
+
+<p>If <strong>Log Duration</strong> is enabled, it generates single, separate log files for each of the following logs: Main, System, Event, Crash, Radio, and Kernel. Each Instant Logging session creates new files. Logging automatically stops once the log duration is reached. </p>
+
+<p>If <strong>Log Duration</strong> is disabled, logs are continously captured on a rotating basis based on the Kernel Module and Logcat Module file options (file count and file size). For Logcat, file options are individually specified for each logcat buffer: Main, System, Event, Crash, and Radio.</p>
+
+<p><img alt="image" style="height:350px" src="instant-logging-2.jpg"></p></li>
+
+<li><p>Tap <strong>Start Logging.</strong>
+A countdown timer at the bottom of the screen shows the remaining time. Logging automtically stops when the timer reaches zero.
+<img alt="image" style="height:350px" src="countdown-timer.jpg"></p></li>
+</ol>
 
 <hr>
 
@@ -1773,7 +2242,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                       	ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates. <br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <!--
                     <div class="col-sm-2">

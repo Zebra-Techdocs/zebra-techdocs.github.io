@@ -32,7 +32,17 @@
       <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> 
     -->
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script src="/js/jquery.js"></script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-01QJCMQM9N');
+</script></head><!--/head-->
+
+
+<!-- Google tag -->
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -284,6 +294,16 @@ See [Dashboard](../dashboard/) to learn how to monitor devices and take action w
 
 <hr>
 
+<h2 id="importantnotes" class="anchor"><a class="heading-anchor" href="#importantnotes"><span></span></a>Important Notes</h2>
+
+<ul>
+<li><strong>When the device is configured with a PIN, Password, or Pattern lock <em>and is rebooted,</em></strong> the Device Tracker client application cannot communicate with the server as long as the device stays locked. The device remains disconnected and cannot be tracked until the user unlocks it to communicate with the server. This behavior applies to all Zebra Android 13 devices and Android 11 devices with FBE (file-based encryption) enabled. A viable solution to ensure proper functionality post-reboot involves configuring the device with a Swipe lock or no lock at all. This issue is caused by the Firebase Authentication API utilized by the server which does not take into affect until the user unlocks the device.</li>
+
+<li>In rare cases, <strong>the Device Tracker web portal may not logout automatically</strong> after a period of inactivity. If this occurs, performing any action in the web portal results in unauthorized access error 401. The user must re-login to recover.</li>
+</ul>
+
+<hr>
+
 <h2 id="newindevicetracker51" class="anchor"><a class="heading-anchor" href="#newindevicetracker51"><span></span></a>New in Device Tracker 5.1</h2>
 
 <ul>
@@ -308,12 +328,11 @@ See [Dashboard](../dashboard/) to learn how to monitor devices and take action w
 
 <li><em>Limitation:</em> If upgrading from Device Tracker 5.0 or lower, sites imported via .CSV file on the device must be updated with the local <a href="../config/#managesites">time zone</a> information in order for the new <a href="../config/#reports">data reporting</a> features to work.</li>
 
-<li><em>Deprecated Feature:</em> .CSV file import through the device client app for device, access point and site registration is deprecated. Starting with v5.1, Zebra recommends to import the .CSV file through the web portal. </li>
-</ul>
-
+<li><em>Deprecated Feature:</em> .CSV file import through the device client app for device, access point and site registration is deprecated. Starting with v5.1, Zebra recommends to import the .CSV file through the web portal. 
 <!-- 
 - Known Issue: After the [Maximum Checkout Time](../config/#maximumcheckouttime) is configured, it cannot be cleared. This will be fixed in the next version.
--->
+--></li>
+</ul>
 
 <!--  NOTE: REMOVED FROM v5.1
 - New feature to detect [lost devices nearby](../config/#lostdevicenearby) when a lost device is marked for retrieval. The detecting device receives a notification when located in the proximity of a lost device.
@@ -372,14 +391,6 @@ See [Dashboard](../dashboard/) to learn how to monitor devices and take action w
 </li>
 
 <li>Known Issue: When installing the application on a mobile device using an EMM, some EMMs may not have implemented the Zebra value-added features for seamless deployment. Alternatively, an XML file can be generated from the StageNow profile and consumed by the EMM for seamless deployment. Refer to the <a href="../setup">Install &amp; Setup guide</a>.</li>
-</ul>
-
-<hr>
-
-<h2 id="usagenotes" class="anchor"><a class="heading-anchor" href="#usagenotes"><span></span></a>Usage Notes</h2>
-
-<ul>
-<li>In rare cases, <strong>the Device Tracker web portal may not logout automatically</strong> after a period of inactivity. If this occurs, performing any action in the web portal results in unauthorized access error 401. The user must re-login to recover.</li>
 </ul>
 
 <!--
@@ -496,7 +507,7 @@ Comparison of **Device Tracker On-Prem** and **Device Tracker** cloud-based:
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2023 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <div class="col-sm-2">
                         <!--

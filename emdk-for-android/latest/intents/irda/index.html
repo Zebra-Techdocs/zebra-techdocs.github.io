@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="irda-intents-apis" class="anchor"><a class="heading-anchor" href="#irda-intents-apis"><span></span></a>IrDA Intents APIs</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -260,7 +261,7 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p>EMDK for Android 7.3 (and later) contains interfaces for controlling hardware that conforms to the Infrared Data Association (IrDA) specification, an infrared line-of-sight technology that's used for data transfer between small portable devices such as mobile computers, printers, handheld remote controls and some medical devices. IrDA also refers to the protocols used for wireless data transfer using IrDA-equipped devices. </p>
+<p>EMDK for Android 7.3 (and later) contains interfaces for controlling hardware that conforms to the Infrared Data Association (IrDA) specification, an infrared line-of-sight technology that's used for data transfer between small portable devices such as mobile computers, printers, handheld remote controls and some medical devices. IrDA also refers to the protocols used for wireless data transfer using IrDA-equipped devices.</p>
 
 <p>Zebra's IrDA implementation supports the following protocols:</p>
 
@@ -276,11 +277,11 @@
 <li>IrDA:RAW</li>
 </ul>
 
-<p>Zebra IrDA APIs operate through Android intents – specific commands that can be used by Android applications to control IrDA hardware on IrDA-equipped Zebra devices. This guide explains how to communicate wirelessly between IrDA devices using IrDA Intent APIs on Zebra mobile devices. </p>
+<p>Zebra IrDA APIs operate through Android intents – specific commands that can be used by Android applications to control IrDA hardware on IrDA-equipped Zebra devices. This guide explains how to communicate wirelessly between IrDA devices using IrDA Intent APIs on Zebra mobile devices.</p>
 
 <h3 id="requirements" class="anchor"><a class="heading-anchor" href="#requirements"><span></span></a>Requirements</h3>
 
-<p>Use of IrDA APIs requires experience with Java and Android app development, and familiarity with Android intents. For successful IrDA communication, <strong>target device(s) must contain</strong>: </p>
+<p>Use of IrDA APIs requires experience with Java and Android app development, and familiarity with Android intents. For successful IrDA communication, <strong>target device(s) must contain</strong>:</p>
 
 <ul>
 <li>One or more IrDA-equipped Zebra devices</li>
@@ -295,51 +296,47 @@
 <h2 id="irdaintentapis" class="anchor"><a class="heading-anchor" href="#irdaintentapis"><span></span></a>IrDA Intent APIs</h2>
 
 <blockquote>
-  <p><strong><code>IMPORTANT:</code></strong> To avoid synchronization errors when sending IrDA intent API calls, <strong>wait for feedback from each API call</strong> before sending the next intent. </p>
+  <p><strong><code>IMPORTANT:</code></strong> To avoid synchronization errors when sending IrDA intent API calls, <strong>wait for feedback from each API call</strong> before sending the next intent.</p>
 </blockquote>
 
-<p>IrDA intent APIs can be used in applications that require control of IrDA communication. Supported intent actions and commands are listed below. </p>
+<p>IrDA intent APIs can be used in applications that require control of IrDA communication. Supported intent actions and commands are listed below.</p>
 
 <p><strong>IrDA Intents and Actions</strong>:</p>
 
 <ul>
-<li><p><code>com.symbol.irda.api.ACTION_DO</code>:</p>
+<li><p><code>com.symbol.irda.api.ACTION_DO</code>:</p></li>
 
-<ul>
-<li>Send data
+<li><p>Send data
 <br>
-<br></li></ul></li>
+<br></p></li>
 
-<li><p><code>com.symbol.irda.api.ACTION_GET</code>:</p>
+<li><p><code>com.symbol.irda.api.ACTION_GET</code>:</p></li>
 
-<ul>
-<li>Get server name</li>
+<li><p>Get server name</p></li>
 
-<li>Get driver version</li>
+<li><p>Get driver version</p></li>
 
-<li>Get connection idle time</li>
+<li><p>Get connection idle time</p></li>
 
-<li>Get configuration
+<li><p>Get configuration
 <br>
-<br></li></ul></li>
+<br></p></li>
 
-<li><p><code>com.symbol.irda.api.ACTION_REGISTER</code>:</p>
+<li><p><code>com.symbol.irda.api.ACTION_REGISTER</code>:</p></li>
 
-<ul>
-<li>Register/Unregister callbacks
+<li><p>Register/Unregister callbacks
 <br>
-<br></li></ul></li>
+<br></p></li>
 
-<li><p><code>com.symbol.irda.api.ACTION_UPDATE</code>:</p>
+<li><p><code>com.symbol.irda.api.ACTION_UPDATE</code>:</p></li>
 
-<p></p><ul>
-<li>Set server name</li></ul><p></p>
+<li><p>Set server name</p></li>
 
-<p></p></li><li>Set connection idle time</li><p></p>
+<li><p>Set connection idle time</p></li>
 
-<p></p><li>Set configuration
-<br></li><p></p></ul><p></p>
-
+<li><p>Set configuration
+<br></p></li>
+</ul>
 
 <h5 id="usageinformationforeachcommandfollowsinthesectionsbelow" class="anchor"><a class="heading-anchor" href="#usageinformationforeachcommandfollowsinthesectionsbelow"><span></span></a>Usage information for each command follows in the sections below.</h5>
 
@@ -359,39 +356,39 @@
     //Specify the IrDA action
     intent.setAction("com.symbol.irda.api.ACTION_DO");
 
-    //Set to run at foreground priority, with a shorter timeout interval 
-    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    //Set to run at foreground priority, with a shorter timeout interval
+    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
     //Text to be sent over IrDA
-    String text = "Hello IrDA"; 
+    String text = "Hello IrDA";
 
     //Convert to byte array to be accepted by SEND_DATA
     byte[] byteArray = text.getBytes();
 
     //Supported value up to 1024 bytes
-    intent.putExtra("SEND_DATA", byteArray); 
+    intent.putExtra("SEND_DATA", byteArray);
 
     //Designate the broadcast receiver to receive the response
-    Intent responseIntent = new Intent(getApplicationContext(), MyBroadcastReceiver.class); 
+    Intent responseIntent = new Intent(getApplicationContext(), MyBroadcastReceiver.class);
 
     //Set to run at foreground priority, with a shorter timeout interval
     responseIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
     //Any extras are useful to identify feedback
-    responseIntent.putExtra("COMMAND", "SEND_DATA"); 
+    responseIntent.putExtra("COMMAND", "SEND_DATA");
 
     //Create pending intent
     PendingIntent piResponse = PendingIntent.getBroadcast(getApplicationContext().getApplicationContext(), REQUEST_CODE, responseIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
     //Send pending intent as CALLBACK_RESPONSE
     //IrDA API responds to the pending intent specified here
-    intent.putExtra("CALLBACK_RESPONSE", piResponse); 
+    intent.putExtra("CALLBACK_RESPONSE", piResponse);
 
     //Send the broadcast
-    sendBroadcast(intent); 
+    sendBroadcast(intent);
 </code></pre>
 
-<p>To determine command success, see <a href="#getfeedbackforcommands">Get Feedback for Commands</a>. </p>
+<p>To determine command success, see <a href="#getfeedbackforcommands">Get Feedback for Commands</a>.</p>
 
 <hr>
 
@@ -404,36 +401,36 @@
 <p>Set the server name:</p>
 
 <pre class="prettyprint"><code>    
-    //Create new intent 
-    Intent intent = new Intent(); 
+    //Create new intent
+    Intent intent = new Intent();
 
     //Specify the IrDA action
     intent.setAction("com.symbol.irda.api.ACTION_UPDATE");
 
-    //Set to run at foreground priority with a shorter timeout interval 
-    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    //Set to run at foreground priority with a shorter timeout interval
+    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
     //Server name to be used
-    intent.putExtra("SERVER_NAME", "&lt;NEW SERVER NAME&gt;"); 
+    intent.putExtra("SERVER_NAME", "&lt;NEW SERVER NAME&gt;");
 
     //Mention the broadcast receiver to receive the response
-    Intent responseIntent = new Intent(getApplicationContext(), MyBroadcastReceiver.class); 
+    Intent responseIntent = new Intent(getApplicationContext(), MyBroadcastReceiver.class);
 
     //Set to run at foreground priority with a shorter timeout interval
     responseIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
-    //Any extras are useful to identify feedback 
-    responseIntent.putExtra("COMMAND", "SET_SERVER_NAME"); 
+    //Any extras are useful to identify feedback
+    responseIntent.putExtra("COMMAND", "SET_SERVER_NAME");
 
     //Create pending intent
     PendingIntent piResponse = PendingIntent.getBroadcast(getApplicationContext().getApplicationContext(), REQUEST_CODE, responseIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
     //Send pending intent as CALLBACK_RESPONSE
     //IrDA API responds to the pending intent specified here
-    intent.putExtra("CALLBACK_RESPONSE", piResponse); 
+    intent.putExtra("CALLBACK_RESPONSE", piResponse);
 
     //Send the broadcast
-    sendBroadcast(intent); 
+    sendBroadcast(intent);
 </code></pre>
 
 <p>The new server name is kept in device memory until device restart, after which the server name is reset to the “<strong>IrDA:TinyTP</strong>” default server name. To determine command success, see <a href="#getfeedbackforcommands">Get Feedback for Commands</a>.</p>
@@ -450,13 +447,13 @@
 
 <pre class="prettyprint"><code>    
     //Create new intent
-    Intent intent = new Intent(); 
+    Intent intent = new Intent();
 
     //Specify the IrDA action
     intent.setAction("com.symbol.irda.api.ACTION_REGISTER");
 
-    //Set to run at foreground priority, with a shorter timeout interval 
-    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    //Set to run at foreground priority, with a shorter timeout interval
+    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
     //Intent to be sent back with status (via explicit broadcast)
     Intent responseIntent = new Intent(this, MyBroadcastReceiver.class);
@@ -464,13 +461,13 @@
     //Cross-check the extras specified here vs the intent received to the broadcast receiver to identify the related response
     responseIntent.putExtra("COMMAND", "REGISTER_CALLBACK_CALL");
 
-    //Set to run at foreground priority, with a shorter timeout interval 
-    responseIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    //Set to run at foreground priority, with a shorter timeout interval
+    responseIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
     PendingIntent piResponse = PendingIntent.getBroadcast(getApplicationContext(), REQUEST_CODE, responseIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
     //Send pending intent as CALLBACK_RESPONSE
     //IrDA API responds to the pending intent specified here
-    intent.putExtra("CALLBACK_RESPONSE", piResponse); 
+    intent.putExtra("CALLBACK_RESPONSE", piResponse);
 
     //Intent called whenever data is received from the server
     int flags2 = 0;
@@ -479,18 +476,18 @@
     dataCallBackIntent.putExtra("COMMAND", "REGISTERED_CALLBACK_DATA");
 
     //Set to run at foreground priority, with a shorter timeout interval
-    dataCallBackIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    dataCallBackIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
     PendingIntent piDataCallback = PendingIntent.getBroadcast(getApplicationContext(), requestCode2, dataCallBackIntent, flags2);
 
     //Send pending intent as DATA_CALLBACK
     //IrDA API responds to the pending intent specified here when a data is received from the server
-    intent.putExtra("DATA_CALLBACK", piDataCallback); 
+    intent.putExtra("DATA_CALLBACK", piDataCallback);
 
     //Send the broadcast
-    sendBroadcast(intent); 
+    sendBroadcast(intent);
 </code></pre>
 
-<p>After executing the code above, callbacks from the server are delivered to the broadcast receiver. </p>
+<p>After executing the code above, callbacks from the server are delivered to the broadcast receiver.</p>
 
 <p>The extras specified for the <code>dataCallBackIntent</code> versus the broadcast receiver intent can be cross-checked to identify the related response as follows:</p>
 
@@ -528,19 +525,19 @@
 
 <pre class="prettyprint"><code>    
     //Create new intent
-    Intent intent = new Intent();  
+    Intent intent = new Intent();
 
     //Specify the IrDA action
     intent.setAction("com.symbol.irda.api.ACTION_REGISTER");
 
-    //Set to run at foreground priority, with a shorter timeout interval 
-    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    //Set to run at foreground priority, with a shorter timeout interval
+    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
     //Mention the broadcast receiver to receive the response
     Intent responseIntent = new Intent(this, MyBroadcastReceiver.class);
 
-    /Any extras are useful 
-    responseIntent.putExtra("COMMAND", "UNREGISTER_CALLBACK_CALL"); /        
+    /Any extras are useful
+    responseIntent.putExtra("COMMAND", "UNREGISTER_CALLBACK_CALL"); /
 </code></pre>
 
 <h4 id="identifythefeedbackatbroadcastreceiver" class="anchor"><a class="heading-anchor" href="#identifythefeedbackatbroadcastreceiver"><span></span></a>Identify the feedback at broadcast receiver</h4>
@@ -554,10 +551,10 @@
     intent.putExtra("CALLBACK_RESPONSE", piResponse);
 
     //Send DATA_CALLBACK as null to stop receiving callbacks from the server
-    intent.putExtra("DATA_CALLBACK", (String)null); 
+    intent.putExtra("DATA_CALLBACK", (String)null);
 
     //Send the broadcast
-    sendBroadcast(intent); 
+    sendBroadcast(intent);
 </code></pre>
 
 <hr>
@@ -572,36 +569,36 @@
 
 <pre class="prettyprint"><code>    
     //Create new intent
-    Intent intent = new Intent(); 
+    Intent intent = new Intent();
 
     //Specify the IrDA action
-    intent.setAction("com.symbol.irda.api.ACTION_UPDATE"); 
+    intent.setAction("com.symbol.irda.api.ACTION_UPDATE");
 
     //Set to run at foreground priority, with a shorter timeout interval.
-    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
     //Set idle time to 15 seconds
-    intent.putExtra("CONNECTION_IDLE_TIME", 15); 
+    intent.putExtra("CONNECTION_IDLE_TIME", 15);
 
     //Mention the broadcast receiver to receive the response
     Intent responseIntent = new Intent(getApplicationContext(), MyBroadcastReceiver.class);
 
     //Set to run at foreground priority, with a shorter timeout interval.
-    responseIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);  
+    responseIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
     //Any extras are useful to identify the feedback at the broadcast receiver
-    responseIntent.putExtra("COMMAND", "SET_CONNECTION_IDLE_TIME"); 
+    responseIntent.putExtra("COMMAND", "SET_CONNECTION_IDLE_TIME");
     PendingIntent piResponse = PendingIntent.getBroadcast(getApplicationContext().getApplicationContext(), REQUEST_CODE, responseIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
     //Send pending intent as CALLBACK_RESPONSE
     //IrDA API responds to the pending intent specified here
-    intent.putExtra("CALLBACK_RESPONSE", piResponse); 
+    intent.putExtra("CALLBACK_RESPONSE", piResponse);
 
     //Send the broadcast
-    sendBroadcast(intent); 
+    sendBroadcast(intent);
 </code></pre>
 
-<p>To determine command success, see <a href="#getfeedbackforcommands">Get Feedback for Commands</a>. </p>
+<p>To determine command success, see <a href="#getfeedbackforcommands">Get Feedback for Commands</a>.</p>
 
 <hr>
 
@@ -609,9 +606,9 @@
 
 <p>The Get command retrieves the following properties:</p>
 
-<p><code>CONNECTION_IDLE_TIME</code> - Returns the time (in seconds) the connection remains open before automatically closing 
-<code>SERVER_NAME</code> - Returns the current server name 
-<code>DRIVER_VERSION</code> - Driver version </p>
+<p><code>CONNECTION_IDLE_TIME</code> - Returns the time (in seconds) the connection remains open before automatically closing
+<code>SERVER_NAME</code> - Returns the current server name
+<code>DRIVER_VERSION</code> - Driver version</p>
 
 <h3 id="samplecode-5" class="anchor"><a class="heading-anchor" href="#samplecode-5"><span></span></a>Sample Code</h3>
 
@@ -619,28 +616,28 @@
 
 <pre class="prettyprint"><code>    
     //Create new intent
-    Intent intent = new Intent(); 
+    Intent intent = new Intent();
 
     //Specify the IrDA action
     intent.setAction("com.symbol.irda.api.ACTION_GET");
 
-    //Set to run at foreground priority, with a shorter timeout interval 
-    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    //Set to run at foreground priority, with a shorter timeout interval
+    intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
     //Mention the properties to Retrieve
     String[] propertiesToRetrieve = {"DRIVER_VERSION", "CONNECTION_IDLE_TIME", "SERVER_NAME"};
 
     //Assign the properties to retrieve to PROPERTIES_TO_GET extra
-    intent.putExtra("PROPERTIES_TO_GET", propertiesToRetrieve);  
+    intent.putExtra("PROPERTIES_TO_GET", propertiesToRetrieve);
 
     //Mention the broadcast receiver to receive the response
     Intent responseIntent = new Intent(getApplicationContext(), MyBroadcastReceiver.class);
 
     //Set to run at foreground priority, with a shorter timeout interval
-    responseIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND); 
+    responseIntent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
 
-    //Any extras are useful to identify the feedback at the broadcast receiver 
-    responseIntent.putExtra("COMMAND", "GET_DRIVER_VERSION"); 
+    //Any extras are useful to identify the feedback at the broadcast receiver
+    responseIntent.putExtra("COMMAND", "GET_DRIVER_VERSION");
 
     //Create pending intent
     PendingIntent piResponse = PendingIntent.getBroadcast(getApplicationContext().getApplicationContext(), REQUEST_CODE, responseIntent, PendingIntent.FLAG_UPDATE_CURRENT);
@@ -649,8 +646,8 @@
     //IrDA API responds to the pending intent specified here.
     intent.putExtra("CALLBACK_RESPONSE", piResponse);
 
-    //Send the broadcast 
-    sendBroadcast(intent); 
+    //Send the broadcast
+    sendBroadcast(intent);
 </code></pre>
 
 <h4 id="decodethegetcommandresponse" class="anchor"><a class="heading-anchor" href="#decodethegetcommandresponse"><span></span></a>Decode the Get command response</h4>
@@ -837,7 +834,7 @@ public void onReceive(Context context, Intent intent) {
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -855,6 +852,15 @@ public void onReceive(Context context, Intent intent) {
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

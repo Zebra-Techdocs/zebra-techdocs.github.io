@@ -69,7 +69,11 @@
                         <li class="navbar-text pull-left"><strong><a href="/">TechDocs Home</a></strong></li>
                         <p class="navbar-text">
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                         </p>
 
                     </ul>
@@ -80,42 +84,74 @@
 
 
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/about">
+=======
+                            <a href="/datawedge/15-0/guide/about">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     About
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/gettingstarted">
+=======
+                            <a href="/datawedge/15-0/guide/gettingstarted">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Get Started
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/profiles">
+=======
+                            <a href="/datawedge/15-0/guide/profiles">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Profiles
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/programmers-guides">
+=======
+                            <a href="/datawedge/15-0/guide/programmers-guides">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Guides
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/matrix">
+=======
+                            <a href="/datawedge/15-0/guide/matrix">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Feature Matrix
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/api">
+=======
+                            <a href="/datawedge/15-0/guide/api">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     APIs
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/samples">
+=======
+                            <a href="/datawedge/15-0/guide/samples">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Samples
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/faq">
+=======
+                            <a href="/datawedge/15-0/guide/faq">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     FAQ
                             </a>
                         </li>
@@ -125,7 +161,11 @@
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/search">
+=======
+                            <a href="/datawedge/15-0/search">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -159,10 +199,31 @@
     <div class="col-sm-12" id="guides">
         <h1 id="datawedge-apis" class="anchor"><a class="heading-anchor" href="#datawedge-apis"><span></span></a>DataWedge APIs</h1>
         <p></p>
-        <p></p><p>DataWedge APIs operate through Android intents, specific commands that can be used by other applications to control data capture without the need to directly access the DataWedge UI. See <a href="overview/">Using DataWedge APIs</a> for information on how to send intents and receive results. For security purposes, DataWedge API use can be <a href="../programmers-guides/secure-intent-apis">controlled to only allow approved apps to configure DataWedge</a>.</p>
+        <p></p><p>DataWedge APIs operate through Android intents, serving as specific commands that enable other applications to control data capture and manaage DataWedge profiles and settings without needing direct access the DataWedge UI or underlying hardware. Intents are implemented as extras within an action intent, allowing multiple API calls to be sent via a single intent action. </p>
 
-<p>For guidance on use of common DataWedge APIs, refer to <a href="../programmers-guides/articles">DataWedge resources for application development</a> and <a href="../samples">DataWedge Samples</a>.
-</p>
+<p><strong>Key Resources for developers:</strong></p>
+
+<ul>
+<li>For detailed instructions on sending intents and receiving results, consult the <a href="overview/">Using DataWedge APIs</a> guide.</li>
+
+<li>For guidance and best practices on using DataWedge Intent APIs, see the <a href="../programmers-guides/dw-programming">Programmer's guide</a>.</li>
+
+<li>The <a href="../programmers-guides/">Developer Guides</a> offer in-depth guidance on use of specific DataWedge features, such as Barcode Highlighting, Content Providers, Document Capture, and Workflow Input.</li>
+
+<li>To enhance security, <a href="../programmers-guides/secure-intent-apis">restricted DataWedge API usage</a> to approved apps only.</li>
+
+<li><a href="../programmers-guides/articles">Developer Articles and Blogs</a> provide additional resources for DataWedge application development.</li>
+
+<li>Explore <a href="../samples">Samples</a> for sample apps and source code.</li>
+
+<li>Visit the <a href="../faq/">Frequently Asked Questions (FAQ)</a> section for solutions to common issues and inquiries related to DataWedge. </li>
+</ul>
+
+<p><b>Note: Starting with Android 14, there is a delay of approximately 500 milliseconds in receiving intents sent to DataWedge,</b> due to changes in Android 14. For faster intent delivery, use the <code>sendOrderedBroadcast()</code> API instead of <code>sendBroadcast()</code>.</p>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <b>If intents are sent to DataWedge before it is ready, such as immediately after device reboot, they may not be processed.</b> To avoid this, Zebra recommends using the <a href="./getdatawedgestatus/">Get DataWedge Status API</a> to poll DataWedge status until a response is received, indicating that DataWedge is ready.</p>
+</blockquote>
 
 <p>DataWedge APIs are categorized into 4 types:</p>
 
@@ -181,6 +242,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./cloneprofile">Clone Profile</a></strong> - Create a copy of an existing DataWedge Profile including all settings.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./createprofile">Create Profile</a></strong> - Create a new Profile without setting configurations.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./deleteprofile">Delete Profile</a></strong> - Delete an existing Profile.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./exportconfig">Export Config</a></strong> - Export a Profile and/or Config file, which can contain multiple Profiles.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./importconfig">Import Config</a></strong> - Import a Profile and/or Config file, which can contain multiple Profiles.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./renameprofile">Rename Profile</a></strong> - Rename an existing Profile.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./restoreconfig">Restore Config</a></strong> - Reset all user-configured settings and restore DataWedge to the factory-default settings.<br>
@@ -214,16 +276,19 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./getprofileslist">Get Profiles List</a></strong> - Return the list of DataWedge profiles.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./getscannerstatus">Get Scanner Status</a></strong> - Return the status of the scanner currently selected as the default.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./getversioninfo">Get Version Info</a></strong> - Return the current version of DataWedge and Scanner Framework/Decoder library installed on the device.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./getweight">Get Weight &amp; Set Scale to Zero</a></strong> - Retrieve the weight of the object on the connected scale, then reset the scale to zero to ready it for weighing the next object.<br>
 <br></p>
 
 <p><b style="font-size:16px">Runtime APIs:</b><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./enabledatawedge">Enable/Disable DataWedge</a></strong> - Enable/disable DataWedge on the device.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./scannerinputplugin">Enable/Disable Scanner Input Plug-in</a></strong> - Enable/Disable the Scanner Input Plug-in in use by the current active profile, which effectively disables scanning.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./enumeratetriggers">Enumerate Triggers</a></strong> - Retrieve supported trigger list of a device.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./enumerateworkflows">Enumerate Workflows</a></strong> - Retrieve supported workflows on a device.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./notify">Notify (Bluetooth Scanner Notifications)</a></strong> - Play notification sound(s) and/or display a colored LED after a scan from a connected Bluetooth scanner with RSM (Remote Scanner Management).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./customnotify">Custom Bluetooth Scanner Notifications</a></strong> - Customize notifications for scans from a Bluetooth scanner by setting specific LED patterns, beep sounds, and vibration sequences.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./requestframe">Request Frame</a></strong> - Request a single image frame during an <a href="../input/workflow/#imagerframesstreaming">Imager Frames Streaming</a> workflow.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./resetdefaultprofile">Reset Default Profile</a></strong> - Reset the default profile to Profile0, the built-in profile used with unassociated apps.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./setdefaultprofile">Set Default Profile</a></strong> - Set the specified profile as the default profile.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./setreportingoptions">Set Reporting Options</a></strong> - Configure reporting options from importing databases and profiles.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./softrfidtrigger">Soft RFID Trigger</a></strong> - Start, stop or toggle a software RFID trigger. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./softscantrigger">Soft Scan Trigger</a></strong> - Start, stop or toggle a software scanning trigger. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong><a href="./softtrigger">Soft Trigger</a></strong> - Start, stop or toggle a software trigger for voice input. <br>
@@ -286,7 +351,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. &copy;2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. &copy;2026 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <div class="col-sm-2">
                         <!--

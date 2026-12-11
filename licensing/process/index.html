@@ -11,8 +11,8 @@
     <meta name="author" content="Zebra Technologies">
     <meta name="google-site-verification" content="i4B78BrWnNy8ShJwe5feRW3jO3HE6gfYlYqYbxfl8yY">
     <meta name="msvalidate.01" content="6B651B00161BCE79B8950AC09D5C4C75">
-    <meta title="Zebra MDNA Licensing Process">
-    <title>Zebra MDNA Licensing Process - TechDocs</title>
+    <meta title="Zebra DNA Licensing Process">
+    <title>Zebra DNA Licensing Process - TechDocs</title>
     <!-- core CSS -->
     <link href="/css/bootstrap.min.css" rel="stylesheet">
 <!--     
@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -85,8 +86,13 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/licensing/about/#mdnacomponentsandfeatures">
-                                    MDNA Features
+                            <a href="/licensing/about/#zebradnacomponentsandfeatures">
+                                    Zebra DNA Features
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/dnamobilecomputers">
+                                    Device Support
                             </a>
                         </li>
                         <li>
@@ -127,7 +133,7 @@
                     <nav id="toc" data-toggle="toc" data-spy="affix" style="height: 75%; max-width: 225px; overflow-y: auto; ">
                         
                         <ul class="nav">
-                            <li><strong>Zebra MDNA Licensing Process</strong></li>
+                            <li><strong>Zebra DNA Licensing Process</strong></li>
                         </ul>
                     </nav>
                     <div class="modal fade" id="modal-smartdocs" tabindex="-1" role="dialog" aria-labelledby="basicModal" aria-hidden="true" data-backdrop="true">
@@ -213,7 +219,7 @@
                         <div class="col-sm-12">
                             <section id="cta" class="wow fadeIn">
                                 <div class="">
-                                    <h1 id="zebra-mdna-licensing-process" class="anchor"><a class="heading-anchor" href="#zebra-mdna-licensing-process"><span></span></a>Zebra MDNA Licensing Process</h1>
+                                    <h1 id="zebra-dna-licensing-process" class="anchor"><a class="heading-anchor" href="#zebra-dna-licensing-process"><span></span></a>Zebra DNA Licensing Process</h1>
                                     <p>
                                             MDNA Licensing
                                     </p>
@@ -233,7 +239,7 @@
 <p>This guide explains the process of obtaining a <a href="https://www.zebra.com/us/en/products/software/mobile-computers/mobility-dna.html">Zebra Mobility DNA Enterprise</a> license for commercial use, applying the license manually to individual devices and mass-deploying licenses using Zebra StageNow and an Enterprise Mobile Management (EMM) System.</p>
 
 <blockquote>
-  <p><strong>Not yet ready to buy</strong>? <a href="#evaluationlicense">Request an evaluation license</a>. <br> <strong>Not sure which MDNA product or feature is needed</strong>? <a href="../about/#mdnacomponentsandfeatures">See the full list</a>.</p>
+  <p><strong>Not yet ready to buy</strong>? <a href="#evaluationlicense">Request an evaluation license</a>. <br> <strong>Not sure which Zebra DNA product or feature is needed</strong>? <a href="../about/#mdnacomponentsandfeatures">See the full list</a>.</p>
 </blockquote>
 
 <hr>
@@ -243,16 +249,39 @@
 <p>License activation requires <strong><em>ALL THREE</em></strong> of the following:   </p>
 
 <ol>
-<li><strong>One or more license keys</strong> (aka Activation IDs) purchased for the target device(s) and/or app(s) </li>
+<li><strong>One or more license keys</strong> ("Badge IDs") purchased for the target device(s) and/or app(s) </li>
 
 <li><strong>One or more supported Zebra device(s) with the correct License Manager app</strong> installed:<br>
-&nbsp;&nbsp;&nbsp;• <strong>Android</strong>: License Manager 3.1.1 or later (pre-installed on supported devices)<br></li>
+&nbsp;&nbsp;&nbsp;• <strong>Android</strong>: License Manager 15.0.4 or later (pre-installed on supported devices)<br></li>
 
 <li><strong>Device(s) must be connected to one of the following</strong>:<br> 
-&nbsp;&nbsp;&nbsp;• <strong>Zebra's internet-based license server</strong> for online activation<br> &nbsp;&nbsp;&nbsp;<strong>OR</strong><br>
-&nbsp;&nbsp;&nbsp;• <strong>A company's own Linux or Windows server</strong> (for off-line activation of any supported device)<br>&nbsp;&nbsp;&nbsp;<strong>OR</strong><br>
-&nbsp;&nbsp;&nbsp;• <strong>A Windows computer running the Zebra StageNow desktop tool</strong> </li>
+&nbsp;&nbsp;&nbsp;• <strong>Zebra's internet-based license server</strong> for online activation (see below)<br> &nbsp;&nbsp;&nbsp;<strong>~OR~</strong><br>
+&nbsp;&nbsp;&nbsp;• <strong>A company's own Linux or Windows server</strong> (for off-line activation of any supported device)<br>&nbsp;&nbsp;&nbsp;<strong>~OR~</strong><br>
+&nbsp;&nbsp;&nbsp;• <strong>A Windows computer running the <a href="/stagenow">Zebra StageNow</a> desktop tool</strong>, a <a href="/zebradna">Zebra DNA Cloud</a> account,  or a compatible EMM system with <a href="/oemconfig">Zebra OEMConfig</a></li>
 </ol>
+
+<h4 id="internetbasedservers" class="anchor"><a class="heading-anchor" href="#internetbasedservers"><span></span></a>Internet-based servers:</h4>
+
+<p>For organizations that use a firewall for network protection, the following URL and port must be opened: </p>
+
+<ul>
+<li><strong>URL</strong>: <a href="https://zebratechnologies.prod.sentinelcloud.com/">https://zebratechnologies.prod.sentinelcloud.com/</a></li>
+
+<li><strong>Port</strong>: 443</li>
+</ul>
+
+<!-- 4/22/26- removed per SPR-59500
+
+* **Legacy (Flexera)**&#42; licensing server:
+ * **URL**: [zebra-licensing.flexnetoperations.com/flexnet/deviceservices](zebra-licensing.flexnetoperations.com/flexnet/deviceservices) 
+ * **Port**: 443
+&#42; <font size="2" color="DimGrey">Flexera licensing servers were decommissioned at the end of 2025.</font>
+
+&dagger; <font size="2" color="DimGrey"><b>If migrating licenses from Flexera to Thales, <u>Zebra recommends keeping BOTH server URLs and ports open</u></b> until migration is completed.</font>
+
+* **Current (Thales) licensing server**:
+
+ -->
 
 <hr>
 
@@ -294,7 +323,7 @@
 
 <li>View current license inventory and assignments</li>
 
-<li>Purchase and download license key <code>.BIN</code> files with Activation IDs for <a href="#offlinelicensing">off-line licensing</a> 
+<li>Purchase and download license key <code>.BIN</code> files with Activation or Badge IDs for <a href="#offlinelicensing">off-line licensing</a> 
 <!-- https://zebra-licensing.flexnetoperations.com/flexnet/operationsportal/logon.do --></li></ul>
 </li>
 </ul>
@@ -303,7 +332,7 @@
 
 <h2 id="iiimanuallyassignlicense" class="anchor"><a class="heading-anchor" href="#iiimanuallyassignlicense"><span></span></a>III. Manually Assign License</h2>
 
-<p>This section <strong>applies only to manual license activation on a single device running Android</strong>. </p>
+<p>This section <strong>applies only to manual license activation on a single device running Android</strong>. Zebra recommends this step before mass-deployment to help ensure success. </p>
 
 <p><strong>See the <a href="#massdeployment">Mass Deployment section</a></strong> of this guide to remotely activate multiple licenses for an entire organization. </p>
 
@@ -314,183 +343,165 @@
 
 <li><strong>Local server</strong> (on customer premises)</li>
 
-<li><strong>Pre-activated</strong> binary ("<code>.BIN</code>" file) pushed to device  </li>
+<li><strong>Pre-activated</strong> binary (<code>.BIN</code>) file pushed to device  </li>
 </ul>
 
 <h3 id="connectivityoptions" class="anchor"><a class="heading-anchor" href="#connectivityoptions"><span></span></a>Connectivity Options</h3>
 
 <ul>
-<li><strong>Production Cloud Direct -</strong> License Manager maps automatically to web-based Zebra Licensing Server to activate licenses; no server configuration required.</li>
+<li><strong>Production Cloud -</strong> License Manager maps automatically to its web-based Zebra Licensing Server* to activate licenses; no server configuration required. </li>
 
-<li><strong>Production Cloud Through Proxy -</strong> License Manager maps automatically to web-based Zebra Licensing Server through customer's on-premise proxy server. Requires configuration of proxy server settings. </li>
-
-<li>Custom Cloud - <strong>Reserved for future use</strong>. <!-- If a custom or relay server is used to manage licensing, a unique URL and server name can be added as a separate license source to appear in future source lists.   --></li>
-
-<li>Test Cloud Direct - <strong>For Zebra internal use only</strong>.</li>
-
-<li>Test Cloud Through Proxy - <strong>For Zebra internal use only</strong>.</li>
+<li><strong>Test Cloud</strong> - For Zebra internal use only.</li>
 </ul>
 
-<h3 id="beforebeginning" class="anchor"><a class="heading-anchor" href="#beforebeginning"><span></span></a>BEFORE BEGINNING</h3>
+<p>* <i><font size="1" color="DimGrey">  As specified in the <a href="#requirements">Requirements</a> section, above.</font></i></p>
+
+<!-- 4/22/26 removed per SPR-59500
+
+* **Production Cloud Through Proxy -** License Manager maps automatically to web-based Zebra Licensing Server through customer's on-premise proxy server. Requires configuration of proxy server settings. 
+
+* Custom Cloud - **Reserved for future use**. If a custom or relay server is used to manage licensing, a unique URL and server name can be added as a separate license source to appear in future source lists. 
+
+* Test Cloud Through Proxy - **For Zebra internal use only**. -->
+
+<!-- * License sources added using this process are subsequently available for selection in the "Select License Source" drop down list.
+ -->
+
+<hr>
+
+<h3 id="licenseactivation" class="anchor"><a class="heading-anchor" href="#licenseactivation"><span></span></a>License Activation</h3>
+
+<h4 id="iclassfafaexclamationcirclestylecolorff0000ibeforeattemptingactivation" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationcirclestylecolorff0000ibeforeattemptingactivation"><span></span></a><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> Before Attempting Activation</h4>
 
 <ul>
 <li><strong>Confirm that the clock is set correctly on the device to ensure proper application of license(s)</strong>. </li>
 
-<li><strong>Create license-key barcodes (if desired) using any barcode generator tool</strong>. License-key barcodes ease the activation process; they are not provided by Zebra. Keys also can be typed in manually. </li>
+<li><strong>Create license-key barcodes (if desired) using any barcode generator tool</strong>.<br>License-key barcodes ease the activation process; they are not provided by Zebra. Keys also can be typed in manually. </li>
 
-<li><strong>Ensure devices are connected to the required licensing server</strong>. 
-<!-- * License sources added using this process are subsequently available for selection in the "Select License Source" drop down list.
- --></li>
+<li><strong>Ensure devices are connected to the internet or the required licensing server</strong>. </li>
 </ul>
 
-<hr>
-
-<h5 id="toactivateadevicelicense" class="anchor"><a class="heading-anchor" href="#toactivateadevicelicense"><span></span></a>To activate a device license:</h5>
-
 <blockquote>
+<<<<<<< HEAD
   <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>The Zebra Enterprise Browser app is used as an example</strong>. </p>
+=======
+  <p><i class="fa fa-hand-o-right" style="color:#27AE60;"></i> Refer to the Zebra <a href="https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/license-manager_guide.pdf">License Manager User Guide (.pdf)</a> for online and offline license activation instructions. <br><br>
+  <i class="fa fa-youtube-play" style="color:#FF0000;"></i> See videos and additional documentation on the <a href="https://www.zebra.com/us/en/support-downloads/software/mobile-computer-software/license-manager.html?downloadId=3c2d27dd-2174-4cce-befc-366cdd8f29a2#Ta-item-e87d83b4f0-tab">License Manager Support page</a>. </p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </blockquote>
 
-<ol>
-<li>Locate and <strong>launch the License Manager</strong> app:
-<img alt="" style="height:350px" src="eb20_licensemgrapp.png">
-<br></li>
+<!-- 
 
-<li>On launch, License Manager displays active licenses (if any).<br> 
-<strong>Tap the floating action button</strong>:
-<img alt="" style="height:350px" src="license_manager_splash.png">
-<br></li>
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> **NOTE**: Screens vary by Android and License Manager versions. The Zebra Enterprise Browser app is used as an example. 
 
-<li>When the "Activate License" screen appears: 
+**To activate a device license**:
 
-
-<ol>
-<li><strong>Enter or scan the license key (Activation ID)</strong>: 
-<img alt="" style="height:350px" src="6b.png">
-<br></li>
-
-<li><strong>Tap "Select License Source"</strong> and select desired options. </li>
-
-<li><strong>Tap SUBMIT</strong> button.<br> 
-If prompted to set device clock, <strong>Tap "Continue"</strong> to invoke the "Activation" screen again: 
-<img alt="" style="height:350px" src="5.png">
-<br></li></ol>
-</li>
-
-<li><strong>Tap Activate</strong>. <br>
-<img alt="" style="height:350px" src="6.png">
+1. On the device, **locate and launch the License Manager** app:<br>
+(might be within a group of other Zebra apps)
+<img alt="" style="height:350px" src="eb20_licensemgrapp.png"/>
 <br>
-Successful license activation is indicated by a screen similar to the image below: 
-<img alt="" style="height:350px" src="7.png">
-<br></li>
-</ol>
+2. On launch, License Manager displays active licenses (if any).<br> 
+**Tap the floating action button**:
+<img alt="" style="height:350px" src="license_manager_splash.png"/>
+<br>
+3. When the "Activate License" screen appears: 
+ 1. **Enter or scan the license key (Activation or Badge ID)**: 
+ <img alt="" style="height:350px" src="6b.png"/>
+ <br>
+ 2. **Tap "Select License Source"** and select desired options. 
+ 3. **Tap SUBMIT** button.<br> 
+ If prompted to set device clock, **Tap "Continue"** to invoke the "Activation" screen again: 
+<img alt="" style="height:350px" src="5.png"/>
+<br>
+4. **Tap Activate**.  
+<img alt="" style="height:350px" src="6.png"/>
+<br>
+ Successful license activation is indicated by a screen similar to the image below: 
+ <img alt="" style="height:350px" src="7.png"/>
+ <br>
 
-<h4 id="theandroiddeviceisnowlicensedtousetheapporfeaturess" class="anchor"><a class="heading-anchor" href="#theandroiddeviceisnowlicensedtousetheapporfeaturess"><span></span></a>The Android device is now licensed to use the app or features(s).</h4>
+#### The Android device is now licensed to use the app or features(s). 
+-----
+ -->
 
-<hr>
+<!-- ## Off-line Licensing
+License Manager provides a Local License Server (LLS) option, enabling organizations to employ an on-premise server to distribute licenses to devices that do not have access to the internet. **This option requires software installed on a company's own IP-based Linux or Windows server** in advance of license distribution to devices. 
 
-<h2 id="offlinelicensing" class="anchor"><a class="heading-anchor" href="#offlinelicensing"><span></span></a>Off-line Licensing</h2>
+> **For more information, including hardware requirements and setup instructions, download the appropriate LLS Administration Guide from the [Zebra License Management support portal page](https://www.zebra.com/us/en/support-downloads/software-licensing.html)**. 
 
-<p>License Manager provides a Local License Server (LLS) option, enabling organizations to employ an on-premise server to distribute licenses to devices that do not have access to the internet. <strong>This option requires software installed on a company's own IP-based Linux or Windows server</strong> in advance of license distribution to devices. </p>
+Alternatively, device licenses can be applied one-at-a-time from a Windows computer running Zebra StageNow. 
 
-<blockquote>
-  <p><strong>For more information, including hardware requirements and setup instructions, download the appropriate LLS Administration Guide from the <a href="https://www.zebra.com/us/en/support-downloads/software-licensing.html">Zebra License Management support portal page</a></strong>. </p>
-</blockquote>
+### <i class="fa fa-hand-paper-o fa-5x" style="color:#FF0000;"></i> BEFORE BEGINNING
+* **For LLS option**: 
+ * Install and configure Local License Server
+ * Import license keys acquired from the Zebra License Server
+* **For license-file push option**: 
+ * Acquire `.BIN` file(s) containing license(s) (Activation or Badge IDs) from the Zebra License Server (†).**
 
-<p>Alternatively, device licenses can be applied one-at-a-time from a Windows computer running Zebra StageNow. </p>
+ (former opening comment)  for each 1000 devices to be licensed **`<< CONFIRMATION NEEDED on 1000-device max.`**   * Ensure device(s) are connected to the LLS or a Windows computer running StageNow. 
 
-<h3 id="beforebeginning-1" class="anchor"><a class="heading-anchor" href="#beforebeginning-1"><span></span></a>BEFORE BEGINNING</h3>
+**(†)** *[Contact Zebra](https://www.zebra.com/us/en/about-zebra/contact-zebra.html) sales or technical support for custom license-key quantities*.
 
-<ul>
-<li><strong>For LLS option</strong>: 
+-----
+ -->
 
+<!-- 
+### LLS Option
 
-<ul>
-<li>Install and configure Local License Server</li>
+**Note**: The Zebra Enterprise Browser app is used as an example. 
 
-<li>Import license keys acquired from the Zebra License Server</li></ul>
-</li>
-
-<li><strong>For license-file push option</strong>: 
-
-
-<ul>
-<li>Acquire <code>.BIN</code> file(s) containing license(s) (Activation IDs) from the Zebra License Server (†).<strong><!--  for each 1000 devices to be licensed **<code>&lt;&lt; CONFIRMATION NEEDED on 1000-device max.</code></strong> --></strong></li>
-
-<li>Ensure device(s) are connected to the LLS or a Windows computer running StageNow. </li></ul>
-</li>
-</ul>
-
-<p><strong>(†)</strong>&nbsp;<em><a href="https://www.zebra.com/us/en/about-zebra/contact-zebra.html">Contact Zebra</a> sales or technical support for custom license-key quantities</em>.</p>
-
-<hr>
-
-<h3 id="llsoption" class="anchor"><a class="heading-anchor" href="#llsoption"><span></span></a>LLS Option</h3>
-
-<p><strong>Note</strong>: The Zebra Enterprise Browser app is used as an example. </p>
-
-<ol>
-<li>In the License Manager app, <strong>tap Local Server</strong> from the License Source drop-down.<br> 
+1. In the License Manager app, **tap Local Server** from the License Source drop-down.<br> 
 A screen appears as below.
-<img alt="" style="height:350px" src="local_server.png">
-<br></li>
-
-<li><strong>Enter the server URL, provide a name and tap SUBMIT</strong>.   </li>
-
-<li><strong>Enter or scan the license key for the device</strong>. <br>
-Then <strong>Tap Activate</strong>. 
-<img alt="" style="height:350px" src="6a.png">
+<img alt="" style="height:350px" src="local_server.png"/>
 <br>
-<strong>Successful license activation is indicated by a screen similar to the image below</strong>: 
-<img alt="" style="height:350px" src="7.png">
-<br></li>
-</ol>
+2. **Enter the server URL, provide a name and tap SUBMIT**.   
+3. **Enter or scan the license key for the device**. <br>
+ Then **Tap Activate**. 
+ <img alt="" style="height:350px" src="6a.png"/>
+ <br>
+ **Successful license activation is indicated by a screen similar to the image below**: 
+ <img alt="" style="height:350px" src="7.png"/>
+ <br>
 
-<h4 id="thedeviceisnowlicensedtousetheapporfeatures" class="anchor"><a class="heading-anchor" href="#thedeviceisnowlicensedtousetheapporfeatures"><span></span></a>The device is now licensed to use the app or feature(s).</h4>
+#### The device is now licensed to use the app or feature(s). 
 
-<hr>
+-----
+ -->
 
-<h3 id="licensefilepushoption" class="anchor"><a class="heading-anchor" href="#licensefilepushoption"><span></span></a>License-file Push Option</h3>
+<!-- 
+### License-file Push Option
 
-<p>Please read all steps before beginning. </p>
+Please read all steps before beginning. 
 
-<p><strong>1. Download(†) <code>.BIN</code> file(s) from Zebra Licensing Portal and push to the corresponding device(s)</strong>. <br>
-<strong>2. In StageNow, create a Profile that includes the License Manager actions</strong> "ActivateAID" and "Use preactivated license file option" similar to that seen in the image below.<br>
-<strong>Also include the file name and fully qualified path</strong> in the relevant field (as shown):
-<img alt="" style="height:350px" src="off-line_licensing_selection.jpg">
-<em>Click image to enlarge; ESC to exit.</em>
+**&#49;. Download(†) `.BIN` file(s) from Zebra Licensing Portal and push to the corresponding device(s)**. <br>
+**&#50;. In StageNow, create a Profile that includes the License Manager actions** "ActivateAID" and "Use preactivated license file option" similar to that seen in the image below.<br>
+**Also include the file name and fully qualified path** in the relevant field (as shown):
+<img alt="" style="height:350px" src="off-line_licensing_selection.jpg"/>
+*Click image to enlarge; ESC to exit.*
 <br>
-<strong>3. To persist license key(s)</strong> on the device following an Enterprise Reset:</p>
+**&#51;. To persist license key(s)** on the device following an Enterprise Reset:
+* **a. Push key `.BIN` file(s) to** `/enterprise/usr` folder on the device.
+* **b. <u>From a single Profile</u>**:
+ * **Activate key(s) using License Manager** (licensing method="reference a preactivated license file already on the mobile device").
+ * **Add a [Persist Manager](/mx/persistmgr) step to persist this profile.**<br>
 
-<ul>
-<li><strong>a. Push key <code>.BIN</code> file(s) to</strong> <code>/enterprise/usr</code> folder on the device.</li>
+**&#52;. Deploy the Profile as usual** to activate license key on the device. For more StageNow details, see [Create StageNow Profile](#prerequisites) section below. 
 
-<li><strong>b. <u>From a single Profile</u></strong>:
+#### The device is now licensed to use the app or feature(s). 
 
-
-<ul>
-<li><strong>Activate key(s) using License Manager</strong> (licensing method="reference a preactivated license file already on the mobile device").</li>
-
-<li><strong>Add a <a href="/mx/persistmgr">Persist Manager</a> step to persist this profile.</strong><br></li></ul>
-</li>
-</ul>
-
-<p><strong>4. Deploy the Profile as usual</strong> to activate license key on the device. For more StageNow details, see <a href="#prerequisites">Create StageNow Profile</a> section below. </p>
-
-<h4 id="thedeviceisnowlicensedtousetheapporfeatures-1" class="anchor"><a class="heading-anchor" href="#thedeviceisnowlicensedtousetheapporfeatures-1"><span></span></a>The device is now licensed to use the app or feature(s).</h4>
-
-<p><strong>(†)</strong> <em>To download a license key as a <code>.BIN</code> file from the Zebra Licensing Portal, select "Download Capability Response" from the Device Action menu in the portal. Each <code>.BIN</code> file contains one or more license keys for a specific device serial number.&nbsp;<a href="https://www.zebra.com/us/en/about-zebra/contact-zebra.html">Contact Zebra</a> sales or technical support for custom license-key quantities</em>.</p>
+**(†)** *To download a license key as a `.BIN` file from the Zebra Licensing Portal, select "Download Capability Response" from the Device Action menu in the portal. Each `.BIN` file contains one or more license keys for a specific device serial number. [Contact Zebra](https://www.zebra.com/us/en/about-zebra/contact-zebra.html) sales or technical support for custom license-key quantities*.
+ -->
 
 <hr>
 
 <h2 id="massdeployment" class="anchor"><a class="heading-anchor" href="#massdeployment"><span></span></a>Mass Deployment</h2>
 
-<p>Mass-deployment of MDNA Enterprise licenses requires use of an Enterprise Mobility Management (EMM) system and/or Zebra StageNow tools and its <a href="https://techdocs.zebra.com/stagenow/latest/csp/license">License Manager Setting Type</a>.</p>
+<p>Mass-deployment of Zebra DNA Enterprise licenses requires use of an Enterprise Mobility Management (EMM) system and/or Zebra StageNow tools and its <a href="https://techdocs.zebra.com/stagenow/latest/csp/license">License Manager Setting Type</a>.</p>
 
-<h4 id="importantnotes" class="anchor"><a class="heading-anchor" href="#importantnotes"><span></span></a><code>IMPORTANT NOTES:</code></h4>
+<h4 id="iclassfafaexclamationtrianglestylecolorffa500iimportantnotes" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationtrianglestylecolorffa500iimportantnotes"><span></span></a><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> IMPORTANT NOTES</h4>
 
 <ul>
-<li><strong>The procedures described below include only those for deploying and activating licenses for Zebra apps and features on the device(s)</strong>. They <strong>DO NOT</strong> include the purchase process for license activation IDs nor configuration of the network and device clock settings, which are required to download the app and properly apply the license(s).</li>
+<li><strong>The procedures described below include only those for deploying and activating licenses for Zebra apps and features on the device(s)</strong>. They <strong>DO NOT</strong> include the purchase process for license Activation or Badge IDs nor configuration of the network and device clock settings, which are required to download the app and properly apply the license(s).</li>
 
 <li><strong>To set license keys to remain on the device following an Enterprise Reset</strong>: 
 
@@ -509,105 +520,82 @@ Then <strong>Tap Activate</strong>.
 <ul>
 <li><a href="https://techdocs.zebra.com/stagenow/latest/stagingprofiles/">StageNow Profiles</a> for correctly configuring device clock and network settings</li>
 
-<li>Software License key(s) (aka Activation IDs, AIDs)</li>
+<li>Software License key(s) (Badge IDs)</li>
 </ul>
 
 <blockquote>
-  <p><strong><code>CAUTION:</code> Zebra strongly recommends testing any new StageNow Profile on a working device before general deployment</strong>.</p>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Zebra strongly recommends testing any new StageNow Profile on a working device before general deployment</strong>.</p>
 </blockquote>
 
 <hr>
 
 <h3 id="createstagenowprofile" class="anchor"><a class="heading-anchor" href="#createstagenowprofile"><span></span></a>Create StageNow Profile</h3>
 
-<h5 id="tocreatethelicensingportionofastagenowprofile" class="anchor"><a class="heading-anchor" href="#tocreatethelicensingportionofastagenowprofile"><span></span></a>To create the licensing portion of a StageNow Profile:</h5>
+<ol>
+<li><p><strong>Go to the <a href="https://www.zebra.com/gb/en/support-downloads/software/mobile-computer-software/license-manager.html?downloadId=3c2d27dd-2174-4cce-befc-366cdd8f29a2#Ta-item-e97e3eaac3-tab">License Manager videos tab</a></strong> on the Zebra Support Portal. </p></li>
 
-<p>1. <strong>Launch StageNow and select “Create new Profile"</strong> from the left-hand pane of the Home screen. <br>
-The "Select a Wizard" dialog box appears.<br>
-2. <strong>Select MX version</strong> to match device(s), <strong>click "Xpert Mode"</strong> and <strong>click "Create"</strong> button.<br>
-3. <strong>Enter a Profile name and click "Start"</strong> button.<br>
-4. <strong>Single-click LicenseMgr</strong> (scroll down if necessary to display it); then <strong>click "Update"</strong> button. <br>
-5. <strong>Under "License action type:" select “Perform Zebra license action.”</strong><br> 
-Additional options appear: 
-<img alt="" style="height:450px" src="stagenow_licenseMgr.png">
+<li><p><strong>Select the video(s) for the desired action(s)</strong> from the list to the right of the video window: 
+<img alt="" style="height:450px" src="licensing_01.jpg">
 <em>Click image to enlarge</em>.
+<br></p></li>
+
+<li><p><strong>Follow instructions as described</strong> in video(s).<br>
+If the License Manager (.apk) is needed for target device(s), click the "Downloads" tab to get it: 
+<img alt="" style="height:450px" src="licensing_02.jpg">
+<em>Click image to enlarge</em>.
+<br></p></li>
+</ol>
+
+<!-- 
+##### To create the licensing portion of a StageNow Profile:
+
+&#49;. **Launch StageNow and select “Create new Profile"** from the left-hand pane of the Home screen. <br>
+The "Select a Wizard" dialog box appears.<br>
+&#50;. **Select MX version** to match device(s), **click "Xpert Mode"** and **click "Create"** button.<br>
+&#51;. **Enter a Profile name and click "Start"** button.<br>
+&#52;. **Single-click LicenseMgr** (scroll down if necessary to display it); then **click "Update"** button. <br>
+&#53;. **Under "License action type:" select “Perform Zebra license action.”**<br> 
+Additional options appear: 
+<img alt="" style="height:450px" src="stagenow_licenseMgr.png"/>
+_Click image to enlarge_.
 <br>
-6. <strong>Set the parameters as required</strong> to activate the license:<br></p>
+&#54;. **Set the parameters as required** to activate the license:<br>
+* **For cloud-based licensing**: <br>
+ **Zebra recommends this option for the best device visibility from the licensing portal**:<br>
+ * **Zebra license action**: Activate AID -> select "Use one of the Zebra Licensing cloud options"<br>
+ * **Cloud Source**: "Use the Zebra licensing Production Cloud." <br>
+ * Enter the AID and quantity.<br> 
+ * **Click "Continue" button**.<br>
+* **For local (on-premise) licensing server**:<br>
+ **Best for fire-walled networks or those lacking internet access**:<br>  
+ * **Zebra license action**: Activate AID -> select "Use a local license server option"<br>
+ * **Enter the URL, friendly name, AID and quantity**.
+ * **Click "Continue" button**.<br>
+* **For local (on-premise) licensing with `.BIN` file**:<br>
+ **Best for small numbers of devices without a local server**:<br>  
+ * **Zebra license action**: Activate AID -> select "Use preactivated license file option"<br>
+ * **Enter the path and file name of the `.BIN` file on the device**.
+ * **Click "Continue" button**.<br>
 
-<ul>
-<li><strong>For cloud-based licensing</strong>: <br>
-<strong>Zebra recommends this option for the best device visibility from the licensing portal</strong>:<br>
+&#55;. **To persist license key(s)** on the device following an Enterprise Reset:<br> 
+* **a. Download(†) and save key(s) as `.BIN` file(s) to** `/enterprise/usr` folder on the device.<br>
+* **b. <u>From a single Profile</u>**:<br>
+ * **Configure WLAN settings** using Wi-Fi CSP.<br>
+ * **Activate key(s) using License Manager** (licensing method="reference a preactivated license file already on the mobile device").<br>
+ * **Preserve settings using [Persist Manager](/mx/persistmgr).**
 
+&#56;. **Complete Profile creation and scan the staging barcode.**
 
-<ul>
-<li><strong>Zebra license action</strong>: Activate AID -&gt; select "Use one of the Zebra Licensing cloud options"<br></li>
+&#57;. **Confirm that the Profile successfully licensed the device**: <br>
+ * a. **Launch the License Manager app** on the device; activated license should be visible.<br>
+ * b. **Quantity of available licenses visible on the licensing portal should decrease** by the number of licenses deployed. A list of device IDs also is visible there.<br>
 
-<li><strong>Cloud Source</strong>: "Use the Zebra licensing Production Cloud." <br></li>
+**(†)** *To download a License key as a `.BIN` file from the Zebra Licensing Portal, select "Download Capability Response" from the Device Action menu. Each `.BIN` file contains license(s) for specific device(s). [Contact Zebra](https://www.zebra.com/us/en/about-zebra/contact-zebra.html) sales or technical support for custom license-key quantities*.
 
-<li>Enter the AID and quantity.<br> </li>
+> **`CAUTION:` Zebra strongly recommends testing any new Profile on a working device before general deployment**.
 
-<li><strong>Click "Continue" button</strong>.<br></li></ul>
-</li>
-
-<li><strong>For local (on-premise) licensing server</strong>:<br>
-<strong>Best for fire-walled networks or those lacking internet access</strong>:<br> <br>
-
-
-<ul>
-<li><strong>Zebra license action</strong>: Activate AID -&gt; select "Use a local license server option"<br></li>
-
-<li><strong>Enter the URL, friendly name, AID and quantity</strong>.</li>
-
-<li><strong>Click "Continue" button</strong>.<br></li></ul>
-</li>
-
-<li><strong>For local (on-premise) licensing with <code>.BIN</code> file</strong>:<br>
-<strong>Best for small numbers of devices without a local server</strong>:<br> <br>
-
-
-<ul>
-<li><strong>Zebra license action</strong>: Activate AID -&gt; select "Use preactivated license file option"<br></li>
-
-<li><strong>Enter the path and file name of the <code>.BIN</code> file on the device</strong>.</li>
-
-<li><strong>Click "Continue" button</strong>.<br></li></ul>
-</li>
-</ul>
-
-<p>7. <strong>To persist license key(s)</strong> on the device following an Enterprise Reset:<br> </p>
-
-<ul>
-<li><strong>a. Download(†) and save key(s) as <code>.BIN</code> file(s) to</strong> <code>/enterprise/usr</code> folder on the device.<br></li>
-
-<li><strong>b. <u>From a single Profile</u></strong>:<br>
-
-
-<ul>
-<li><strong>Configure WLAN settings</strong> using Wi-Fi CSP.<br></li>
-
-<li><strong>Activate key(s) using License Manager</strong> (licensing method="reference a preactivated license file already on the mobile device").<br></li>
-
-<li><strong>Preserve settings using <a href="/mx/persistmgr">Persist Manager</a>.</strong></li></ul>
-</li>
-</ul>
-
-<p>8. <strong>Complete Profile creation and scan the staging barcode.</strong></p>
-
-<p>9. <strong>Confirm that the Profile successfully licensed the device</strong>: <br></p>
-
-<ul>
-<li>a. <strong>Launch the License Manager app</strong> on the device; activated license should be visible.<br></li>
-
-<li>b. <strong>Quantity of available licenses visible on the licensing portal should decrease</strong> by the number of licenses deployed. A list of device IDs also is visible there.<br></li>
-</ul>
-
-<p><strong>(†)</strong> <em>To download a License key as a <code>.BIN</code> file from the Zebra Licensing Portal, select "Download Capability Response" from the Device Action menu. Each <code>.BIN</code> file contains license(s) for specific device(s). <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra.html">Contact Zebra</a> sales or technical support for custom license-key quantities</em>.</p>
-
-<blockquote>
-  <p><strong><code>CAUTION:</code> Zebra strongly recommends testing any new Profile on a working device before general deployment</strong>.</p>
-</blockquote>
-
-<p>Also see <a href="#relatedguides">related guides</a>. </p>
+Also see [related guides](#relatedguides). 
+ -->
 
 <hr>
 
@@ -627,7 +615,7 @@ Additional options appear:
 
 <h2 id="licensetransfer" class="anchor"><a class="heading-anchor" href="#licensetransfer"><span></span></a>License Transfer</h2>
 
-<p>The Zebra MDNA Enterprise licensing system supports the transfer of licenses from one device to another if the device licenses were originally activated using a cloud-based or local licensing server. This is done by returning the activated license(s) to the pool (using License Action "Return") and activating them on new device(s).</p>
+<p>The Zebra DNA Enterprise licensing system supports the transfer of licenses from one device to another if the device licenses were originally activated using a cloud-based or local licensing server. This is done by returning the activated license(s) to the pool (using License Action "Return") and activating them on new device(s).</p>
 
 <p>See the <a href="https://techdocs.zebra.com/stagenow/latest/csp/license">License Manager section</a> of Zebra's StageNow tool for details.</p>
 
@@ -639,12 +627,14 @@ Additional options appear:
 
 <hr>
 
-<h2 id="seealso" class="anchor"><a class="heading-anchor" href="#seealso"><span></span></a>See Also</h2>
+<h2 id="alsosee" class="anchor"><a class="heading-anchor" href="#alsosee"><span></span></a>Also See</h2>
 
 <ul>
 <li><strong><a href="../faq">Frequently Asked Questions</a></strong> | Common licensing issues and how to resolve them </li>
 
 <li><strong><a href="/stagenow">Zebra StageNow</a></strong> | A free Windows app for remote-device staging, licensing and mass deployment </li>
+
+<li><strong><a href="https://www.zebra.com/us/en/support-downloads/software/mobile-computer-software/license-manager.html?downloadId=3c2d27dd-2174-4cce-befc-366cdd8f29a2#Ta-item-e87d83b4f0-tab">License Manager Support page</a></strong> | Manuals, videos, release notes and other licensing information </li>
 
 <li><strong><a href="https://www.zebra.com/us/en/support-downloads/software-licensing.html">Zebra.com Licensing Page</a></strong> | Additional user manuals, how-to videos and relevant links</li>
 </ul>
@@ -694,7 +684,7 @@ _Click image to enlarge; ESC to exit_.
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">

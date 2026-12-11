@@ -27,7 +27,18 @@
 
     <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -84,7 +95,12 @@
                         </li>
                         <li>
                             <a href="/rxlogger/7-0/guide/utility">
-                                    Utility
+                                    Log Viewer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://supportcommunity.zebra.com/s/global-search/rxlogger?language=en_US">
+                                    <i class="fa fa-graduation-cap"></i>
                             </a>
                         </li>
                         <li>
@@ -218,30 +234,323 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p>RxLogger functions are controlled using Android intents.</p>
+<p>The functionality of RxLogger can be controlled using Android intents within a third-party application.</p>
 
 <hr>
 
 <h2 id="enablerxlogger" class="anchor"><a class="heading-anchor" href="#enablerxlogger"><span></span></a>Enable RxLogger</h2>
 
-<p>Begins data collection for all enabled modules; the equivalent of tapping the Start button.</p>
+<p>Begins data collection for all enabled modules; the equivalent of tapping the Start button. Special instructions apply when RxLogger is operated with <a href="../settings/#securemode">Secure Mode</a> on.</p>
 
 <pre class="prettify prettyprint">    <code>com.symbol.rxlogger.intent.action.ENABLE</code>
 </pre>
 
+<h3 id="securemode" class="anchor"><a class="heading-anchor" href="#securemode"><span></span></a>Secure Mode</h3>
+
+<p>To enable RxLogger in <a href="../settings/#securemode">Secure Mode</a>, use one of the following methods:</p>
+
+<ul>
+<li><p><strong>Enable RxLogger via shell command:</strong></p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.ENABLE_SHELL
+</code></pre></li>
+
+<li><p><strong>Enable RxLogger via third-party app:</strong></p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.ENABLE -e "token" "&lt;token-id&gt;"
+</code></pre>
+
+<p>A token must be passed as an extra in the intent. Replace <code>&lt;token-id&gt;</code> with the token obtained, see <a href="#thirdpartytokenrequest">Third-Party App Token Request</a>.</p></li>
+</ul>
+
+<hr>
+
 <h2 id="disablerxlogger" class="anchor"><a class="heading-anchor" href="#disablerxlogger"><span></span></a>Disable RxLogger</h2>
 
-<p>Stops data collection for all modules; the equivalent of tapping the Stop button.</p>
+<p>Stops data collection for all modules; the equivalent of tapping the Stop button. Special instructions apply when RxLogger is operated in <a href="../settings/#securemode">Secure Mode</a>.</p>
 
 <pre class="prettify prettyprint">    <code>com.symbol.rxlogger.intent.action.DISABLE</code>
 </pre>
 
+<h3 id="securemode-1" class="anchor"><a class="heading-anchor" href="#securemode-1"><span></span></a>Secure Mode</h3>
+
+<p>To disable RxLogger in <a href="../settings/#securemode">Secure Mode</a>, use one of the following methods:</p>
+
+<ul>
+<li><p><strong>Disable RxLogger via shell command:</strong></p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.DISABLE_SHELL
+</code></pre></li>
+
+<li><p><strong>Disable RxLogger via third-party app:</strong></p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.DISABLE -e "token" "&lt;token-id&gt;"
+</code></pre>
+
+<p>A token must be passed as an extra in the intent. Replace <code>&lt;token-id&gt;</code> with the token obtained, see <a href="#thirdpartytokenrequest">Third-Party App Token Request</a>.</p></li>
+</ul>
+
+<hr>
+
 <h2 id="backupnow" class="anchor"><a class="heading-anchor" href="#backupnow"><span></span></a>BackupNow</h2>
 
-<p>Triggers a backup for files log currently in the RxLogger folder. Files are compressed and named <code>Backup-&lt;date&gt;-&lt;HHMMSS&gt;.zip</code>.</p>
+<p>Triggers a backup for the current files in the RxLogger folder. These files are compressed into a zip file, following the naming convention <code>Backup-&lt;date&gt;-&lt;HHMMSS&gt;.zip</code>. Special instructions apply when RxLogger is operated in <a href="../settings/#securemode">Secure Mode</a>.</p>
 
 <pre class="prettify prettyprint">    <code>com.symbol.rxlogger.intent.action.BACKUP_NOW</code>
 </pre>
+
+<h3 id="securemode-2" class="anchor"><a class="heading-anchor" href="#securemode-2"><span></span></a>Secure Mode</h3>
+
+<p>To trigger a backup in secure mode, use one of the following methods:</p>
+
+<ul>
+<li><p><strong>BackupNow via shell command:</strong></p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.BACKUP_NOW_SHELL  -e "password" "&lt;password&gt;"
+</code></pre></li>
+
+<li><p><strong>BackupNow via third-party app:</strong></p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.BACKUP_NOW -e "token" "&lt;token-id&gt;" -e "password" "&lt;password&gt;"
+</code></pre>
+
+<p>A token must be passed as an extra in the intent. Replace <code>&lt;token-id&gt;</code> with the token obtained, see <a href="#thirdpartytokenrequest">Third-Party App Token Request</a>.</p></li>
+</ul>
+
+<hr>
+
+<h2 id="errorlogging" class="anchor"><a class="heading-anchor" href="#errorlogging"><span></span></a>Error Logging</h2>
+
+<p>In the event of a failure with remote intents while in <a href="../settings/#securemode">Secure Mode</a>, error information can be found in the <code>RxError.txt</code> file. </p>
+
+<p>Starting with the following platforms and RxLogger versions, this file is renamed to<code>RxInfo.txt</code> and contains both success and error information:</p>
+
+<ul>
+<li>Android 11 on SD660 platform - RxLogger v7.0.4.43</li>
+
+<li>Android 11 on SM6375 platform - RxLogger v7.75.5.49</li>
+
+<li>Android 11 on QC6490 platform - RxLogger v7.0.5.38</li>
+</ul>
+
+<p>Refer to <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices list</a>.</p>
+
+<p>Error details may include instances where remote intents failed to start, stop, or back up RxLogger. The error file is located in either of the following folders:</p>
+
+<ul>
+<li>Internal storage path: <code>/sdcard/RxLogger/</code></li>
+
+<li>External storage path: <code>/storage/&lt;UUID&gt;/RxLogger/</code> (where &lt;UUID&gt; is the device's unique identifier)</li>
+</ul>
+
+<hr>
+
+<h2 id="thirdpartytokenrequest" class="anchor"><a class="heading-anchor" href="#thirdpartytokenrequest"><span></span></a>Third-Party Token Request</h2>
+
+<p>When secure mode is activated, any third-party app trying to start/stop RxLogger or trigger a backup via intent must include a token as an extra within the intent. This token is obtained via any of the following methods:</p>
+
+<ul>
+<li><a href="/flux/delegation/">Zebra Device Manager with delegation scope</a>
+
+
+<ul>
+<li>The keys for the token and password are “token” and “password” respectively.</li>
+
+<li>The delegation scope is <code>delegation-zebra-com-symbol-secure-rxlogger</code>.</li></ul>
+</li>
+
+<li><a href="/stagenow/latest/csp/access/#service-access-action">Access Manager in StageNow</a>:
+
+
+<ul>
+<li>The package name, signature and service identifier (for Android 13 or higher: <code>delegation-zebra-com-symbol-secure-rxlogger</code>) must be granted access through <strong>Service Access Action.</strong></li></ul>
+</li>
+</ul>
+
+<p>Follow this procedure to request the token and send an intent with the token as an extra:</p>
+
+<ol>
+<li><p>Download the library <a href="./broadcastprotection-1.6.aar">BroadcastProtectionLibrary.aar</a> and import it into your application project.</p>
+
+<pre class="prettyprint"><code>import com.zebra.security.broadcastprotection.BroadCastAuthenticator;
+</code></pre></li>
+
+<li><p>Instantiate BroadCastAuthenticator() in your activity, fragment or service.</p>
+
+<pre class="prettyprint"><code>BroadCastAuthenticator vIntentprotect=new BroadCastAuthenticator();
+</code></pre></li>
+
+<li><p>Add the following code in the onCreate() method:</p>
+
+<pre class="prettyprint"><code>vIntentprotect.initialize(getApplicationContext());
+</code></pre></li>
+
+<li><p>If your application needs to request a token, call the getToken() API:</p>
+
+<pre class="prettyprint"><code>String token=vIntentprotect.getToken("delegation-zebra-com-symbol-secure-rxlogger");
+</code></pre></li>
+
+<li><p>Send the required intent along with the token as extras:</p>
+
+<pre class="prettyprint"><code>Intent intent = new Intent();
+intent.setAction("&lt;specify_intent&gt;");
+intent.putExtra("token", token);
+sendBroadcast(intent);
+</code></pre>
+
+<p>Replace <code>&lt;specify_intent&gt;</code> with the intent to send, e.g. <code>com.symbol.rxlogger.intent.action.ENABLE</code> or <code>com.symbol.rxlogger.intent.action.BACKUP_NOW</code>.</p></li>
+
+<li><p>Add the following code in the onDestroy() method:</p>
+
+<pre class="prettyprint"><code>vIntentprotect.terminate();
+</code></pre></li>
+</ol>
+
+<hr>
+
+<h2 id="resettodefault" class="anchor"><a class="heading-anchor" href="#resettodefault"><span></span></a>Reset to Default</h2>
+
+<p>This resets RxLogger settings to their default values across all modules. Special instructions apply when RxLogger is in <a href="../settings/#securemode">Secure Mode</a>. </p>
+
+<p>Select the method to perform a reset to default based on whether secure mode is enabled:</p>
+
+<ul>
+<li><p><strong>Standard Method (Secure Mode Off) -</strong> Send an intent:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.RESET_TO_DEFAULT
+</code></pre></li>
+
+<li><p><strong>Secure Method (Secure Mode On) -</strong> Choose one of the following:</p>
+
+<ul>
+<li><p><strong>AppOps (Recommended) -</strong> Send an intent from a third-party app:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.RESET_TO_DEFAULT 
+</code></pre></li>
+
+<li><p><strong>App Token -</strong> Send an intent with a token from a third-party app, replacing <code>&lt;token-id&gt;</code> with the obtained token (see <a href="#apptoken">App Token</a>):</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.RESET_TO_DEFAULT  -e "token" "&lt;token-id&gt;"
+</code></pre></li>
+
+<li><p><strong>Shell Command -</strong> Execute the following command:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.RESET_TO_DEFAULT_SHELL
+</code></pre></li></ul></li>
+</ul>
+
+<h3 id="status" class="anchor"><a class="heading-anchor" href="#status"><span></span></a>Status</h3>
+
+<p>This intent notifies the third-party app that RxLogger settings have been restored to their default state. RxLogger dispatches this acknowledgment intent upon completing the reset process.</p>
+
+<p>Intent:</p>
+
+<pre class="prettyprint"><code>    com.symbol.rxlogger.intent.action.RESET_TO_DEFAULT_STATUS 
+</code></pre>
+
+<hr>
+
+<h2 id="deletelogs" class="anchor"><a class="heading-anchor" href="#deletelogs"><span></span></a>Delete Logs</h2>
+
+<p>This removes logs located in the RxLogger folder. Special instructions apply when RxLogger is in <a href="../settings/#securemode">Secure Mode</a>. </p>
+
+<p>Select the method to delete logs based on whether secure mode is enabled:</p>
+
+<ul>
+<li><p><strong>Standard Method (Secure Mode Off) -</strong> Send an intent:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.DELETE_LOGS -e logType &lt;logType&gt;
+</code></pre>
+
+<p>Replace <code>&lt;logType&gt;</code> with one of the following values:</p>
+
+<ul>
+<li><strong>0 -</strong> (default) Delete all logs and backup files</li>
+
+<li><strong>1 -</strong> Delete only log files</li>
+
+<li><strong>2 -</strong> Delete only backup files
+Any other value or absence of this value defaults to deleting all files.</li></ul></li>
+
+<li><p><strong>Secure Method (Secure Mode On) -</strong> Choose one of the following:</p>
+
+<ul>
+<li><p><strong>AppOps (Recommended) -</strong> Send an intent from a third-party app:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.DELETE_LOGS  -e logType &lt;logType&gt;
+</code></pre></li>
+
+<li><p><strong>App Token -</strong> Send an intent with a token from a third-party app, replacing <code>&lt;token-id&gt;</code> with the obtained token (see <a href="#apptoken">App Token</a>):</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.DELETE_LOGS   -e "token" "&lt;token-id&gt;" -e logType &lt;logType&gt;
+</code></pre></li>
+
+<li><p><strong>Shell Command -</strong> Execute the following command:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.DELETE_LOGS _SHELL -e logType &lt;logType&gt;
+</code></pre></li></ul>
+
+<p>Replace <code>&lt;logType&gt;</code> with one of the following values:</p>
+
+<ul>
+<li><strong>0 -</strong> (default) Delete all logs and backup files</li>
+
+<li><strong>1 -</strong> Delete only log files</li>
+
+<li><strong>2 -</strong> Delete only backup files
+Any other value or absence of this value defaults to deleting all files.</li></ul></li>
+</ul>
+
+<h3 id="status-1" class="anchor"><a class="heading-anchor" href="#status-1"><span></span></a>Status</h3>
+
+<p>This intent notifies the third-party app that the RxLogger logs have been deleted. RxLogger issues this acknowledgment after completing the deletion process.</p>
+
+<p>Intent:</p>
+
+<pre class="prettyprint"><code>    com.symbol.rxlogger.intent.action.DELETE_LOGS_STATUS  
+</code></pre>
+
+<hr>
+
+<h2 id="bugreport" class="anchor"><a class="heading-anchor" href="#bugreport"><span></span></a>Bug Report</h2>
+
+<p>This initiates the process of generating a <a href="../settings/#bugreport">bug report</a>, providing comprehensive diagnostic information to aid in troubleshooting and performance analysis. Special instructions apply when RxLogger operates in <a href="../settings/#securemode">Secure Mode</a>. </p>
+
+<p>Select the method to delete logs based on whether secure mode is enabled:</p>
+
+<ul>
+<li><p><strong>Standard Method (Secure Mode Off) -</strong> Send an intent:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.RX_BUGREPORT
+</code></pre></li>
+
+<li><p><strong>Secure Method (Secure Mode On) -</strong> Choose one of the following:</p>
+
+<ul>
+<li><p><strong>AppOps (Recommended) -</strong> Send an intent from a third-party app:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.RX_BUGREPORT 
+</code></pre></li>
+
+<li><p><strong>App Token -</strong> Send an intent with a token from a third-party app, replacing <code>&lt;token-id&gt;</code> with the obtained token (see <a href="#apptoken">App Token</a>):</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.RX_BUGREPORT -e "token" "&lt;token-id&gt;"
+</code></pre></li>
+
+<li><p><strong>Shell Command -</strong> Execute the following command:</p>
+
+<pre class="prettyprint"><code>com.symbol.rxlogger.intent.action.RX_BUGREPORT_SHELL
+</code></pre></li></ul></li>
+</ul>
+
+<h3 id="status-2" class="anchor"><a class="heading-anchor" href="#status-2"><span></span></a>Status</h3>
+
+<p>This intent alerts the third-party app that RxLogger has successfully generated the bug report. RxLogger issues this acknowledgment once the bug report is generated.</p>
+
+<p>Intent:</p>
+
+<pre class="prettyprint"><code>    com.symbol.rxlogger.intent.action.RX_BUGREPORT_STATUS  
+</code></pre>
 
 <hr>
 
@@ -289,7 +598,7 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <!--
                     <div class="col-sm-2">

@@ -52,7 +52,7 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             Enterprise Keyboard
-                                            4.1
+                                            6.0
                         </p>
 
                     </ul>
@@ -63,27 +63,32 @@
 
 
                         <li>
-                            <a href="/enterprise-keyboard/4-1/guide/about">
+                            <a href="/enterprise-keyboard/6-0/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-keyboard/4-1/guide/setup">
+                            <a href="/enterprise-keyboard/6-0/guide/setup">
                                     Setup
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-keyboard/4-1/guide/settings">
+                            <a href="/enterprise-keyboard/6-0/guide/settings">
                                     Customize
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-keyboard/4-1/guide/deploy">
+                            <a href="/enterprise-keyboard/6-0/guide/deploy">
                                     Deploy
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-keyboard/4-1/guide/apis">
+                            <a href="/enterprise-keyboard/6-0/guide/mc">
+                                    Managed Configs
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/enterprise-keyboard/6-0/guide/apis">
                                     APIs
                             </a>
                         </li>
@@ -93,12 +98,12 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-keyboard/4-1/download">
+                            <a href="/enterprise-keyboard/6-0/download">
                                     <i class="fa fa-download"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-keyboard/4-1/search">
+                            <a href="/enterprise-keyboard/6-0/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -213,7 +218,7 @@
                                     <h1 id="enterprise-keyboard-customization" class="anchor"><a class="heading-anchor" href="#enterprise-keyboard-customization"><span></span></a>Enterprise Keyboard Customization</h1>
                                     <p>
                                             Enterprise Keyboard
-                                            4.1
+                                            6.0
                                     </p>
                                 </div>
                             </section>                    
@@ -229,6 +234,10 @@
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
 <p>Enterprise Keyboard (EKB) is an enhanced and customizable version of the stock Android keyboard that provides a more effective means of inputting data into Zebra devices. </p>
+
+<blockquote>
+  <p><i class="fa fa-check-circle" style="color:#27AE60;"></i> EKB 4.2 (and later) is configurable through an EMM system <strong><a href="../mc">using EKB managed configurations</a></strong>.</p>
+</blockquote>
 
 <h4 id="primaryekbbenefits" class="anchor"><a class="heading-anchor" href="#primaryekbbenefits"><span></span></a>Primary EKB Benefits</h4>
 
@@ -246,27 +255,26 @@
 <li>Populate Android's <a href="#personaldictionary">Personal Dictionary</a> with custom terms and abbreviations </li>
 </ul>
 
-<h4 id="changelog" class="anchor"><a class="heading-anchor" href="#changelog"><span></span></a>Change Log</h4>
+<!-- 4/9/25 removed, obsolete
 
-<ul>
-<li><code>ADDED in v3.4:</code> "Canned Text" feature allows assignment of lists of <a href="#textcorrection">predefined text responses</a> to keys</li>
+#### Change Log
 
-<li><code>ADDED in v3.4:</code> Set a custom layout as the <a href="#preferences">default keyboard</a> on the device</li>
+* `ADDED in v3.4:` "Canned Text" feature allows assignment of lists of [predefined text responses](#textcorrection) to keys
+* `ADDED in v3.4:` Set a custom layout as the [default keyboard](#preferences) on the device
+* `ADDED in v3.9:` Program a key to repeat any keyCode when long-pressed
+* `ADDED in v3.9:` Macros allow the combination of multiple keyCodes, presses or Actions into a single key-press Action.
+* `ADDED in v.3.9.9.1` Shift key now behaves according to Android conventions. [See Usage Notes](#usagenotes) for details. 
+* `ADDED in v.3.9.11` Support for Zebra devices running Android 11
+* `ADDED in v.4.1` Added [voice input tab](#preferences); supports Zebra Workstation Connect secondary (external) screen [see ZWC Usage Notes](#zwcusagenotes) for details.
+* `ADDED in v.4.2` Support for managed configurations through EKB schema
 
-<li><code>ADDED in v3.9:</code> Program a key to repeat any keyCode when long-pressed</li>
-
-<li><code>ADDED in v3.9:</code> Macros allow the combination of multiple keyCodes, presses or Actions into a single key-press Action.</li>
-
-<li><code>ADDED in v.3.9.9.1</code> Shift key now behaves according to Android conventions. <a href="#usagenotes">See Usage Notes</a> for details. </li>
-
-<li><code>ADDED in v.3.9.11</code> Support for Zebra devices running Android 11</li>
-
-<li><code>ADDED in v.4.1</code> Added <a href="#preferences">voice input tab</a>; supports Zebra Workstation Connect secondary (external) screen <a href="#zwcusagenotes">see ZWC Usage Notes</a> for details.</li>
-</ul>
+-->
 
 <h4 id="alsosee" class="anchor"><a class="heading-anchor" href="#alsosee"><span></span></a>Also See</h4>
 
 <ul>
+<li><strong><a href="../mc">Using EKB Managed Configurations</a></strong> | Now supports managed configurations through EKB schema</li>
+
 <li><a href="#customizingkeyboardsettings">Customizing Keyboard Settings</a> | Section of this guide with further details </li>
 
 <li><a href="https://developer.zebra.com/blog/dynamically-switching-keyboards-zebra-android-devices">Dynamically Switching Keyboards</a> | Implementation details and sample code by Zebra engineering</li>
@@ -276,7 +284,7 @@
 
 <h3 id="customkeylayouts" class="anchor"><a class="heading-anchor" href="#customkeylayouts"><span></span></a>Custom Key Layouts</h3>
 
-<p>EKB 3.2 (and later) supports the use of custom key layouts created with <a href="/ekd">Enterprise Keyboard Designer</a> (EKB Designer or EKD), a free GUI tool for Windows-based systems that provides control over fonts, images, key codes, layout transparency and many other layout properties. <strong>As many as 20 custom layouts (see below) can be deployed to devices and displayed programmatically using Android intents or DataWedge</strong> when specific input situations arise. </p>
+<p>EKB 3.2 (and later) supports the use of custom key layouts created with <a href="/ekd">Enterprise Keyboard Designer</a> (EKB Designer or EKD), a free GUI tool for Windows-based systems that provides control over fonts, images, key codes, layout transparency and many other layout properties. <strong>As many as 20 custom layouts (see below) can be deployed to devices and displayed programmatically using Android intents or DataWedge</strong> when specific input situations arise. </p>
 
 <h4 id="supportnotes" class="anchor"><a class="heading-anchor" href="#supportnotes"><span></span></a>Support Notes</h4>
 
@@ -374,7 +382,7 @@
 
 <h3 id="languages" class="anchor"><a class="heading-anchor" href="#languages"><span></span></a>Languages</h3>
 
-<p>By default, Enterprise Keyboard uses the language selected in the "Language and input" part of the Android Settings panel: </p>
+<p>By default, Enterprise Keyboard uses the language selected in the "Language and input" section of the Android Settings panel: </p>
 
 <p><img alt="" style="height:350px" src="android_lang.png"></p>
 
@@ -382,14 +390,14 @@
 
 <p>1. <b>Tap on "Languages"</b> in the Enterprise Keyboard Preferences panel: 
 <img alt="" style="height:350px" src="ekb_settings_panel.png">
-This version of Enterprise Keyboard includes the following languages: </p>
+Enterprise Keyboard includes these and additional languages: </p>
 
 <ul>
 <li>English (UK)</li>
 
 <li>English (US) </li>
 
-<li>French</li>
+<li>French </li>
 
 <li>Italian</li>
 
@@ -406,9 +414,16 @@ This version of Enterprise Keyboard includes the following languages: </p>
 
 <p>With the "Use system language" preference unchecked, language packs become available for selection. </p>
 
-<p>3. <b>Tap one or more languages</b> to select them: 
+<p>3. <b>Tap one or more languages</b> to make them available for selection by the device user: 
 <img alt="" style="height:350px" src="pref_language_2.png">
 <br></p>
+
+<!-- 4/9/25 TUT-108017
+
+* French (France)
+* French (Canada) `NEW in v5.2`
+
+ -->
 
 <!--
 Selected languages will appear in the language  menu in the Enterprise Keyboard: 
@@ -861,14 +876,85 @@ Tap on a setting to bring up a panel for adjusting that setting:
 <li><strong>When an app is changed from full-screen to minimized view</strong> on secondary screen, EKB sometimes does not fit properly.<br>
 <strong>To correct</strong>, close and relaunch the app in minimized view. </li>
 
-<li>The EKB layout with focus switches to its preferred tab when a USB keyboard is connected.</li>
+<li>The EKB layout that has focus switches to its preferred tab when a USB keyboard is connected.</li>
 </ul>
+
+<hr>
+
+<h2 id="specialcharacters" class="anchor"><a class="heading-anchor" href="#specialcharacters"><span></span></a>Special Characters</h2>
+
+<p>EKB 5.2 (and later) supports the special characters listed below for the French (Canada) language. Special characters are activated using dead-key modifiers. </p>
+
+<ul>
+<li><strong>Supported special characters</strong>: 
+
+
+<ul>
+<li><strong>International (lower)</strong>: <code>à â ä ç é è ê ë î ï ô ö ù û ü ÿ</code></li>
+
+<li><strong>International (upper)</strong>: <code>À Â Ä Ç É È Ê Ë Î Ï Ô Ö Ù Û Ü Ÿ</code></li>
+
+<li><strong>Punctuation marks</strong>: <code>. , ; : ’ “ ( ) &lt; &gt; ? ! - _ = + / \ | % @ # $ &amp; *</code></li>
+
+<li><strong>Other symbols</strong>: <code>÷ × ± \ ± @ £ ¢ ¤ ¬ ¦²³ ¼ ½ ¾</code></li></ul>
+</li>
+</ul>
+
+<h4 id="toactivatespecialcharacters" class="anchor"><a class="heading-anchor" href="#toactivatespecialcharacters"><span></span></a>To activate special characters:</h4>
+
+<p>Changing the language setting for a physical keyboard must be done in two places, as seen below. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Physical keyboard selection and configuration features are available <u>only when the device is connected to a physical keyboard</u></strong>, such as when docked in a <a href="/zwc">Zebra Workstation Connect</a> cradle. </p>
+
+<p><strong>1. In the Enterprise Keyboard Settings panel</strong>, tap the "Languages" control and select the desired language: </p>
+
+<table>
+    <tbody><tr>
+        <td><img style="height:350px" src="52_french02.jpg"></td>
+        <td>&nbsp;&nbsp; <b> &gt;&gt;&gt; </b> &nbsp;&nbsp;</td>
+        <td><img style="height:350px" src="52_french01.jpg"></td>
+        <td>&nbsp;&nbsp; <b> &lt;&lt;&lt; </b> &nbsp;&nbsp;</td>
+        <td><img style="height:350px" src="52_french02a.jpg"></td>
+    </tr>
+    <tr>
+        <td><i>EKB 5.2 Settings panel</i></td>
+    </tr>
+</tbody></table>
+
+<p><br></p>
+
+<p><strong>2. In the Android Settings panel</strong>, go to <strong>System &gt; Languages &amp; input &gt; Physical keyboard</strong><i>*</i> and tap the desired language layout: </p>
+
+<table>
+    <tbody><tr>
+        <td><img style="height:350px" src="52_french03.jpg"></td>
+        <td>&nbsp;&nbsp; <b> &gt;&gt;&gt; </b> &nbsp;&nbsp;</td>
+        <td><img style="height:350px" src="52_french04.jpg"></td>
+        <td>&nbsp;&nbsp;</td>
+    </tr>
+    <tr>
+        <td><i>Android Settings panel</i></td>
+    </tr>
+</tbody></table>
+
+<p><i><font size="2" color="DimGrey"> * Device must be connected to a physical keyboard for access to this feature.</font></i></p>
+
+<blockquote>
+  <p><i class="fa fa-question-circle fa-lg fa-inverse" style="color:#3498DB;"></i> <strong>For more information, <a href="#languages">see the Languages section</a> of this page</strong>. </p>
+</blockquote>
+
+<!-- 4/15/25 TUT-108019 removed from above:
+
+ ñ
+ Ñ
+
+ -->
 
 <hr>
 
 <h2 id="alsosee-2" class="anchor"><a class="heading-anchor" href="#alsosee-2"><span></span></a>Also See</h2>
 
 <ul>
+<li><strong><a href="../mc">Using EKB Managed Configurations</a></strong> | Now supports managed configurations through EKB schema</li>
+
 <li><a href="https://developer.zebra.com/blog/dynamically-switching-keyboards-zebra-android-devices">Dynamically Switching Keyboards</a> | Implementation details and sample code by Zebra engineering</li>
 
 <li><a href="https://developer.zebra.com/blog/exploring-enterprise-keyboard-api">Exploring the Enterprise Keyboard API</a> | Working with EKD-made Custom Layouts by Zebra engineering</li>
@@ -906,7 +992,7 @@ Tap on a setting to bring up a panel for adjusting that setting:
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2025 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
                     </div>
     <!-- 10/17/18- remove navbar fixed class, social icons
                     <div class="col-sm-2">

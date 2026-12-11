@@ -77,9 +77,14 @@
                 </div>
             </div><!--/.container-->
         </nav><!--/nav-->
+<<<<<<< HEAD
 <!--  // ** USE ONLY FOR OUTDATED VERSIONS ** 
         <div class="alert alert-danger alert-dismissible fade in" role="alert"> <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button> <h4><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> A newer version of this documentation is available  <a href="https://techdocs.zebra.com" class="btn btn-danger">See the latest</a></h4></div>
 -->
+=======
+            <div class="alert alert-danger alert-dismissible fade in" role="alert"> <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button> <h4 id="-a-newer-version-of-this-documentation-is-available-see-the-latest" class="anchor"><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> A newer version of this product and documentation are available.  <a href="https://techdocs.zebra.com/datawedge" class="btn btn-danger">See the latest</a></h4></div>
+
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
     </header><!--/header-->
 <div class="container-fluid">
     <section id="blog">
@@ -97,8 +102,150 @@
 
                                         <h2 id="redirecting-to-techdocs-archive-site" class="anchor"><a class="heading-anchor" href="#redirecting-to-techdocs-archive-site"><span></span></a>Redirecting to TechDocs archive site...</h2>
 
+<<<<<<< HEAD
                                     </div>
                                 </div>
+=======
+<li>Create a profile and associate the app with the profile.</li>
+
+<li>Run the app and scan a barcode.</li>
+</ol>
+
+<p>This is the minimal code approach using a generic Android intent rather than DataWedge APIs.  To develop an app with finer control of DataWedge settings and data capture, refer to the <a href="../../api">DataWedge API</a> guide and best practices in the <a href="../../gettingstarted">Get Started</a> guide.</p>
+
+<h2 id="steps" class="anchor"><a class="heading-anchor" href="#steps"><span></span></a>Steps</h2>
+
+<ol>
+<li>Launch DataWedge.  From the apps menu tap DataWedge.</li>
+
+<li>Create a new profile and associate the app with the profile.  Follow steps <a href="../../createprofile">Create a New Profile</a>.  Alternatively, Profile0 (the default profile used by all apps not explicitly assigned a profile) can be used.  If using the sample app to associate to a specific profile, select the app name “com.zebra.basicintent1”.</li>
+
+<li>Confirm the following settings are enabled in the profile:
+
+
+<ul>
+<li>Profile</li>
+
+<li>Barcode input</li>
+
+<li>Intent output
+<img style="height:350px" src="profile_settings_1.png"></li></ul>
+</li>
+
+<li>Configure Intent output as follows:
+
+
+<ul>
+<li><strong>Intent action:</strong> com.basicintent1.ACTION <br>
+This is an implicit intent that is sent by DataWedge. The application must register a broadcast receiver with the given action in order to receive the intent. For this tutorial in conjunction with BasicIntent1 sample, use: com.basicintent1.ACTION</li>
+
+<li><strong>Intent category:</strong> (leave blank)</li>
+
+<li><strong>Intent delivery:</strong> Broadcast intent
+<img style="height:350px" src="profile_settings_2.png">
+Refer to the <a href="../../output/intent/">DataWedge Intent Output</a> guide for more information about these settings.</li></ul>
+</li>
+
+<li>Download, build and launch the sample app <a href="../basicintent1">BasicIntent1</a>.</li>
+
+<li>Scan a barcode.</li>
+
+<li>The scanned data is displayed.</li>
+</ol>
+
+<h2 id="samplecodewalkthrough" class="anchor"><a class="heading-anchor" href="#samplecodewalkthrough"><span></span></a>Sample code walk-through</h2>
+
+<p>Refer to <a href="https://github.com/Zebra/samples-datawedge">BasicIntent1 sample app source code</a>.</p>
+
+<p>There are several important points to ensure that the app receives the intent data sent from DataWedge:</p>
+
+<ol>
+<li><b>Pre-define some of the strings in the application project</b> for ease of use when extracting the scanned data. The intent action is defined as `activity_intent_filter_action` in the sample app.  When received, the intent’s action contains extras with the scanned data for source, type, and data as described in the <a href="../../output/intent/">DataWedge Intent Output</a> guide. Content from Strings.xml in the sample app:
+<!-- -->
+
+<pre class="prettyprint"><code>&lt;resources&gt;
+    &lt;string name="app_name"&gt;DW BasicIntent1&lt;/string&gt;
+    &lt;string name="activity_intent_filter_action"&gt;com.dwbasicintent1.ACTION&lt;/string&gt;
+    &lt;string name="datawedge_intent_key_source"&gt;com.symbol.datawedge.source&lt;/string&gt;
+    &lt;string name="datawedge_intent_key_label_type"&gt;com.symbol.datawedge.label_type&lt;/string&gt;
+    &lt;string name="datawedge_intent_key_data"&gt;com.symbol.datawedge.data_string&lt;/string&gt;
+&lt;/resources&gt;
+</code></pre></li>
+
+<li><b>Register a broadcast receiver.</b> Since DataWedge is configured to send a broadcast intent, the application must register a broadcast receiver. This is done in the onCreate() method in the sample app:
+<!-- -->
+
+<pre class="prettyprint"><code>protected void onCreate(Bundle savedInstanceState) {
+    IntentFilter filter = new IntentFilter();
+    filter.addCategory(Intent.CATEGORY_DEFAULT);
+    filter.addAction(getResources().getString(R.string.activity_intent_filter_action));
+    registerReceiver(myBroadcastReceiver, filter);
+}
+</code></pre>
+
+<p>Note that the action being filtered matches the action configured in the DataWedge profile. In a production application, for efficiency the register/unregister would likely be done in the onResume()/onPause() methods.</p></li>
+
+<li><b>Define the broadcast receiver.</b> This is done in MainActivity.java in the sample app:
+<!-- -->
+
+<pre class="prettyprint"><code>private BroadcastReceiver myBroadcastReceiver = new BroadcastReceiver() {
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        String action = intent.getAction();
+        Bundle b = intent.getExtras();
+
+<pre><code>    if (action.equals(getResources().getString(R.string.activity_intent_filter_action))) {
+        //  Received a barcode scan
+        try {
+            displayScanResult(intent, "via Broadcast");
+        } catch (Exception e) {
+            //  Catch if the UI does not exist when we receive the broadcast
+        }
+    }
+}
+</code></pre>
+
+};
+</code></pre></li>
+
+<li><b>Extract the scanned data and display it on the screen.</b>  This is done in method displayScanResult() in the sample app:
+<!-- -->
+
+<pre class="prettyprint"><code>private void displayScanResult(Intent initiatingIntent, String howDataReceived)
+{
+    String decodedSource = initiatingIntent.getStringExtra(getResources().getString(R.string.datawedge_intent_key_source));
+    String decodedData = initiatingIntent.getStringExtra(getResources().getString(R.string.datawedge_intent_key_data));
+    String decodedLabelType = initiatingIntent.getStringExtra(getResources().getString(R.string.datawedge_intent_key_label_type));
+
+<pre><code>final TextView lblScanSource = (TextView) findViewById(R.id.lblScanSource);
+final TextView lblScanData = (TextView) findViewById(R.id.lblScanData);
+final TextView lblScanLabelType = (TextView) findViewById(R.id.lblScanDecoder);
+
+lblScanSource.setText(decodedSource + " " + howDataReceived);
+lblScanData.setText(decodedData);
+lblScanLabelType.setText(decodedLabelType);
+</code></pre>
+
+}
+</code></pre></li>
+</ol>
+
+<p>Note that the extra keys were defined earlier in the strings.xml file.  This code assumes a UI exists in which to place the data, as performed in the sample app.</p>
+
+<hr>
+
+<p><strong>Related guides</strong>:</p>
+
+<ul>
+<li><a href="https://www.darryncampbell.co.uk/2017/12/13/tutorial-scan-with-datawedge-intent-output-on-zebra-devices/">The original tutorial</a> by Zebra engineer Darryn Campbell </li>
+
+<li><a href="../../output/intent/">DataWedge Intent Output</a> guide for profile settings and details </li>
+
+<li><a href="../../api">DataWedge APIs</a> for intent-based functions</li>
+</ul><p></p>
+	                        </div>
+	                    </div>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
                             </div>
                         </div>
@@ -144,9 +291,9 @@
                     <div class="col-sm-2">
                         <!--
                         <ul class="social-icons">
-                            <li><a href="http://www.facebook.com/pages/Zebra-Technologies/107703715989073"><i class="fa fa-facebook"></i></a></li>
+                            <li><a href="https://www.facebook.com/pages/Zebra-Technologies/107703715989073"><i class="fa fa-facebook"></i></a></li>
                             <li><a href="https://twitter.com/ZebraDevs"><i class="fa fa-twitter"></i></a></li>
-                            <li><a href="http://www.youtube.com/zebratechnologies/"><i class="fa fa-youtube"></i></a></li>
+                            <li><a href="https://www.youtube.com/zebratechnologies/"><i class="fa fa-youtube"></i></a></li>
                             <li><a href="https://www.linkedin.com/groups?home=&gid=3220074&trk=anet_ug_hm&goback=%2Egmr_3220074"><i class="fa fa-linkedin"></i></a></li>
                             <li><a href="https://github.com/developer-zebra"><i class="fa fa-github"></i></a></li>
                         </ul>

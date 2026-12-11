@@ -51,10 +51,10 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> Enterprise Browser 3.3
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> Enterprise Browser 5.6
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
-                                <li><a onclick="changeVersion('3-3','1-4','/enterprise-browser/3-3/guide/about')">Enterprise Browser 1.4</a></li>
+                                <li><a onclick="changeVersion('3-5','1-4','/enterprise-browser/5-6/guide/about')">Enterprise Browser 1.4</a></li>
                           </ul>
                         </li>                    
                     </ul>
@@ -65,47 +65,47 @@
 
 
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/about">
+                            <a href="/enterprise-browser/5-6/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/gettingstarted/">
+                            <a href="/enterprise-browser/5-6/guide/gettingstarted/">
                                     Start Here
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/tutorial/">
+                            <a href="/enterprise-browser/5-6/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/samples">
+                            <a href="/enterprise-browser/5-6/guide/samples">
                                     Sample Apps
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide">
+                            <a href="/enterprise-browser/5-6/guide">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/licensing">
+                            <a href="/enterprise-browser/5-6/guide/licensing">
                                     License
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/migration">
+                            <a href="/enterprise-browser/5-6/guide/migration">
                                     Migrate
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/guide/configreference">
+                            <a href="/enterprise-browser/5-6/guide/configreference">
                                     Config.xml
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/api">
+                            <a href="/enterprise-browser/5-6/api">
                                     APIs
                             </a>
                         </li>
@@ -115,12 +115,12 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/download">
+                            <a href="/enterprise-browser/5-6/download">
                                     <i class="fa fa-download"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="/enterprise-browser/3-3/search">
+                            <a href="/enterprise-browser/5-6/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -235,7 +235,7 @@
                                     <h1 id="enterprise-browser-setup" class="anchor"><a class="heading-anchor" href="#enterprise-browser-setup"><span></span></a>Enterprise Browser Setup</h1>
                                     <p>
                                             Enterprise Browser
-                                            3.3
+                                            5.6
                                     </p>
                                 </div>
                             </section>                    
@@ -252,13 +252,47 @@
 
 <p>Installing Enterprise Browser development tools on a desktop or laptop system provides all the software necessary to start making Enterprise Browser apps. Deploying apps requires a connection via Android Debug Bridge (ADB) to one or more <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">supported Zebra devices</a> running Android. See the Requirements sections below for more information. </p>
 
-<h3 id="ebartifacts" class="anchor"><a class="heading-anchor" href="#ebartifacts"><span></span></a>EB Artifacts</h3>
+<p><strong>EB 5.5 (and later) supports deployment of <a href="#optionalconfigfiles">EB configuration files</a> and (optionally) the <code>config.xml</code> file in a single <code>.zip</code> file</strong>. Once deployed, the <code>.zip</code> archive is automatically extracted to the specified location(s) on the device, simplifying deployment and setup. <i class="fa fa-check-circle" style="color:#27AE60;"></i> See <a href="#bundlingfiles">Bundling Files section</a> for more information.</p>
 
-<blockquote>
-  <p><i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> <strong>Zebra recommends using the latest JavaScript libraries</strong> included with the downloaded version of Enterprise Browser for all apps. After installation, JavaScript libraries are located in:<br>
-  <code>C:\EnterpriseBrowserForAndroid\JavaScriptFiles\EnterpriseBrowser</code><br> 
-  on the development host computer. </p>
-</blockquote>
+<hr>
+
+<h3 id="setasdefaultbrowser" class="anchor"><a class="heading-anchor" href="#setasdefaultbrowser"><span></span></a>Set as Default Browser</h3>
+
+<p>Enterprise Browser 5.6 (and later) is now fully registered in Android and can be selected as the default browser on the device. </p>
+
+<p><strong>To set EB as the default browser</strong>:</p>
+
+<ol>
+<li>Create a settings Profile in Zebra <a href="/zebradna">DNA Cloud</a>, <a href="/stagenow">StageNow</a> or an EMM system with <a href="/oemconfig">OEMConfig</a>.</li>
+
+<li>Include <strong>UI Manager in the Profile and select Option 2</strong> in its <a href="/mx/uimgr/#role-actions:~:text=2-,Set%20default%20Browser,-Allows%20selection%20of">Role Action parameter</a>.</li>
+
+<li>In the <a href="/mx/uimgr/#role-package-name">Package Name parameter</a> <strong>enter the Enterprise Browser package name</strong>:<br>
+<code>com.zebra.mdna.enterprisebrowser</code> </li>
+
+<li><strong>Save and deploy the Profile</strong>.</li>
+</ol>
+
+<h4 id="iclassfafacheckcirclestylecolor27ae60ienterprisebrowserissetasthedefaultbrowserapp" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60ienterprisebrowserissetasthedefaultbrowserapp"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> Enterprise Browser is set as the default browser app.</h4>
+
+<p><strong>To manually set Enterprise Browser as the default browser</strong> on the device (after EB is installed), go to <strong>Settings &gt; Apps &gt; Default apps</strong>* <strong>&gt; Browser app</strong></p>
+
+<p><img src="56_EB_default_browser.jpg" alt="img">
+<em>Setting the default browser on the device</em>.</p>
+
+<p>* <i><font size="1" color="DimGrey"> On some devices, "Default apps" is found under the <i class="fa fa-ellipsis-v" style="color:#000000;"></i> menu.</font></i> </p>
+
+<hr>
+
+<h3 id="ebsetupfiles" class="anchor"><a class="heading-anchor" href="#ebsetupfiles"><span></span></a>EB Setup Files</h3>
+
+<p>The following table contains files for downloading the Enterprise Browser app and other EB configuration and setup tools for the administration/development workstation. <i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> <strong>Zebra recommends using the latest JavaScript libraries</strong> included with the downloaded version of Enterprise Browser for all apps. </p>
+
+<p><i class="fa fa-check-circle" style="color:#27AE60;"></i> After installation, JavaScript libraries are located on the admin/dev host in:</p>
+
+<ul>
+<li><code>C:\EnterpriseBrowserForAndroid\JavaScriptFiles\EnterpriseBrowser</code></li>
+</ul>
 
 <table class="facelift" style="width:100%" border="1" padding="5px"> <!-- <col width="10%" /><col width="68%" /><col width="22%" /> -->
     <tbody><tr bgcolor="#dce8ef">
@@ -276,24 +310,41 @@
     <tr>
         <td><code>EnterpriseBrowserForAndroid_vx.x.x.x.dmg</code></td>
         <td>Installer for macOS</td>
-        <td>&nbsp;• EB Android APK (general use)<br>&nbsp;• EB Android APK (SAP bundle)*<br></td>
+        <td>&nbsp;• EB Android APK (SAP bundle)<br></td>
         <td>&nbsp;&nbsp;<a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html"><img src="Zebra_head_logo.jpeg" alt="Zebra Portal" style="width:20px;height:20px;"></a></td>
     </tr>
+    <tr>
+        <td><code>EnterpriseBrowser_SAP_signed_x.x.x.x.apk</code></td>
+        <td>EB for Android app installer</td>
+        <td>&nbsp;• EB Android APK (SAP bundle)</td>
+        <td>&nbsp;&nbsp;<a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html"><img src="Zebra_head_logo.jpeg" alt="Zebra Portal" style="width:20px;height:20px;"></a>&nbsp;&nbsp;<a href="https://play.google.com/store/search?q=zebra%20technologies"><img src="google-1632434_960_720.png" alt="Google Play" style="width:20px;height:20px;"></a></td>
+    </tr>
+</tbody></table> 
+
+<!-- 4/22/25 - TUT-108293
     <tr>
         <td><code>EnterpriseBrowser_signed_x.x.x.x.apk</code></td>
         <td>EB for Android app installer</td>
         <td>&nbsp;• EB Android APK (general use)</td>
         <td>&nbsp;&nbsp;<a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html"><img src="Zebra_head_logo.jpeg" alt="Zebra Portal" style="width:20px;height:20px;"></a></td>
     </tr>
-    <tr>
-        <td><code>EnterpriseBrowser_SAP_signed_x.x.x.x.apk</code></td>
-        <td>EB for Android app installer</td>
-        <td>&nbsp;• EB Android APK (SAP bundle)*</td>
-        <td>&nbsp;&nbsp;<a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html"><img src="Zebra_head_logo.jpeg" alt="Zebra Portal" style="width:20px;height:20px;"></a>&nbsp;&nbsp;<a href="https://play.google.com/store/search?q=zebra%20technologies"><img src="google-1632434_960_720.png" alt="Google Play" style="width:20px;height:20px;"></a></td>
-    </tr>
-</tbody></table> 
 
-<p>*<em>The SAP and general-use Enterprise Browser <code>.apk</code> files are identical; the difference is in the included <code>Config.xml</code> file, which is customized for SAP deployments. To modify the SAP config file for general use, simply copy the <code>Config.xml</code> file from the <code>/android_regular</code> folder on the device to the <code>/enterprise/device/enterprisebrowser</code> device folder</em>. </p>
+ -->
+
+<h4 id="iclassfafaexclamationcirclestylecolorff0000iimportant" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationcirclestylecolorff0000iimportant"><span></span></a><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> IMPORTANT:</h4>
+
+<ul>
+<li>When upgrading to a newer version of Enterprise Browser, be sure to <strong>retain and/or persist any original</strong> <code>Config.xml</code> <strong>file</strong> as a precaution. </li>
+
+<li><strong>The SAP and general-use Enterprise Browser</strong> <code>.apk</code> <strong>files are identical</strong>; the difference is in the included <code>Config.xml</code> file, which is customized for SAP deployments. </li>
+
+<li><strong>To modify the SAP config file for general use</strong>:<br>
+Copy the <code>Config.xml</code> file from the <code>/android_regular</code> folder on the device to the <code>/enterprise/device/enterprisebrowser</code> device folder. </li>
+</ul>
+
+<blockquote>
+  <p><i class="fa fa-check-circle" style="color:#27AE60;"></i> Learn more in the <a href="../configreference">Config.xml Reference Guide</a>. </p>
+</blockquote>
 
 <hr>
 
@@ -302,11 +353,11 @@
 <p><strong>Building Enterprise Browser apps</strong> and configuration files requires the following: </p>
 
 <ul>
-<li>A computer running Windows 10</li>
+<li>A computer running Windows 10 (or later)</li>
 
 <li>The Enterprise Browser dev. kit (<code>.msi</code> file) from the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a></li>
 
-<li>One or more <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">supported Zebra devices</a> connected to the computer </li>
+<li>One or more supported Zebra devices connected to the computer. See <a href="https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/release-notes/Release-Notes-Enterprise-Browser-5.5.0.12.pdf">EB 5.5 release notes (pdf)</a> for full list.  </li>
 
 <li>USB driver for targeting Zebra devices installed</li>
 
@@ -326,7 +377,7 @@
 
 <li>An Enterprise Mobility Management (EMM) system (optional) </li>
 
-<li>An Enterprise Browser 3.3 <code>.apk</code> downloaded from <a href="https://play.google.com/store/apps/developer?id=Zebra+Technologies&amp;hl=en_US&amp;gl=US">Google Play</a> or the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a></li>
+<li>An Enterprise Browser 3.3 (or later) <code>.apk</code> downloaded from <a href="https://play.google.com/store/apps/details?id=com.zebra.mdna.enterprisebrowser&amp;hl=en_US&amp;gl=US">Google Play</a> or the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a></li>
 
 <li>For manual deployment directly to individual device(s) <strong>ONLY</strong>:
 
@@ -367,14 +418,56 @@
 
 <hr>
 
-<h2 id="iclassfafaexclamationtriangleariahiddentruestylecolorffa500ieb33notes" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationtriangleariahiddentruestylecolorffa500ieb33notes"><span></span></a><i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> EB 3.3 NOTES</h2>
+<h3 id="bundlingfiles" class="anchor"><a class="heading-anchor" href="#bundlingfiles"><span></span></a>Bundling Files</h3>
+
+<p>To help ease deployment, <strong>EB 5.5 (and later) supports bundling the EB <code>Config.xml</code> file and/or any of its <a href="#optionalconfigfiles">optional config file(s)</a></strong> as a single <code>ebconfig.zip</code> file. <strong>Once the archive is pushed to the device, EB looks for the</strong> <code>ebconfig.zip</code> <strong>file on its next launch</strong>, and if present, extracts all files to the device according to the directory structure stored in the archive. </p>
 
 <blockquote>
-  <p><strong>EB 3.3 imposes major changes to installation, storage and permitted use of variables.</strong> Details are below.<br><strong><u>Zebra recommends backing up user data</u> before performing any installation or upgrade operation</strong>.<br> <br>
-  <i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> Device OS image (BSP) update required. <a href="../about/#zebrasoftwarecompatibility">MORE INFO</a>.</p>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong><u>File and directory names are case sensitive</u>. Zebra recommends that case values entered for all files and directories relating to these instructions are identical to those shown</strong>.</p>
 </blockquote>
 
+<h4 id="tocreateanddeployanebfilebundle" class="anchor"><a class="heading-anchor" href="#tocreateanddeployanebfilebundle"><span></span></a>To create and deploy an EB-file bundle:</h4>
+
+<ol>
+<li>On an administrator's PC:<br> 
+&nbsp;&nbsp;&nbsp; a. Create a folder called "<code>ebconfig</code>" on the PC.<br>
+&nbsp;&nbsp;&nbsp; b. Copy the desired "<code>Config.xml</code>" file into the <code>ebconfig</code> folder. <br>
+&nbsp;&nbsp;&nbsp; c. Copy <a href="#optionalconfigfiles">optional config files</a> (if any) using file and folder names as indicated in their respective file guides.<br>
+&nbsp;&nbsp;&nbsp; d. Right-click on the <code>ebconfig</code> folder and select "Compress to ZIP file" (or similar) from the menu.<br>
+&nbsp;&nbsp;&nbsp; e. Name the ZIP file "<code>ebconfig.zip</code>." <strong>File name must match <u>EXACTLY</u></strong>.<br></li>
+
+<li>Using Zebra <a href="/zebradna">DNA Cloud</a>, Zebra <a href="/stagenow">StageNow</a> or an EMM system with Zebra <a href="/oemconfig">OEMConfig</a>, create a Profile that uses the "Deliver for Application" File Manager feature* to deploy <code>ebconfig.zip</code> as follows:<br>
+&nbsp;&nbsp;&nbsp; <code>com.zebra.mdna.enterprisebrowser/ebconfig.zip</code></li>
+
+<li><strong>Optional enhanced security measure</strong>:<br>
+&nbsp;&nbsp;&nbsp; a. <a href="EB_signature.txt.zip">Download signature file</a><i>†</i> (provided by Zebra for convenience).<br>
+&nbsp;&nbsp;&nbsp; b. Double-click downloaded signature (<code>.zip</code>) file to unzip.<br>
+&nbsp;&nbsp;&nbsp; c. Open the unzipped signature (<code>.txt</code>) file, copy its <strong><em>contents</em></strong>.<br>
+&nbsp;&nbsp;&nbsp; d. Paste content into the "Target Application Signature" field* of the deployment Profile.<br></li>
+
+<li>Complete the deployment Profile according to steps required by the system in use.</li>
+
+<li>Install and/or launch Enterprise Browser on the device for settings to take effect. </li>
+</ol>
+
+<p><i><font size="2" color="DimGrey"> † Optionally, organizations can generate a new signature file using <a href="https://techdocs.zebra.com/sigtools/">Zebra Sig Tools</a> or a comparable solution.</font></i> <br>
+<i><font size="2" color="DimGrey"> * Feature and field names sometimes vary by EMM system.</font></i></p>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Any structure added to the archive appears under the <code>com.zebra.mdna.enterprisebrowser</code> directory. For more information about directory structure requirements for optional config files, refer to the specific guide for the desired <a href="#optionalconfigfiles">optional config file</a>.</p>
+</blockquote>
+
+<hr>
+
 <h3 id="packagenamechange" class="anchor"><a class="heading-anchor" href="#packagenamechange"><span></span></a>Package Name Change</h3>
+
+<p><strong>EB 3.3 imposed major changes to installation, storage and permitted use of variables.</strong> Details are below.<br><strong><u>Zebra recommends backing up user data</u> before performing any installation or upgrade operation</strong>.</p>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> Device OS image (BSP) update required. <a href="../about/#zebrasoftwarecompatibility">MORE INFO</a>.</p>
+</blockquote>
+
+<h4 id="eb33changes" class="anchor"><a class="heading-anchor" href="#eb33changes"><span></span></a>EB 3.3 Changes</h4>
 
 <ul>
 <li><strong>EB 3.3 and subsequent versions will have the following package name</strong>: 
@@ -413,7 +506,8 @@ These might include, but are not limited to:
 </ul>
 
 <blockquote>
-  <p><strong>Why Change the Package Name?</strong> <br> In compliance with Google policy, the package name of the public version of Enterprise Browser was changed to differentiate it from the private version previously released on Google Play.</p>
+  <p><strong>Why Change the Package Name?</strong> <br> In compliance with Google policy, the package name of the public version of Enterprise Browser was changed to differentiate it from the private version previously released on Google Play.<br><br>
+  <i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> <strong>IMPORTANT</strong>: Devices with EB 3.3 or later (with its new package name) are <strong><u>automatically upgraded by Google Play</u></strong> to the latest posted EB version, even if EB was not originally installed from Google Play.<br><strong>To prevent such updates, apply <a href="/mx/appmgr/#action">App Manager Action 17</a></strong> "DisallowApplicationUpgrade" on the EB package <code>com.zebra.mdna.enterprisebrowser</code>. </p>
 </blockquote>
 
 <h3 id="storagerestrictions" class="anchor"><a class="heading-anchor" href="#storagerestrictions"><span></span></a>Storage Restrictions</h3>
@@ -496,10 +590,13 @@ If present on the device, licenses are automatically reapplied when Enterprise B
 <h4 id="toinstalltheenterprisebrowserruntimeontoadevice" class="anchor"><a class="heading-anchor" href="#toinstalltheenterprisebrowserruntimeontoadevice"><span></span></a>To install the Enterprise Browser runtime onto a device:</h4>
 
 <ol>
+<li><strong>Using the Windows Apps and Features Control Panel</strong>, uninstall any previous version of EB, if present. </li>
+
 <li>From the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a>, <strong>download and install the</strong> desired version of the <strong>EB <code>.msi</code> file</strong>.<br><strong>For example</strong>:<br><code>EnterpriseBrowserForAndroid_3.2.5.0.msi</code></li>
 
 <li>Select <strong>Start -&gt; Enterprise Browser for Android -&gt; Enterprise Browser Installer</strong> to bring up the EB Installer. <br>A window appears similar to the image below:
-<img alt="" style="height:150px" src="../../images/getting-started/setup/sap_package.png">
+<img alt="" style="height:150px" src="55_deploy_dialog.jpg">
+<em>The EB 5.5 (and later) contains only SAP bundle</em>.<br>
 <em>Click image to enlarge; ESC to exit</em>.
 <br></li>
 
@@ -508,9 +605,9 @@ If present on the device, licenses are automatically reapplied when Enterprise B
 <li><strong>Click "Deploy" and follow prompts</strong>. </li>
 </ol>
 
-<h4 id="installationofebruntimeforandroidiscomplete" class="anchor"><a class="heading-anchor" href="#installationofebruntimeforandroidiscomplete"><span></span></a>Installation of EB runtime for Android is complete.</h4>
+<h4 id="iclassfafacheckcirclestylecolor27ae60iinstallationofebruntimeforandroidiscomplete" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60iinstallationofebruntimeforandroidiscomplete"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> Installation of EB runtime for Android is complete.</h4>
 
-<p><strong>For help configuring Enterprise Browser settings, refer to the <a href="../configreference">Config Reference page</a></strong> or <a href="../OndeviceConfig">On-device Configuration guide</a>.  </p>
+<p><strong>For help configuring Enterprise Browser settings, refer to the <a href="../configreference">Config Reference page</a></strong> or <strong><a href="../OndeviceConfig">On-device Configuration guide</a></strong>.  </p>
 
 <hr>
 
@@ -553,42 +650,81 @@ If present on the device, licenses are automatically reapplied when Enterprise B
 
 <p>The Enterprise Browser installer (<code>.apk</code>) , apps (<code>.html</code>) and configuration (<code>.xml</code>) file(s) can be mass-deployed to devices across an enterprise with <!-- Zebra <a href="https://techdocs.zebra.com/stagenow/latest/gettingstarted/">StageNow</a> or  -->a compatible EMM system using instructions in this section and in the <a href="#emmprocedures">EMM Procedures section</a> below.  </p>
 
-<blockquote>
-  <p><i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> <strong>Zebra recommendations</strong>:<br>
-  • <strong>Back up user data</strong> before any installation or upgrade operation.<br>
-  • <strong>Fully test all apps and deployment processes</strong> before distribution.</p>
-</blockquote>
-
-<h3 id="tomassdeployaneb33app" class="anchor"><a class="heading-anchor" href="#tomassdeployaneb33app"><span></span></a>To mass-deploy an EB 3.3 app:</h3>
-
-<ol>
-<li><strong>Uninstall any prior version of Enterprise Browser</strong>, if present.<br>
-<strong><u>Previous package name</u></strong>: <code>com.symbol.enterprisebrowser</code> </li>
-
-<li><strong>For <a href="https://play.google.com/store/apps/developer?id=Zebra+Technologies&amp;hl=en_US&amp;gl=US">Google Play</a>, 
-configure the EMM to download and install Enterprise Browser</strong> and set a Policy to deploy and manage it through the EMM.<br>
-<strong><u>EB 3.3 package name</u></strong>: <code>com.zebra.mdna.enterprisebrowser</code><br>
-<strong>For the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a>, manually download the Enterprise Browser</strong> <code>.apk</code> and deploy and install it using <a href="/stagenow">Zebra StageNow</a> or the organization's EMM. </li>
-
-<li><strong>Copy the app's</strong> <code>.html</code>, <code>Config.xml</code> <strong>and <a href="#optionalconfigfiles">optional config file(s)</a></strong> (if any) to the following folder on the device:<br> 
-<code>/enterprise/device/enterprisebrowser</code> <br>
-<strong>If deploying shortcuts</strong>, copy the <code>EBShortcuts.xml</code> file to:<br>
-<code>/enterprise/device/enterprisebrowser/EnterpriseBrowserShortcutFiles</code><br> 
-<i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> Directory names are case sensitive.</li>
-
-<li><strong>Relaunch EB</strong> to activate settings.<br> </li>
-
-<li><strong><a href="../licensing">Apply device license</a></strong> if necessary. <br>
-<i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> Licenses applied to previous EB versions (and not removed) are automatically reapplied when EB is reinstalled.</li>
-</ol>
-
-<h4 id="iclassfafaexclamationcircleariahiddentruestylecolorff0000iimportantbr" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationcircleariahiddentruestylecolorff0000iimportantbr"><span></span></a><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> IMPORTANT:<br></h4>
+<h4 id="iclassfafaexclamationcircleariahiddentruestylecolorff0000iimportant" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationcircleariahiddentruestylecolorff0000iimportant"><span></span></a><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> IMPORTANT</h4>
 
 <ul>
-<li>If deploying config files, <strong>it's critical that the EMM be configured to <u>execute Step 2 <em>prior</em> to Step 3</u></strong> above for activation of config files.<br></li>
+<li><strong>ALL deployed files and folders must be granted full ("777") permissions</strong> to read, write, and execute for all users.</li>
 
-<li><strong>Deployed files and folders must be granted full ("777") permissions</strong> to read, write, and execute for all users.</li>
+<li><strong>If deploying config file(s)</strong>: 
+
+
+<ul>
+<li>Deployment profile MUST be configured to <strong><u>execute Step 3 <em>prior</em> to Step 4</u></strong> (below) to activate config files.</li>
+
+<li><strong>EB 5.5 (and later) allows multiple config files to be bundled</strong>. See <a href="#bundlingfiles">Bundling Files section</a> for details. </li></ul>
+</li>
 </ul>
+
+<h4 id="iclassfafaexclamationcirclestylecolorff0000iplatformnotes" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationcirclestylecolorff0000iplatformnotes"><span></span></a><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> Platform Notes</h4>
+
+<ul>
+<li><strong>Secure deployment of EB configuration files</strong> on newer Zebra devices:<br>
+
+
+<ul>
+<li><strong>New Android restrictions prohibit use of the adb “push” command</strong> for the deployment of files to some devices.</li>
+
+<li>This affects all Zebra 4490-, 5340-, 6375-, and 6490-platform devices. <strong><a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">See device list</a></strong>. </li></ul>
+</li>
+
+<li><strong>Administrators can continue to mass-deploy EB configuration files to</strong><br>
+<code>/enterprise/device/enterprisebrowser/</code> on all devices.<br></li>
+</ul>
+
+<!-- 8/23/23 removed per eng TUT-86535
+
+ This prevents the deployment functions of Zebra's [Config Editor](../ConfigEditor) and [Shortcut Creator](../ShortcutCreator) utilities from working. 
+ * **To manually deploy EB configuration and/or shortcut files**, <u>copy files using a desktop file explorer</u> to the following device location:<br>
+&nbsp;&nbsp;&nbsp;`/sdcard/Android/data/com.zebra.mdna.enterprisebrowser/`<br>
+
+ * **To mass deploy an EB** `config.xml` **file to** `/sdcard/Android/data/com.zebra.mdna.enterprisebrowser/`
+using “Deploy file” feature of File Manager, administrator must use the "**TargetApplicationAndFileName**"  parameter value as:<br>
+ `com.zebra.mdna.enterprisebrowser/config.xml` when a profile is created.<br>
+ * **To mass deploy any other EB configuration files to**:<br>`/sdcard/Android/data/com.zebra.mdna.enterprisebrowser/`<br>
+using “Deploy file” feature of File Manager, administrator must use the "**TargetApplicationAndFileName**" parameter value as<br> `com.zebra.mdna.enterprisebrowser/[subdir if required]/[configuration file name]`<br> when a Profile is created. <br>
+ -->
+
+<p><i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> <strong>Zebra recommendations</strong>:<br>
+• <strong>Back up user data</strong> before any installation or upgrade operation.<br>
+• <strong>Fully test all apps and deployment processes</strong> before distribution.</p>
+
+<hr>
+
+<h3 id="tomassdeployaneb33orlaterapp" class="anchor"><a class="heading-anchor" href="#tomassdeployaneb33orlaterapp"><span></span></a>To mass-deploy an EB 3.3 (or later) app:</h3>
+
+<p><strong>1. Uninstall any prior version of Enterprise Browser</strong>, if present.<br>
+<strong><u>Previous package name</u></strong>: <code>com.symbol.enterprisebrowser</code>(v3.2-)<br>
+<strong><u>Current package name</u></strong>: <code>com.zebra.mdna.enterprisebrowser</code>(v3.3+)<br></p>
+
+<p><strong>2a. For Google Play</strong>:<br>
+&nbsp;&nbsp;&nbsp; a. Configure the EMM to download and install Enterprise Browser to device(s)<br> 
+&nbsp;&nbsp;&nbsp; b. Set a Policy to deploy and manage EB through the EMM<br></p>
+
+<p><strong>2b. For the Zebra Support Portal</strong>:<br>
+&nbsp;&nbsp;&nbsp; a. Manually download the Enterprise Browser <code>.apk</code> from the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a><br>
+&nbsp;&nbsp;&nbsp; b. Deploy and install EB using Zebra StageNow or the organization's EMM <br>
+&nbsp;&nbsp;&nbsp; c. Optionally set a policy to manage EB through the EMM<br></p>
+
+<p><strong>3. Copy the app's</strong> <code>.html</code>, <code>Config.xml</code> <strong>and <a href="#optionalconfigfiles">optional config file(s)</a></strong> (if any) to the following folder on the device:<br> 
+ <code>/enterprise/device/enterprisebrowser</code> <br>
+ <strong>If deploying shortcuts</strong>, copy the <code>EBShortcuts.xml</code> file to:<br>
+ <code>/enterprise/device/enterprisebrowser/EnterpriseBrowserShortcutFiles</code><br> 
+<i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> Directory names are case sensitive.</p>
+
+<p><strong>4. Relaunch EB</strong> to activate settings.<br> </p>
+
+<p><strong>5. <a href="../licensing">Apply device license</a></strong> if necessary. <br>
+<i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> Licenses applied to previous EB versions (and not removed) are automatically reapplied when EB is reinstalled.</p>
 
 <h4 id="alsosee" class="anchor"><a class="heading-anchor" href="#alsosee"><span></span></a>Also see:</h4>
 
@@ -604,53 +740,94 @@ configure the EMM to download and install Enterprise Browser</strong> and set a 
 
 <h2 id="iiimanualdeployment" class="anchor"><a class="heading-anchor" href="#iiimanualdeployment"><span></span></a>III. Manual Deployment</h2>
 
-<p>Enterprise Browser can be manually installed on a device in one of three ways: </p>
+<h3 id="iclassfafaexclamationcirclestylecolorff0000iplatformnotes-1" class="anchor"><a class="heading-anchor" href="#iclassfafaexclamationcirclestylecolorff0000iplatformnotes-1"><span></span></a><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> Platform Notes</h3>
 
-<ol>
-<li><p><strong>Select and install it from <a href="https://play.google.com/store/search?q=zebra%20technologies">Google Play</a></strong> either remotely through a computer browser or through the Google Play app on the device itself.</p></li>
+<ul>
+<li><strong>Secure deployment of EB configuration files</strong> on newer Zebra devices:<br>
 
-<li><p><strong>Download the <code>.apk</code> from the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a></strong> and install on a USB-connected device using adb:<br></p>
 
-<pre class="prettyprint"><code>
-adb install [apk path]
-</code></pre></li>
+<ul>
+<li><strong>New Android restrictions prohibit use of the adb “push” command</strong> for the deployment of files to some devices.</li>
 
-<li><p><strong>Download the installer (<code>.msi</code>) file from the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a></strong>, install it and use the included installer utility to push EB to one or more USB-connected devices.  </p></li>
-</ol>
+<li>This affects all Zebra 4490-, 5340-, 6375-, and 6490-platform devices. <strong><a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">See device list</a></strong>. </li>
 
-<p><i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> NOTE: The EB installer package (<code>.apk</code>) can be individually pushed to devices from Windows or macOS machines and manually unpackaged on the device. After running the desired Enterprise Browser installer (<code>.msi</code> or <code>.dmg</code>) on the development host, perform the steps below as appropriate for the manual installation scenario. The Enterprise Browser runtime and app(s) also can be mass-deployed using Zebra <a href="/stagenow">StageNow</a> or a compatible EMM system. <a href="#massdeployment">See the Mass Deployment section</a>. </p>
+<li>This disables the deployment functions of Zebra's <a href="../ConfigEditor">Config Editor</a> and <a href="../ShortcutCreator">Shortcut Creator</a> utilities. </li>
 
-<p><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> <strong>Zebra recommends fully testing apps using the manual deployment process before mass deployment across an enterprise</strong>.</p>
+<li><strong>To manually deploy EB configuration and/or shortcut files</strong>, <u>copy files using a desktop file explorer</u> to the following device location:<br>
+&nbsp;&nbsp;&nbsp;<code>/sdcard/Android/data/com.zebra.mdna.enterprisebrowser/</code><br></li></ul>
+</li>
 
-<p><strong>All EB apps comprise a <em>minimum</em> of three files</strong>: <br></p>
+<li><strong>Administrators can continue to mass-deploy EB configuration files to</strong><br>
+<code>/enterprise/device/enterprisebrowser/</code> on the device.<br></li>
+</ul>
+
+<!-- 8/23/23 removed per eng TUT-86535
+ * **To mass deploy an EB** `config.xml` **file to** `/sdcard/Android/data/com.zebra.mdna.enterprisebrowser/`
+using “Deploy file” feature of File Manager, administrator must use the "**TargetApplicationAndFileName**"  parameter value as:<br>
+ `com.zebra.mdna.enterprisebrowser/config.xml` when a profile is created.<br>
+ * **To mass deploy any other EB configuration files to**:<br>`/sdcard/Android/data/com.zebra.mdna.enterprisebrowser/`<br>
+using “Deploy file” feature of File Manager, administrator must use the "**TargetApplicationAndFileName**" parameter value as<br> `com.zebra.mdna.enterprisebrowser/[subdir if required]/[configuration file name]`<br> when a Profile is created. <br>
+ -->
+
+<hr>
+
+<h4 id="enterprisebrowsernotes" class="anchor"><a class="heading-anchor" href="#enterprisebrowsernotes"><span></span></a>Enterprise Browser Notes</h4>
+
+<ul>
+<li><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> <strong>Zebra recommends fully testing apps using the manual deployment process before mass deployment across an enterprise</strong>.</li>
+
+<li><strong>All EB apps comprise a <em>minimum</em> of three files</strong>:
+
 
 <ul>
 <li><code>theApp.html</code> - The HTML code with user interface, program logic and references to device-peripheral APIs (JavaScript).</li>
 
 <li><code>Config.xml</code> - Configuration and feature settings for the app. </li>
 
-<li><code>ebapi-modules.js</code> - JavaScript file with APIs for using device peripherals.<br>
-<i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> An additional settings file is required for each of the <a href="#optionalconfigfiles">optional features</a> employed by the app, if any.</li>
+<li><code>ebapi-modules.js</code> - JavaScript file with APIs for using device peripherals.<br></li>
+
+<li><i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> An additional settings file is required for each of the <a href="#optionalconfigfiles">optional features</a> employed by the app, if any.</li></ul>
+</li>
+
+<li><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> <strong>Zebra recommends using the latest JavaScript libraries</strong> included with the downloaded version of Enterprise Browser. After installation, JavaScript <strong>libraries are located on the development host computer</strong> in:<br>
+<code>C:\EnterpriseBrowserForAndroid\JavaScriptFiles\EnterpriseBrowser</code><br>  </li>
 </ul>
 
-<p><i class="fa fa-exclamation-circle" aria-hidden="true" style="color:#FF0000;"></i> <strong>Zebra recommends using the latest JavaScript libraries</strong> included with the downloaded version of Enterprise Browser. After installation, JavaScript libraries are located in:<br>
-<code>C:\EnterpriseBrowserForAndroid\JavaScriptFiles\EnterpriseBrowser</code><br> 
-on the development host computer. <i class="fa-solid fa-star-exclamation" style="color:#DEDE1D;"></i></p>
+ <!-- <i class="fa-solid fa-star-exclamation" style="color:#DEDE1D;"></i> -->
 
 <hr>
 
-<h4 id="tomanuallypushanebapptoadevice" class="anchor"><a class="heading-anchor" href="#tomanuallypushanebapptoadevice"><span></span></a>To manually push an EB app to a device:</h4>
+<h3 id="manuallyinstallebapp" class="anchor"><a class="heading-anchor" href="#manuallyinstallebapp"><span></span></a>Manually Install EB App</h3>
+
+<p>There are three primary methods of manually deploying EB directly to devices: </p>
+
+<ol>
+<li><p><strong>Select and install EB from <a href="https://play.google.com/store/apps/details?id=com.zebra.mdna.enterprisebrowser&amp;hl=en_US&amp;gl=US">Google Play</a></strong> either remotely <strong>using a computer browser</strong> or with the <strong>Google Play app on the device itself</strong>.<br></p></li>
+
+<li><p><strong>Download the EB <code>.apk</code> from the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a></strong> and install on a USB-connected device using the following adb command:<br></p>
+
+<pre class="prettyprint"><code>`adb install [apk path]`
+</code></pre></li>
+
+<li><p><strong>Download one of the installer file(s) from the <a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a></strong> and install it on a Windows or macOS computer. Then push EB to one or more USB-connected devices using the directions in <a href="#iprephostandtarget">Section I</a> above. </p></li>
+</ol>
+
+<!-- The EB installer package (`.apk`) can be individually pushed to devices from Windows or macOS machines and manually unpackaged on the device. After running the platform-specific Enterprise Browser installer (`.msi` for Windows or `.dmg` for macOS) on the development host, perform the steps below as appropriate for manual installation.  -->
 
 <blockquote>
-  <p><strong>Skip to Step 4 if the EB runtime has already been installed on the target device</strong> and the need is ONLY to deploy a new or updated app and its settings file(s).  </p>
+  <p><i class="fa fa-check-circle" style="color:#27AE60;"></i> The Enterprise Browser runtime, app UI and config files(s) also can be mass-deployed using Zebra <a href="/stagenow">StageNow</a> or a compatible EMM system. <a href="#massdeployment">See the Mass Deployment section</a>. </p>
 </blockquote>
 
-<p><strong>1. Uninstall any prior version of Enterprise Browser</strong>, if present. </p>
+<h4 id="tomanuallypushanebapptoadevice" class="anchor"><a class="heading-anchor" href="#tomanuallypushanebapptoadevice"><span></span></a>To manually push an EB app to a device:</h4>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>To deploy ONLY UI screens and/or EB settings files</strong> (<code>.html</code> and/or <code>Config.XML</code>, and NOT the EB <code>.apk</code> itself), <strong>skip to Step 5</strong>. </p>
+
+<p><strong>1. Uninstall any prior version of Enterprise Browser from the device</strong> using the Android App Manager app. </p>
 
 <p><strong>2. Download and install Enterprise Browser</strong> from one of the sites below: </p>
 
 <ul>
-<li><strong><a href="https://play.google.com/store/apps/developer?id=Zebra+Technologies&amp;hl=en_US&amp;gl=US">Google Play</a></strong></li>
+<li><strong><a href="https://play.google.com/store/apps/details?id=com.zebra.mdna.enterprisebrowser&amp;hl=en_US&amp;gl=US">Google Play</a></strong></li>
 
 <li><strong><a href="https://www.zebra.com/us/en/support-downloads/software/developer-tools/enterprise-browser.html">Zebra Support Portal</a></strong></li>
 </ul>
@@ -662,9 +839,12 @@ on the development host computer. <i class="fa-solid fa-star-exclamation" style=
     adb install [apk path]
 </code></pre>
 
-<p>&nbsp;&nbsp;&nbsp; <strong>b. <em>~OR~</em> using a file browser on the device, locate double-tap the</strong> <code>.apk</code>.<br>This creates the <code>/enterprise/device/enterprisebrowser/</code> folder on the device and stores the Enterprise Browser executable there. </p>
+<p>&nbsp;&nbsp;&nbsp; <strong>b. <em>~OR~</em> using a file browser on the device, locate and double-tap the</strong> <code>.apk</code>.<br>
+&nbsp;&nbsp;&nbsp; Step 3 (a or b) creates the <code>/enterprise/device/enterprisebrowser/</code> folder on the device and stores the Enterprise Browser executable there. </p>
 
-<p><strong>4. Push the app's</strong> <code>.html</code> and  <code>Config.xml</code> <strong>files and optional config files (if any, see <a href="#overview">Overview</a>) to</strong>:<br></p>
+<p><strong>4. Launch the EB app</strong>. This step is required to ensure that EB directories are created and populated with the necessary config and startup files. </p>
+
+<p><strong>5. Push the app's UI pages</strong> (an <code>.html</code> file) <strong>and the</strong> <code>Config.xml</code> <strong>file</strong> (with app settings) <strong>plus any <a href="#optionalconfigfiles">optional config files</a> to</strong>:<br></p>
 
 <ul>
 <li><code>/enterprise/device/enterprisebrowser/</code></li>
@@ -672,12 +852,12 @@ on the development host computer. <i class="fa-solid fa-star-exclamation" style=
 
 <p><i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> Directory names are case sensitive.</p>
 
-<p><strong>5. Relaunch EB</strong> to activate settings. </p>
+<p><strong>6. Relaunch EB</strong> to activate settings. </p>
 
-<p><strong>6. <a href="../licensing">Apply device license</a></strong> if necessary.<br>
+<p><strong>7. <a href="../licensing">Apply device license</a></strong> if necessary.<br>
 <i class="fa fa-exclamation-triangle" aria-hidden="true" style="color:#FFA500;"></i> Licenses applied to previous EB versions (and not removed) are automatically reapplied when EB is reinstalled.</p>
 
-<h4 id="theebappisreadytouse" class="anchor"><a class="heading-anchor" href="#theebappisreadytouse"><span></span></a>The EB app is ready to use.</h4>
+<h4 id="iclassfafacheckcirclestylecolor27ae60itheebappisreadytouse" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60itheebappisreadytouse"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> The EB app is ready to use.</h4>
 
 <!-- &nbsp;&nbsp;&nbsp;• Checks the root directory and copies `Config.xml` and `keycodemapping.xml` files (if present) to the new directory, overwriting existing file(s), if any<br>
 &nbsp;&nbsp;&nbsp;• Copies those same config file(s) to `/enterprise/device/enterprisebrowser/backup/` and deletes the originals<br>
@@ -699,38 +879,52 @@ on the development host computer. <i class="fa-solid fa-star-exclamation" style=
 <h4 id="generalizedemmprocess" class="anchor"><a class="heading-anchor" href="#generalizedemmprocess"><span></span></a>Generalized EMM Process</h4>
 
 <ol>
-<li>Navigate to app policies or resources section </li>
+<li>Navigate to app policies or resources section.</li>
 
-<li>Create a new Policy or add an app</li>
+<li>Create a new Policy or add an app.</li>
 
-<li>Select platform as Android or Android Enterprise</li>
+<li>Select platform as Android or Android Enterprise.</li>
 
-<li>If deploying from Google Play, create an app Policy for "Managed Google Play" </li>
+<li>If deploying from Google Play, create an app Policy for "Managed Google Play." </li>
 
-<li>When prompted, search for "Enterprise Browser"</li>
+<li>When prompted, search for "Enterprise Browser."</li>
 
-<li>Select Enterprise Browser as the app to deploy</li>
+<li>Select Enterprise Browser as the app to deploy.</li>
 
-<li>Select additional app options as desired for Policy </li>
+<li>Select additional app options as desired for Policy. </li>
 
-<li>Save and assign the Policy</li>
+<li>Save and assign the Policy.</li>
 </ol>
 
 <hr>
 
 <h2 id="connections" class="anchor"><a class="heading-anchor" href="#connections"><span></span></a>Connections</h2>
 
-<h3 id="androiddevices" class="anchor"><a class="heading-anchor" href="#androiddevices"><span></span></a>Android devices</h3>
+<h3 id="targetingandroiddevices" class="anchor"><a class="heading-anchor" href="#targetingandroiddevices"><span></span></a>Targeting Android Devices</h3>
 
-<p>Requirements for using the Enterprise Browser Installer on a Windows system to target an Android device:</p>
+<p><strong>System requirements for targeting Android devices</strong>:</p>
+
+<ul>
+<li><strong>For Windows</strong>:
+
 
 <ul>
 <li>USB drivers for the specific hardware device being targeted</li>
 
 <li>The Android ADT bundle to make devices visible and to push files (includes ADB) </li>
 
-<li>A path to <code>adb.exe</code> in the host system's environment variable</li>
+<li>A path to <code>adb.exe</code> in the host system's environment variable</li></ul>
+</li>
+
+<li><strong>For macOS</strong>: 
+
+
+<ul>
+<li>Download and install the <a href="https://www.android.com/filetransfer/">Android File Transfer</a> utility</li></ul>
+</li>
 </ul>
+
+<h3 id="configurewindows" class="anchor"><a class="heading-anchor" href="#configurewindows"><span></span></a>Configure Windows</h3>
 
 <h4 id="step1getusbdrivers" class="anchor"><a class="heading-anchor" href="#step1getusbdrivers"><span></span></a>STEP 1: Get USB drivers</h4>
 
@@ -797,13 +991,20 @@ $ adb devices
 <p><img alt="" style="height:150px" src="../../images/getting-started/setup/adb_devices_command.png">
 <br></p>
 
-<p>The system is now ready to deploy Enterprise Browser apps to an Android device.</p>
+<h4 id="iclassfafacheckcirclestylecolor27ae60ithesystemisnowreadytodeployebappstodevices" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60ithesystemisnowreadytodeployebappstodevices"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> The system is now ready to deploy EB apps to devices.</h4>
 
 <hr>
 
 <h2 id="launchenterprisebrowser" class="anchor"><a class="heading-anchor" href="#launchenterprisebrowser"><span></span></a>Launch Enterprise Browser</h2>
 
 <p>After installation and first launch, an Enterprise Browser app icon will appear <strong>in the all-apps section or "App Drawer" of Android devices</strong>. Versions prior to Enterprise Browser 1.5 launch with default runtime settings as defined in the <code>Config.xml</code> file on the device. Enterprise Browser 1.5 and later can be launched with a pre-configured <code>Config.xml</code> file and optionally a pre-configured <code>keycodemapping.xml</code> file. See the <a href="../configreference">Config.xml Reference</a> for information about configuring the <code>Config.xml</code> file.  </p>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>NOTE</strong>: After first launch, the <code>Config.xml</code> file is moved from:<br>
+   <code>/enterprise/device/enterprisebrowser</code> folder on the device<br>
+  &nbsp;&nbsp;&nbsp;<strong>~TO~</strong><br>
+  <code>/enterprise/device/enterprisebrowser/backup</code> on the device.<br></p>
+</blockquote>
 
 <p>With default settings, the startup screen appears similar to the image below: </p>
 
@@ -879,7 +1080,7 @@ $ adb devices
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
                     </div>
                      <!--
                      <div class="col-sm-2">

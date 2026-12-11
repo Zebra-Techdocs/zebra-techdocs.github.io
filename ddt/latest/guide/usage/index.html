@@ -29,7 +29,17 @@
     <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
      -->
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -54,7 +64,7 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             Device Diagnostic Tool
-                                            2.7
+                                            3.1
                         </p>
 
                     </ul>
@@ -65,32 +75,37 @@
 
 
                         <li>
-                            <a href="/ddt/2-7/guide/about">
+                            <a href="/ddt/3-1/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/ddt/2-7/guide/usage">
+                            <a href="/ddt/3-1/guide/usage">
                                     Using Device Diagnostic Tool
                             </a>
                         </li>
                         <li>
-                            <a href="/ddt/2-7/guide/configuration">
+                            <a href="/ddt/3-1/guide/configuration">
                                     Configuration
                             </a>
                         </li>
                         <li>
-                            <a href="/ddt/2-7/guide/criteria">
+                            <a href="/ddt/3-1/guide/criteria">
                                     Test Criteria
                             </a>
                         </li>
                         <li>
-                            <a href="/ddt/2-7/guide/managed-config">
+                            <a href="/ddt/3-1/guide/managed-config">
                                     Managed Config
                             </a>
                         </li>
                         <li>
-                            <a href="/ddt/2-7/search">
+                            <a href="https://supportcommunity.zebra.com/s/global-search/device%20diagnostic%20tool?language=en_US">
+                                    <i class="fa fa-graduation-cap"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ddt/3-1/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -220,7 +235,7 @@
                                     <h1 id="using-device-diagnostic-tool" class="anchor"><a class="heading-anchor" href="#using-device-diagnostic-tool"><span></span></a>Using Device Diagnostic Tool</h1>
                                     <p>
                                             Device Diagnostic Tool
-                                            2.7
+                                            3.1
                                     </p>
                                 </div>
                             </section>                    
@@ -235,7 +250,7 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p>Device Diagnostic Tool supports two modes of operation:</p>
+<p>Device Diagnostic Tool (DDT) supports two modes of operation:</p>
 
 <ol>
 <li><strong>Admin mode -</strong> The administrator can access app settings, modify test configurations and run each individual test. This is the default mode.</li>
@@ -244,6 +259,8 @@
 <br></li>
 </ol>
 
+<hr>
+
 <h2 id="launchtheapp" class="anchor"><a class="heading-anchor" href="#launchtheapp"><span></span></a>Launch the App</h2>
 
 <p>Run Device Diagnostic Tool using one of the following methods:</p>
@@ -251,11 +268,13 @@
 <ol>
 <li><strong>Manually using the User Interface</strong> - The user launches Device Diagnostic Tool and runs the tests manually. See <a href="#userinterface">User Interface</a> section below.</li>
 
-<li><strong>Remotely with an EMM (Enterprise Mobility Management) system</strong> - Launch Device Diagnostic Tool in the background and generate a log using command: <br><code>adb shell am broadcast -n "com.symbol.selfdiagnostics/com.symbol.selfdiagnostics.SESReceiver"</code>
+<li><strong>Remotely with an EMM (Enterprise Mobility Management) system</strong> - Launch Device Diagnostic Tool in the background and generate a log using command: <br><code>adb shell am broadcast -n "com.zebra.mdna.selfdiagnostics/com.symbol.selfdiagnostics.SESReceiver"</code>
 <br></li>
 </ol>
 
 <p>Only one of the methods should be used to run Device Diagnostic Tool, otherwise unexpected behavior can occur.</p>
+
+<hr>
 
 <h2 id="devicetests" class="anchor"><a class="heading-anchor" href="#devicetests"><span></span></a>Device Tests</h2>
 
@@ -316,7 +335,7 @@ Alternatively, in admin mode individual tests can be performed by tapping on the
 <br></li>
 </ul>
 
-<p><b>Note:</b> If hard key buttons are remapped, the Button test does not work as expected.</p>
+<p><b>If physical key buttons are remapped on the device,</b> the `button_config.xml` file must be updated with the appropriate key value and the file must be deployed to the device. See <a href="../configuration/#buttonconfigurationfile">Button Configuration File</a> for instructions.</p>
 
 <p><br></p>
 
@@ -351,7 +370,7 @@ Alternatively, in admin mode individual tests can be performed by tapping on the
 <ul>
 <li><p><strong>MAC Address –</strong> <em>valid</em> or <em>invalid</em></p></li>
 
-<li><p><strong>Network Test –</strong> displays <em>connected</em> or <em>not connected</em>. Failure occurs if the WiFi is not connected to any network. The state of the radio is preserved prior to this test. If test is successful, the following values are displayed:</p>
+<li><p><strong>Network Test –</strong> displays <em>connected</em> or <em>not connected</em>. Tests for connectivity through WiFi based on a ping request. Failure occurs if the WiFi is not connected to any network. The state of the radio is preserved prior to this test. If this test is successful, the following values are displayed:</p>
 
 <ul>
 <li><strong>strength –</strong> displays signal strength</li>
@@ -385,7 +404,7 @@ Alternatively, in admin mode individual tests can be performed by tapping on the
 <ul>
 <li><strong>Good –</strong> the battery is in a healthy state</li>
 
-<li><strong>Need to replace battery –</strong> the charge cycle count (for <a href="https://www.zebra.com/us/en/products/accessories/powerprecision-battery-solutions.html">PowerPrecision batteries</a>) or the setting retrieved from the internal Zebra framework (for <a href="https://www.zebra.com/us/en/products/accessories/powerprecision-battery-solutions.html">PowerPrecision+ batteries</a>) has reached the <a href="../configuration/#configuretests">Battery Threshold</a> value, indicating that the battery should be replaced with a new one soon.</li>
+<li><strong>Need to replace battery –</strong> the charge cycle count (for <a href="https://www.zebra.com/us/en/products/accessories/powerprecision-battery-solutions.html">PowerPrecision batteries</a>) or the setting retrieved from the internal Zebra framework (for <a href="https://www.zebra.com/us/en/products/accessories/powerprecision-battery-solutions.html">PowerPrecision+ batteries</a>) has reached the <a href="../configuration/#testconfiguration">Battery Threshold</a> value, indicating that the battery should be replaced with a new one soon.</li>
 
 <li><strong>Unknown –</strong> indicates a problem retrieving the battery health information</li></ul>
 </li>
@@ -490,7 +509,99 @@ Alternatively, in admin mode individual tests can be performed by tapping on the
 <li><strong>Free Space -</strong> amount of free space on SD card in GB or <em>not available</em></li>
 </ul>
 
-<p><br><br></p>
+<p><br></p>
+
+<h3 id="usbtest" class="anchor"><a class="heading-anchor" href="#usbtest"><span></span></a>USB Test</h3>
+
+<p>Checks the functionality of the USB port on the device. Results:</p>
+
+<ul>
+<li><strong>USB Host Connected –</strong> displays one of the following:
+
+
+<ul>
+<li><strong>Connected -</strong> device USB port is connected to a host with a cable</li>
+
+<li><strong>Not Connected –</strong> device USB port is not connected to a host</li></ul>
+</li>
+
+<li><strong>USB Accessory –</strong> displays one of the following:
+
+
+<ul>
+<li><strong>Connected -</strong> device USB port is connected to an accessory (e.g. headset, SD card reader, etc.)</li>
+
+<li><strong>Not Connected –</strong> device USB port is not connected to an accessory</li></ul>
+</li>
+
+<li><strong>USB Modes –</strong> displays one of the following:
+
+
+<ul>
+<li><strong>Charging -</strong> device is charging</li>
+
+<li><strong>PTP –</strong> Picture Transfer Protocol; transfers images from the connected host</li>
+
+<li><strong>File Transfer –</strong> transfers files from the connected host</li>
+
+<li><strong>MIDI –</strong> Musical Instrument Digital Interface; transfers music media from the connected host</li>
+
+<li><strong>No Modes -</strong> none of the modes</li></ul>
+</li>
+</ul>
+
+<p><br></p>
+
+<h3 id="networktest" class="anchor"><a class="heading-anchor" href="#networktest"><span></span></a>Network Test</h3>
+
+<p>Checks whether the device can connect to a WLAN or WAN network based on URL specified. Results:</p>
+
+<ul>
+<li><strong>General connectivity -</strong> displays one of the following:
+
+
+<ul>
+<li><strong>Connected</strong></li>
+
+<li><strong>Not Connected</strong></li></ul>
+</li>
+</ul>
+
+<p><br></p>
+
+<h3 id="keyboardtest" class="anchor"><a class="heading-anchor" href="#keyboardtest"><span></span></a>Keyboard Test</h3>
+
+<p>Validates physical key functionality. Results:</p>
+
+<ul>
+<li><strong>Keyboard Test -</strong> displays the keycode value when a physical key or button is pressed. The user taps "Pass" or "Fail" after validating whether the key or button is functioning properly. The user may press as many keys or buttons as needed within the timeout period. If the user navigates away from DDT and then navigates back, the timeout period is reset. If there is no user interaction, this test automatically fails. <strong><em>Only Android 11 or higher is supported.</em></strong></li>
+</ul>
+
+<p><strong>Important Notes on Behavior:</strong></p>
+
+<ul>
+<li><strong>Back button -</strong> Unlike other tests in DDT, pressing the back button does <em>not</em> cancel the test execution. Instead, it captures the keycode for the back button. The user can tap "Pass" or "Fail" to proceed.</li>
+
+<li><strong>Brightness button -</strong> When the physical brightness button is pressed on the device, the corresponding keycode is captured and the brightness UI control is displayed over DDT. When DDT is back in the foreground, the timeout period is reset. The user can tap "Pass" or "Fail" to proceed.</li>
+
+<li><strong>Key remapping -</strong> Only keycode values are captured for remapped keys. If the key is remapped to an action or behavior (e.g. send trigger, launch app, send intent, etc.), this is not captured.</li>
+</ul>
+
+<p><br></p>
+
+<h3 id="cameratest" class="anchor"><a class="heading-anchor" href="#cameratest"><span></span></a>Camera Test</h3>
+
+<p>Validates functionality of the rear device camera. Results:</p>
+
+<ul>
+<li><strong>Camera Test -</strong> A user is required to take a picture within a specified time frame and determine its quality based on the preview. The test is considered successful if the quality is acceptable. If the user finds the quality unacceptable or the test times out, it is considered a failure.</li>
+</ul>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Note:</strong> Camera Test is <em>not</em> supported in portrait mode on ET40 and ET45 devices.</p>
+
+<p><br></p>
+
+<hr>
 
 <h2 id="uploadlogs" class="anchor"><a class="heading-anchor" href="#uploadlogs"><span></span></a>Upload Logs</h2>
 
@@ -524,6 +635,8 @@ Alternatively, in admin mode individual tests can be performed by tapping on the
 <li><strong>Serial number -</strong> applies to Android Oreo and earlier devices</li></ul>
 </li>
 </ul>
+
+<hr>
 
 <h2 id="schedulejobs" class="anchor"><a class="heading-anchor" href="#schedulejobs"><span></span></a>Schedule Jobs</h2>
 
@@ -610,7 +723,7 @@ Alternatively, in admin mode individual tests can be performed by tapping on the
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2024 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <div class="col-sm-2">
                         <!--

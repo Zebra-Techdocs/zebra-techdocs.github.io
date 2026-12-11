@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="basic-scanning-with-barcode-api" class="anchor"><a class="heading-anchor" href="#basic-scanning-with-barcode-api"><span></span></a>Basic Scanning with Barcode API</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -268,51 +269,51 @@
     <a href="/datawedge" class="btn btn-danger">Learn About DataWedge</a>  <p></p> </div>
 
 <blockquote>
-  <p><strong><code>IMPORTANT:</code></strong> Support for SimulScan features has been removed from EMDK for Android 8.0 (and later) for devices running Android 10 (and later). </p>
+  <p><strong><code>IMPORTANT:</code></strong> Support for SimulScan features has been removed from EMDK for Android 8.0 (and later) for devices running Android 10 (and later).</p>
 </blockquote>
 
 <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p>This guide provides a walk-through of the steps for creating an application that uses <a href="../../api">Barcode/Scanning APIs</a> to perform Scanning operations on a Zebra Android device without using Profile Wizard. The API uses <a href="../../guide/barcode_scanning_guide/">Barcode Manager</a>, which is the primary object for accessing barcode scanning features. </p>
+<p>This guide provides a walk-through of the steps for creating an application that uses <a href="../../api">Barcode/Scanning APIs</a> to perform Scanning operations on a Zebra Android device without using Profile Wizard. The API uses <a href="../../guide/barcode_scanning_guide/">Barcode Manager</a>, which is the primary object for accessing barcode scanning features.</p>
 
 <blockquote>
-  <p>Note: <strong>The demo app in this guide is intended for tutorial purposes only</strong> and should not be used in production environments. </p>
+  <p>Note: <strong>The demo app in this guide is intended for tutorial purposes only</strong> and should not be used in production environments.</p>
 </blockquote>
 
 <hr>
 
 <h3 id="createtheproject" class="anchor"><a class="heading-anchor" href="#createtheproject"><span></span></a>Create The Project</h3>
 
-<p>Start by creating a new project in Android Studio. Call it <code>BasicScanningTutorial</code> to match later references in this guide. For help, see the <a href="../../tutorial/tutCreateProjectAndroidStudio">Android Studio tutorial</a>. </p>
+<p>Start by creating a new project in Android Studio. Call it <code>BasicScanningTutorial</code> to match later references in this guide. For help, see the <a href="../../tutorial/tutCreateProjectAndroidStudio">Android Studio tutorial</a>.</p>
 
 <h3 id="enableandroidpermissions" class="anchor"><a class="heading-anchor" href="#enableandroidpermissions"><span></span></a>Enable Android Permissions</h3>
 
-<p>Modify the application's <code>Manifest.xml</code> file to use the EMDK library and to set permissions for EMDK to scan the barcodes. </p>
+<p>Modify the application's <code>Manifest.xml</code> file to use the EMDK library and to set permissions for EMDK to scan the barcodes.</p>
 
 <ol>
-<li><p>Enable permissions for <code>com.symbol.emdk.permission.EMDK</code>:  </p>
+<li><p>Enable permissions for <code>com.symbol.emdk.permission.EMDK</code>:</p>
 
 <pre class="prettyprint"><code>    
 &lt;manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.symbol.basicscansample1"&gt;
-    &lt;uses-permission android:name="com.symbol.emdk.permission.EMDK" /&gt;    
+    &lt;uses-permission android:name="com.symbol.emdk.permission.EMDK" /&gt;
     &lt;application&gt;
-    ...    
+    ...
     &lt;/application&gt;
 &lt;/manifest&gt;
 </code></pre></li>
 
-<li><p>Enable the EMDK library in the application node:  </p>
+<li><p>Enable the EMDK library in the application node:</p>
 
 <pre class="prettyprint"><code>
 &lt;application&gt;
-    &lt;uses-library android:name="com.symbol.emdk"/&gt;    
+    &lt;uses-library android:name="com.symbol.emdk"/&gt;
     &lt;activity&gt;
-    ...    
+    ...
     &lt;/activity&gt;
 &lt;/application&gt;
 </code></pre></li>
 
-<li><p>Add references to the libraries:  </p>
+<li><p>Add references to the libraries:</p>
 
 <pre class="prettyprint"><code>
 import com.symbol.emdk.EMDKManager;
@@ -408,7 +409,7 @@ tools:context=".MainActivity" &gt;
 &lt;/RelativeLayout&gt;
 </code></pre></li>
 
-<li><p>In the <code>onCreate()</code> method, take the reference of UI elements that are declared in <code>res/layout/activity_main.xml</code> to use them in the <a href="http://developer.android.com/reference/android/app/Activity.html">Activity</a>. Then call <code>getEMDKManager</code> to initialize EMDK and confirm that it's ready. </p>
+<li><p>In the <code>onCreate()</code> method, take the reference of UI elements that are declared in <code>res/layout/activity_main.xml</code> to use them in the <a href="http://developer.android.com/reference/android/app/Activity.html">Activity</a>. Then call <code>getEMDKManager</code> to initialize EMDK and confirm that it's ready.</p>
 
 <pre class="prettyprint"><code>
 // References to UI elements
@@ -423,12 +424,12 @@ EMDKResults results = EMDKManager.getEMDKManager(getApplicationContext(), this);
 if (results.statusCode!=   EMDKResults.STATUS_CODE.SUCCESS) {
     updateStatus("EMDKManager object request failed!");
     return;
-    } else {    
+    } else {
         updateStatus("EMDKManager object initialization is   in   progress.......");
     }
 </code></pre></li>
 
-<li><p>Write a method <code>initBarcodeManager()</code> to initialize the Barcode Manager object. </p>
+<li><p>Write a method <code>initBarcodeManager()</code> to initialize the Barcode Manager object.</p>
 
 <pre class="prettyprint"><code>
 private void initBarcodeManager() {
@@ -437,12 +438,12 @@ private void initBarcodeManager() {
     // Add external scanner connection listener.
     if (barcodeManager == null) {
             Toast.makeText(this, "Barcode scanning is not supported.", Toast.LENGTH_LONG).show();
-                        finish(); 
+                        finish();
                     }
                 }
 </code></pre></li>
 
-<li><p>Write a method <code>initializeScanner()</code> to initialize and enable the scanner and its listeners by using the Barcode Manager object. The <code>enable()</code> method enables the scanner hardware. This method does not turn on the laser to start scanning, but makes the scanner available to the application. If the same scanner is enabled by another application, calling the <code>enable()</code> method results in a <code>ScannerException</code>. </p>
+<li><p>Write a method <code>initializeScanner()</code> to initialize and enable the scanner and its listeners by using the Barcode Manager object. The <code>enable()</code> method enables the scanner hardware. This method does not turn on the laser to start scanning, but makes the scanner available to the application. If the same scanner is enabled by another application, calling the <code>enable()</code> method results in a <code>ScannerException</code>.</p>
 
 <pre class="prettyprint"><code>
 private void initScanner() {
@@ -456,24 +457,24 @@ private void initScanner() {
 <pre><code>    // Implement the StatusListener interface and pass the pointer of this object to get the status callbacks.
     scanner.addStatusListener(this);
 
-    // Hard trigger. When this mode is set, the user has to manually            
-    // press the trigger on the device after issuing the read call.            
+    // Hard trigger. When this mode is set, the user has to manually
+    // press the trigger on the device after issuing the read call.
     // NOTE: For devices without a hard trigger, use TriggerType.SOFT_ALWAYS.
     scanner.triggerType =  TriggerType.HARD;
 
     try{
-    // Enable the scanner                
-    // NOTE: After calling enable(), wait for IDLE status before calling other scanner APIs 
+    // Enable the scanner
+    // NOTE: After calling enable(), wait for IDLE status before calling other scanner APIs
     // such as setConfig() or read().
     scanner.enable();
 
-    } catch (ScannerException e) { 
+    } catch (ScannerException e) {
         updateStatus(e.getMessage());
         deInitScanner();
     }
 } else {
         updateStatus("Failed to   initialize the scanner device.");
-    }    
+    }
 }
 </code></pre>
 
@@ -491,7 +492,7 @@ private void deInitScanner() {
     } catch (Exception e)   {
         updateStatus(e.getMessage());
     }
-    scanner = null;    
+    scanner = null;
     }
 }
 </code></pre></li>
@@ -502,7 +503,7 @@ private void deInitScanner() {
 // Get a reference to EMDKManager
 this.emdkManager =  emdkManager;
 
-// Get a  reference to the BarcodeManager feature object 
+// Get a  reference to the BarcodeManager feature object
 initBarcodeManager();
 
 // Initialize the scanner
@@ -512,11 +513,11 @@ initScanner();
 <li><p>When a barcode is scanned, its data is received in the <code>onData</code> method callback. This step gets that data, processes it in the desired format and populates the <a href="http://developer.android.com/reference/android/widget/EditText.html">EditText</a> UI element. <code>IMPORTANT:</code> Any extensive processing on received data should be done in a background thread to avoid blocking the UI thread.</p>
 
 <pre class="prettyprint"><code>
-// The ScanDataCollection object gives scanning result and the collection of ScanData. Check the data and its status. 
+// The ScanDataCollection object gives scanning result and the collection of ScanData. Check the data and its status.
 String dataStr = "";
 if ((scanDataCollection != null) &amp;&amp;   (scanDataCollection.getResult() == ScannerResults.SUCCESS)) {
     ArrayList&lt;ScanData&gt; scanData =  scanDataCollection.getScanData();
-    // Iterate through scanned data and prepare the data. 
+    // Iterate through scanned data and prepare the data.
     for (ScanData data :  scanData) {
         // Get the scanned data
         String barcodeData =  data.getData();
@@ -564,10 +565,10 @@ String statusStr = "";
     // Change scanner configuration. This should be done while the scanner is in IDLE state.
     setConfig();
     try {
-        // Starts an asynchronous Scan. The method will NOT turn ON the scanner beam, 
+        // Starts an asynchronous Scan. The method will NOT turn ON the scanner beam,
         //but puts it in a  state in which the scanner can be turned on automatically or by pressing a hardware trigger.
     scanner.read();
-} 
+}
     catch (ScannerException e)   {
     updateStatus(e.getMessage());
 }
@@ -628,7 +629,7 @@ updateStatus(statusStr);
 }
 </code></pre></li>
 
-<li><p>Override the <code>onDestroy()</code> method to release <code>EMDKManager</code> resources:  </p>
+<li><p>Override the <code>onDestroy()</code> method to release <code>EMDKManager</code> resources:</p>
 
 <pre class="prettyprint"><code>    
     @Override
@@ -642,7 +643,7 @@ updateStatus(statusStr);
 }
 </code></pre></li>
 
-<li><p>Lastly, clean up the objects created by EMDK manager in <code>onClosed</code> method in case EMDK closed unexpectedly. Restarting the app also might resolve such issues. </p>
+<li><p>Lastly, clean up the objects created by EMDK manager in <code>onClosed</code> method in case EMDK closed unexpectedly. Restarting the app also might resolve such issues.</p>
 
 <pre class="prettyprint"><code>
 @Override
@@ -661,7 +662,7 @@ updateStatus("EMDK closed unexpectedly! Please close and restart the application
 
 <hr>
 
-<!-- 
+<!--
 <img alt="image" style="height:400px" src=""/><br>
  -->
 
@@ -675,7 +676,7 @@ updateStatus("EMDK closed unexpectedly! Please close and restart the application
 <p><img alt="image" style="height:300px" src="../../images/BasicScanningTutorialImages/home_screen.png"><br>
 <em>Click to enlarge; ESC to exit</em>.</p></li>
 
-<li><p>Pressing the scan trigger executes the status listener code. The status changes to "Scanning..." as displayed in the Status <a href="http://developer.android.com/reference/android/widget/TextView.html">TextView</a>:  </p>
+<li><p>Pressing the scan trigger executes the status listener code. The status changes to "Scanning..." as displayed in the Status <a href="http://developer.android.com/reference/android/widget/TextView.html">TextView</a>:</p>
 
 <p><img alt="image" style="height:300px" src="../../images/BasicScanningTutorialImages/status_scanning.png"><br>
 <em>Click to enlarge; ESC to exit</em>.</p></li>
@@ -686,7 +687,7 @@ updateStatus("EMDK closed unexpectedly! Please close and restart the application
 <em>Click to enlarge; ESC to exit</em>.</p></li>
 </ol>
 
-<p>This is how <a href="/emdk-for-android/6-10/api">Barcode/Scanning APIs</a> can be used to perform Basic Scanning operations on Zebra devices without using the Profile Wizard. </p>
+<p>This is how <a href="/emdk-for-android/6-10/api">Barcode/Scanning APIs</a> can be used to perform Basic Scanning operations on Zebra devices without using the Profile Wizard.</p>
 
 <hr>
 
@@ -695,13 +696,13 @@ updateStatus("EMDK closed unexpectedly! Please close and restart the application
 <h3 id="editthemanifest" class="anchor"><a class="heading-anchor" href="#editthemanifest"><span></span></a>Edit the manifest</h3>
 
 <ol>
-<li><p>Be sure to make the following required changes in the application's AndroidManifest.xml:  </p>
+<li><p>Be sure to make the following required changes in the application's AndroidManifest.xml:</p>
 
 <blockquote>
   <p>Note:</p>
   
   <ul>
-  <li>Include the permission for EMDK:  </li></ul>
+  <li>Include the permission for EMDK:</li></ul>
 </blockquote>
 
 <pre class="prettyprint"><code>
@@ -712,7 +713,7 @@ updateStatus("EMDK closed unexpectedly! Please close and restart the application
   <p>Note:</p>
   
   <ul>
-  <li>Use the EMDK library:  </li></ul>
+  <li>Use the EMDK library:</li></ul>
 </blockquote>
 
 <pre class="prettyprint"><code>
@@ -724,9 +725,9 @@ updateStatus("EMDK closed unexpectedly! Please close and restart the application
 
 <h3 id="editthebuildgradle" class="anchor"><a class="heading-anchor" href="#editthebuildgradle"><span></span></a>Edit the build.gradle</h3>
 
-<p>Make the following required changes in the application's build.gradle file: </p>
+<p>Make the following required changes in the application's build.gradle file:</p>
 
-<pre class="prettyprint"><code>&gt;Note: 
+<pre class="prettyprint"><code>&gt;Note:
 &gt;* Include the dependency for EMDK:
 
         
@@ -814,7 +815,7 @@ task clean(type: Delete) {
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -832,6 +833,15 @@ task clean(type: Delete) {
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

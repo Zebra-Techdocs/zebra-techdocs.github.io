@@ -1680,16 +1680,16 @@ It might be necessary to also tap "txt" to specify the extension type.  </p>
 
 <h3 id="loggingdisabled" class="anchor"><a class="heading-anchor" href="#loggingdisabled"><span></span></a>Logging Disabled</h3>
 
-<p>Controls logging of EHS activities, failures and security events. These include failed attempts to enter Admin Mode, switches of the operating mode and all EHS errors. Enabled by default. Logs are stored in the <code>/enterprise/usr/enterprisehomescreen.log</code> file as plain text file that can be retrieved with ADB or an MDM and viewed with any text editor. </p>
+<p>Controls logging of EHS activities, failures and security events. These include failed attempts to enter Admin Mode, switches of the operating mode and all EHS errors. <strong>Logging is enabled by default</strong>. Logs are stored as <code>/enterprise/usr/enterprisehomescreen.log</code>, a plain text file in the enterprise directory that can be retrieved with ADB or an EMM, and viewed with any text editor. </p>
 
 <p><img alt="" style="height:450px" src="2-7_logging_disabled.png"></p>
 
 <p><b>Possible values</b>:</p>
 
 <ul>
-<li>1 </li>
+<li>1 - Enabled </li>
 
-<li><b>0 (logging is enabled by default)</b></li>
+<li><b>0 - Disabled (default, logging is performed)</b> </li>
 </ul>
 
 <h4 id="example-26" class="anchor"><a class="heading-anchor" href="#example-26"><span></span></a>Example</h4>
@@ -2080,6 +2080,8 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 
 <p>Controls the time (in seconds) that a device remains in Admin Mode without activity. Add this tag to the &lt;Preferences&gt; section of the config file to specify the timeout period. The default period is 60 seconds, which is used if this tag is missing or left unspecified. Minimum period is 15 seconds (lower values are ignored); zero or negative value disables timeout. The timeout counter runs only when EHS is in foreground, and resets when EHS returns to the foreground. <strong>Note</strong>: Use of the Android Search app has no effect on the timeout counter.</p>
 
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>IMPORTANT: Admin Inactivity Timeout value should be the same or less than the <a href="/mx/displaymgr/#set-screen-timeout-interval">Screen Timeout Interval</a> setting on the device</strong>.</p>
+
 <p><img alt="" style="height:350px" src="admin_timeout.png"></p>
 
 <p><b>Possible values</b>:</p>
@@ -2091,11 +2093,13 @@ action="com.sample.androidserviceexample.MyService.downloadfile"/&gt;
 <h5 id="notes-12" class="anchor"><a class="heading-anchor" href="#notes-12"><span></span></a>NOTES:</h5>
 
 <ul>
-<li>15 is the minimum value; lower values are ignored</li>
+<li><strong>Minimum value = 15</strong>; lower values are ignored</li>
 
-<li><b>60 seconds is the default if tag is left blank or is not present</b></li>
+<li><strong>Default = 60</strong>; used if tag is left blank or not present</li>
 
-<li>0 or negative value disables the timeout function</li>
+<li><strong>0 or negative value disables</strong> timeout function</li>
+
+<li><strong>Use of the Android Search app has no effect</strong> on timeout counter</li>
 </ul>
 
 <h4 id="example-33" class="anchor"><a class="heading-anchor" href="#example-33"><span></span></a>Example</h4>
@@ -2484,7 +2488,11 @@ Refer to the examples below to see this the context of the `enterprisehomescreen
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
+<<<<<<< HEAD
                         ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+=======
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2023 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                     </div>
     <!-- 10/17/18- remove navbar fixed class, social icons
                     <div class="col-sm-2">

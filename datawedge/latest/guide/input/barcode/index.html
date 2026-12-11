@@ -68,7 +68,11 @@
                         <li class="navbar-text pull-left"><strong><a href="/">TechDocs Home</a></strong></li>
                         <p class="navbar-text">
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                         </p>
 
                     </ul>
@@ -79,42 +83,74 @@
 
 
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/about">
+=======
+                            <a href="/datawedge/15-0/guide/about">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     About
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/gettingstarted">
+=======
+                            <a href="/datawedge/15-0/guide/gettingstarted">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Get Started
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/profiles">
+=======
+                            <a href="/datawedge/15-0/guide/profiles">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Profiles
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/programmers-guides">
+=======
+                            <a href="/datawedge/15-0/guide/programmers-guides">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Guides
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/matrix">
+=======
+                            <a href="/datawedge/15-0/guide/matrix">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Feature Matrix
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/api">
+=======
+                            <a href="/datawedge/15-0/guide/api">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     APIs
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/samples">
+=======
+                            <a href="/datawedge/15-0/guide/samples">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Samples
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/faq">
+=======
+                            <a href="/datawedge/15-0/guide/faq">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     FAQ
                             </a>
                         </li>
@@ -124,7 +160,11 @@
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/search">
+=======
+                            <a href="/datawedge/15-0/search">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -247,7 +287,11 @@
                                     <h1 id="barcode-input" class="anchor"><a class="heading-anchor" href="#barcode-input"><span></span></a>Barcode Input</h1>
                                     <p>
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     </p>
                                 </div>
                             </section>                    
@@ -328,10 +372,85 @@
 </ul>
 
 <p><strong>Generic scanner selection</strong> for <strong><a href="#bluetoothssiscanners">Zebra Bluetooth Scanner</a></strong> and <strong><a href="#usbssiscanners">Zebra USB Scanner</a>:</strong> Newly released Zebra Bluetooth or USB scanners are automatically supported (in SSI mode), but the specfic scanner model names may not be visible in the <strong>Scanner selection</strong> list yet. In this case, selecting either <strong>Zebra Bluetooth Scanner</strong> or <strong>Zebra USB Scanner</strong> can be used as a generic option to scan from each respective peripheral device. The availability of the scanner model name being listed relies on the operating system build (BSP) - see <a href="../../matrix">Feature Matrix</a> for version compatibility and the <a href="https://www.zebra.com/us/en/support-downloads.html">Zebra Support Portal</a> to download the latest build.</p>
+<<<<<<< HEAD
+
+<p><strong><a href="#usbssicradles">Zebra USB Cradles</a></strong> supports Bluetooth scanners paired/connected to its USB cradle, connected to a workstation cradle with an Android device inserted. This permits the Bluetooth scanner to scan data into the Android device inserted in the workstation cradle.</p>
+=======
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>NOTE: For select Zebra devices with Android 11 or higher, the scanner framework design from v36.8.10.0 onwards extends support to include <em>Zebra Bluetooth Scanner</em> option as the standard scanner selection for all Zebra Bluetooth handheld scanners (e.g. DS3678, LI3678, DS8178).</strong> As a result, consider the following:</p>
+
+<ul>
+<li>When Zebra Handheld Bluetooth is selected on a device and the DataWedge profile is imported into one of the select Zebra devices, the import fails. Instead, the setting must be manually configured on the select device through the DataWedge UI by choosing <strong>Zebra Bluetooth Scanner</strong> under <strong>Scanner Selection.</strong></li>
+
+<li>When an app uses a <a href="../../api">DataWedge intent API</a> that references a Bluetooth handheld-specific <a href="../../api/setconfig/#scanneridentifiers">scanner identifier</a> (e.g. <code>BLUETOOTH_DS3678</code>, <code>BLUETOOTH_DS2278</code>) on the select Zebra device, the identifier is no longer recognized. Instead, the app must be updated to use <code>BLUETOOTH_ZEBRA</code> as the identifier.</li>
+</ul>
+
+<p>Select Zebra Android devices affected by the scanner framework design change:</p>
+
+<ul>
+<li>ET40 / ET45</li>
+
+<li>ET60 / ET65</li>
+
+<li>TC15</li>
+
+<li>TC22 / TC27</li>
+
+<li>TC53 / TC58</li>
+
+<li>TC73 / TC78</li>
+
+<li>TN28</li>
+</ul>
 
 <p><strong><a href="#usbssicradles">Zebra USB Cradles</a></strong> supports Bluetooth scanners paired/connected to its USB cradle, connected to a workstation cradle with an Android device inserted. This permits the Bluetooth scanner to scan data into the Android device inserted in the workstation cradle.</p>
 
-<p><strong>Multiple scanner support</strong> provides the capability to use more than one scanner interchangeably in the same DataWedge profile without the need for manual configuration, such as when an internal scanner and an external Bluetooth scanner is required. Additionally, each scanner can be individually configured within the same profile. To add a scanner, in the <strong>Scanner Selection</strong> screen tap the top right menu and select <strong>Add new scanner.</strong> A list of available scanners is displayed.</p>
+<p><strong>Multiple Scanner Support</strong> enables the use of more than one scanner interchangeably within a single DataWedge profile, eliminating the need for manual reconfiguration (for example, when switching between an internal scanner and an external Bluetooth scanner). Additionally, each scanner can be configured individually within that shared profile. </p>
+
+<p>The system supports the simultaneous connection of any two different scanner types communicating over different software protocols, as categorized below (e.g., one Bluetooth scanner paired with one USB SSI scanner): </p>
+
+<ul>
+<li>Internal Scanners:
+
+
+<ul>
+<li>Built-in Imager</li>
+
+<li>Rear Camera</li></ul>
+</li>
+
+<li>Bluetooth Scanners:
+
+
+<ul>
+<li>Wireless models (e.g., RS6000, RS5100, DS3678, Zebra Bluetooth Scanner) – SSI Mode</li></ul>
+</li>
+
+<li>Pluggable USB Scanners:
+
+
+<ul>
+<li>Zebra USB Scanners – SSI Mode</li>
+
+<li>Zebra USB Scanners – SNAPI Mode</li>
+
+<li>Zebra USB Cradles – SSI Mode</li>
+
+<li>Zebra POS Scanners – IBM Tabletop Mode</li></ul>
+</li>
+
+<li>Pluggable Wired Scanners:
+
+
+<ul>
+<li>RS4000 – SSI Mode</li>
+
+<li>RS5000 – SSI Mode</li></ul>
+</li>
+</ul>
+
+<p>To add a scanner, in the <strong>Scanner Selection</strong> screen tap the top right menu and select <strong>Add new scanner.</strong> A list of available scanners is displayed.</p>
 
 <table>
  <tbody><tr>
@@ -378,6 +497,22 @@
 
 <p><strong>Note:</strong> Use of multiple scanners with multiple Android user accounts may result to unexpected behavior.</p>
 
+<p><strong>Unsupported Configurations:</strong> DataWedge does not support the simultaneous connection or use of two scanners of the same type that utilize the same software protocol (e.g., pairing an RS6000 and a Zebra Bluetooth Scanner). Specifically, the following parallel combinations are not supported:</p>
+
+<ul>
+<li>Two internal scanners (e.g., Imager + Rear Camera)</li>
+
+<li>Two Bluetooth scanners (e.g., RS5100 + DS3678)</li>
+
+<li>Two USB SSI scanners</li>
+
+<li>Two USB SNAPI scanners</li>
+
+<li>Two USB Cradles</li>
+
+<li>Two POS Scanners</li>
+</ul>
+
 <hr>
 
 <h3 id="bluetoothssiscanners" class="anchor"><a class="heading-anchor" href="#bluetoothssiscanners"><span></span></a>Bluetooth SSI Scanners</h3>
@@ -398,6 +533,8 @@
 <li><strong>RS5100</strong> Bluetooth Wearable Scanner</li>
 
 <li><strong>RS6000</strong> Ring Scanner</li>
+
+<li><strong>RS6100</strong> Bluetooth Wearable Scanner</li>
 </ul>
 
 <p>Bluetooth scanners are supported according to the following rules:</p>
@@ -432,6 +569,8 @@
 <li><strong>DS9308</strong> USB SSI Scanner</li>
 
 <li><strong>DS9908</strong> USB SSI Scanner</li>
+
+<li><strong>FS40</strong> USB Fixed Industrial Scanner (SSI Mode) - <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Requires custom firmware; please contact your Zebra account team.</li>
 
 <li><strong>LI3608</strong> Ultra-Rugged USB SSI Laser Scanner</li>
 
@@ -685,11 +824,11 @@ Note: When the hardware trigger is disabled, it cannot be used to trigger the sc
 <p><strong>Scanning Modes</strong> is used to select the mode to scan barcodes:</p>
 
 <ul>
-<li><strong>Single -</strong> normal mode to scan an individual barcode</li>
+<li><strong>Single -</strong> Normal mode to scan an individual barcode</li>
 
-<li><strong>UDI -</strong> scan Unique Device Identification (UDI) barcodes such as GS1, HIBCC and ICCBBA</li>
+<li><strong>UDI -</strong> Scan Unique Device Identification (UDI) barcodes such as GS1, HIBCC and ICCBBA. To successfully decode GS1 DataMatrix, ensure that GS1 DataMatrix is disabled in the <a href="#decoderselection">Decoders</a> section. This is required due to a limitation in the UDI architecture.</li>
 
-<li><strong>Disabled –</strong> when a scanning mode, such as MultiBarcode or Document Capture, is selected in the <strong>NG SimulScan Configuration</strong> screen, scanning mode in this section is automatically disabled, preventing any other selection.</li>
+<li><strong>Disabled –</strong> When a scanning mode, such as MultiBarcode or Document Capture, is selected in the <strong>NG SimulScan Configuration</strong> screen, scanning mode in this section is automatically disabled, preventing any other selection.</li>
 </ul>
 
 <p><strong>Scanning Modes</strong> exists within both <strong>Scanner Configuration</strong> and <strong>NG SimulScan Configuration</strong> sections. The availability of <strong>Scanning Modes</strong> options is interdependent on the option selected within each section:</p>
@@ -782,9 +921,15 @@ Note: When the hardware trigger is disabled, it cannot be used to trigger the sc
 <ul>
 <li><strong>Specific Barcodes, Fixed Field Presence -</strong> specific types of barcodes are present in each label or form. Use the template to define the unique criteria to capture the specific barcodes.</li>
 
+<<<<<<< HEAD
 <li><strong>Specific Barcodes, Variable Field Presence -</strong> specific barcodes can be uniquely defined, but their presence may vary from label to label. Use the template to define "mandatory" fields for required barcodes to be captured.</li>
 
 <li><strong>Auto Group Identification -</strong> applies when barcodes share a common pattern, allowing the decoded data to be automatically grouped when the pattern is detected.</li></ul>
+=======
+<li><strong>Specific Barcodes, Variable Field Presence -</strong> specific barcodes can be uniquely defined, but their presence may vary from label to label. Use the template to define if a field is "mandatory" - if not present, the decode does not take place.</li>
+
+<li><strong>Auto Group Identification -</strong> applies when barcodes share a common pattern (based on symbology, starting characters or data length), allowing the decoded data to be automatically grouped when the pattern is detected. The quantity of barcodes must be defined.</li></ul>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </li>
 </ul>
 
@@ -895,9 +1040,9 @@ Video on how to deploy a Document Capture/NextGen SimulScan template to a device
 
 <p>Document Capture with Anchor Barcode captures fields within a document as images, such as an address or signature, based on the barcode in the <a href="../../templatebuilder">NG SimulScan Template</a> that determines the position of the fields being captured. Applies to <a href="../../templatebuilder/#imagecapture">Image Capture</a> template type. Once properly configured, scan the anchor barcode to capture the specific area as image. Different fields in the document can be captured in separate images. This is useful in situations such as delivery operations, to capture the address and signature in delivery forms as separate images for proof of delivery. <br></p>
 
-<p>Video demonstration of document capture with anchor barcode:</p>
+<iframe width="400" height="250" src="https://www.youtube.com/embed/MnsS16CnbCY" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/MnsS16CnbCY" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe> 
+<p><em>Document capture with anchor barcode demonstration</em></p>
 
 <p><br></p>
 
@@ -927,9 +1072,9 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
   _Document Capture whole page templates_
   -->
 
-<p>Video demonstration of whole document capture:</p>
+<iframe width="400" height="250" src="https://www.youtube.com/embed/DI8pxsTJdtI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/DI8pxsTJdtI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe> 
+<p><em>Whole document capture demonstration</em></p>
 
 <p><br></p>
 
@@ -937,9 +1082,9 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 
 <p>Detect the presence of a handwritten signature when scanning a document with Document Capture. This feature is useful particularly for delivery or courier services to automatically check if a signature is missing, rather than manually performing the check. The <a href="../../templatebuilder">NG SimulScan Template</a> is required to designate the region on the form used to identify the location of the signature to detect its presence. Applies to <a href="../../templatebuilder/#imagecapture">Image Capture</a> template type. Signature presence detection is controlled through the Content Provider. See <a href="../../programmers-guides/content-provider/#parameters">Content Provider programmer's guide</a> for more information.<br></p>
 
-<p>Video demonstration of signature presence detection:</p>
+<iframe width="400" height="250" src="https://www.youtube.com/embed/4vS5Y2q9Vkg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/4vS5Y2q9Vkg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+<p><em>Signature presence detection demonstration</em></p>
 
 <p><br></p>
 
@@ -948,27 +1093,69 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 <p>Read Specific Barcode decodes a particular barcode among a multitude of barcodes based on unique criteria defined in <a href="../../templatebuilder">NG SimulScan Template</a>. Applies to <a href="../../templatebuilder/#multibarcode">MultiBarcode</a> (as part of Document Capture) template type. The criteria to capture the barcode is defined in the NextGen SimulScan Template. See <a href="../../templatebuilder">Template Builder</a> for more information and instructions on how to create the template. The criteria to read specific barcodes is based on the following options selected during template creation. Any combination of these options can be used. If more than one barcode is present that matches the given criteria, then the option <strong>Automatic Group Identification</strong>, described in the following section, can be used instead.</p>
 
 <ul>
-<li><strong>Barcode Type –</strong> Specifies the barcode type or decoder as defined in the template.</li>
+<li><p><strong>Barcode Type –</strong> Specifies the barcode type or decoder as defined in the template.</p></li>
 
-<li><strong>Character Checking (Begins with) –</strong> Specifies the specific character the barcode must begin with in order to decode, as defined in the template. Some common specifications:<br>
+<li><p><strong>Character Checking (Begins with) –</strong> Specifies the specific character the barcode must begin with in order to decode, as defined in the template. Some common specifications:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;○&nbsp;&nbsp;&nbsp;<strong>N -</strong> (e.g.: NXXXXXX) for advice note number<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;○&nbsp;&nbsp;&nbsp;<strong>P –</strong> (e.g.: PXXXXXX) for part number<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;○&nbsp;&nbsp;&nbsp;<strong>Q –</strong> (e.g.: QXXXXXX) for quantity<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;○&nbsp;&nbsp;&nbsp;<strong>V –</strong> (e.g.: VXXXXXX) for vendor ID<br></li>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;○&nbsp;&nbsp;&nbsp;<strong>V –</strong> (e.g.: VXXXXXX) for vendor ID<br></p></li>
 
-<li><strong>Character Checking (Contains characters at a given location in the string) –</strong> Specifies the character(s) at a given position in the decoded string which the barcode must contain, as defined in the template.</li>
+<li><p><strong>Character Checking (Contains characters at a given location in the string) –</strong> Specifies the character(s) at a given position in the decoded string which the barcode must contain, as defined in the template.</p></li>
 
-<li><strong>Barcode Data Length –</strong> Specifies the length of the barcode string to decode, as defined in the template.</li>
+<li><p><strong>Barcode Data Length –</strong> Specifies the length of the barcode string to decode, as defined in the template.</p></li>
 
-<li><strong>Multiple Character Checking (Begins with) –</strong> Specifies the acceptable characters for the barcode string to begin with, as specified in the template. For example, if “A” and “B” is specified, then only barcodes that begin with “A” or “B” are decoded.</li>
+<li><p><strong>Multiple Character Checking (Begins with) –</strong> Specifies the acceptable characters for the barcode string to begin with, as specified in the template. For example, if “A” and “B” is specified, then only barcodes that begin with “A” or “B” are decoded.</p></li>
 
-<li><strong>Variable Field Presence (Mandatory + Optional Barcode) –</strong> applies to forms that contain a combination of mandatory and optional barcodes to decode, as specified in the template. If the mandatory barcode is not present, then the decode does not take place. If the mandatory barcode is present with an optional barcode, then both are decoded. If the mandatory barcode is present without an optional barcode, then the mandatory barcode is decoded.
-<br><br></li>
+<li><p><strong>Fixed Field Presence (Mandatory Barcode) –</strong> applies to forms that contain mandatory barcodes to decode, as specified in the template. If the mandatory barcode is not present, the decode does not take place. This applies to cases where there is common criteria across all forms and each barcode (mandatory) is present from form to form. The common criteria is specified in the template and includes barcode type and/or character checking, such as "begins with" or character count. If more than one barcode meets the specified criteria, the first barcode decoded is returned.</p>
+
+<table>
+    <tbody><tr>
+        <td><iframe width="400" height="250" src="https://www.youtube.com/embed/AvMYkfOiGTE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td><iframe width="400" height="250" src="https://www.youtube.com/embed/SGRfQGDdESI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+    </tr>
+    <tr>
+        <td><i>NG SimulScan Template: Specific Barcode - Fixed Field Presence</i></td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td><i>NG SimulScan: Specific Barcode - Fixed Field Presence demonstration</i></td>
+    </tr>
+</tbody></table></li>
 </ul>
+
+<p><br></p>
+
+<ul>
+<li><p><strong>Variable Field Presence (Mandatory + Optional Barcode) –</strong> applies to labels that contain a combination of mandatory and optional barcodes to decode. Mandatory barcodes share common criteria across all labels and each mandatory barcode is present from label to label. The common criteria is specified in the template and includes barcode type and/or character checking, such as "begins with" or character count. <em>A barcode can be designated as mandatory, in which the scan session times out if the specific barcode is not scanned, or optional (non-mandatory), in which the scan session proceeds even if the specific barcode is not scanned.</em></p>
+
+<ul>
+<li>If the mandatory barcode is present, the barcode is decoded. If the optional barcode is also present, both barcodes are decoded.</li>
+
+<li>If the mandatory barcode is not present, the scan session times out and the barcode is not decoded.</li></ul>
+
+<table>
+    <tbody><tr>
+        <td><iframe width="400" height="250" src="https://www.youtube.com/embed/LMnMkUcg3e0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td><iframe width="400" height="250" src="https://www.youtube.com/embed/i5-_ytMV9Os" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+    </tr>
+    <tr>
+        <td><i>NG SimulScan Template: Specific Barcode - Variable Field Presence</i></td>
+        <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+        <td><i>NG SimulScane: Specific Barcode - Variable Field Presence demonstration</i></td>
+    </tr>
+</tbody></table></li>
+</ul>
+
+<p><br></p>
 
 <h4 id="eautogroupidentification" class="anchor"><a class="heading-anchor" href="#eautogroupidentification"><span></span></a>E) Auto Group Identification</h4>
 
+<<<<<<< HEAD
 <p><strong>Auto Group Identification</strong> processes barcodes from a document or label that share a common pattern, automatically grouping the decoded data when the pattern is detected. A common use case includes scanning serial numbers from bulk packs of a product, where serial number identifiers and the quantity of items in the bulk packs change from label to label. Applies to <a href="../../templatebuilder/#multibarcode">MultiBarcode</a> (as part of Document Capture) template type. DataWedge identifies barcodes that belong to the group by looking for a pattern in each barcode’s data based on the following criteria defined in NG SimulScan Template (all criteria must be met; see <a href="../../templatebuilder">Template Builder</a> for more information and instructions on how to create the template):</p>
+=======
+<p><strong>Auto Group Identification</strong> processes barcodes from a document or label that share a common pattern, automatically grouping the decoded data when the pattern is detected. A common use case includes scanning serial numbers from bulk packs of a product, where serial number identifiers and the quantity of items in the bulk packs change from label to label. Applies to <a href="../../templatebuilder/#multibarcode">MultiBarcode</a> (as part of Document Capture) template type. DataWedge identifies barcodes that belong to the group by looking for a pattern in each barcode data based on the following criteria defined in NG SimulScan Template (all criteria must be met; see <a href="../../templatebuilder">Template Builder</a> for more information and instructions on how to create the template):</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <ul>
 <li>Same barcode symbology</li>
@@ -978,7 +1165,11 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 <li>Same barcode data length</li>
 </ul>
 
-<p>When using this option, the quantity of barcodes must be specified by using <strong><em>one</em></strong> of the following methods methods based on how the quantity is defined - whether with the presence of a “quantity” barcode (Quantity Barcode) or specified by the user or system (User/System Defined):</p>
+<iframe width="400" height="250" src="https://www.youtube.com/embed/5Kr8h-Cke6k?rel=0&amp;modestbranding=1" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+
+<p><em>Introduction to Read Specific Barcodes and Auto Group Identification features</em></p>
+
+<p>When using this option, the quantity of barcodes <em>must</em> be specified by using <strong><em>one</em></strong> of the following methods based on how the quantity is defined - whether with the presence of a “quantity” barcode (Quantity Barcode) or specified by the user or system (User/System Defined):</p>
 
 <ul>
 <li><strong>Quantity Barcode –</strong> Based on the template, a separate barcode is present on the form or label specifying the quantity of barcodes to scan for each decode session. The decoded data from the Quantity barcode must meet at least one of the following criteria:<br>
@@ -1015,14 +1206,24 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 
 <p><i>Set barcode quantity for Auto Group Identification</i></p>
 
-<p>Video demonstration of Specify Barcode Criteria and Auto Group Identification features:</p>
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/5Kr8h-Cke6k?rel=0&amp;modestbranding=1" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+<table>
+        <tbody><tr>
+            <td><iframe width="400" height="250" src="https://www.youtube.com/embed/UYNvqaZSi3s" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+            <td><iframe width="400" height="250" src="https://www.youtube.com/embed/ybJ_x8jYPAU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+        </tr>
+        <tr>
+            <td><i>NG SimulScan template: Auto Group Identification</i></td>
+            <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+            <td><i>NG SimulScan: Auto Group Identification Demonstration</i></td>
+        </tr>
+</tbody></table>
 
 <p><br></p>
 
 <h3 id="multibarcodeparams" class="anchor"><a class="heading-anchor" href="#multibarcodeparams"><span></span></a>MultiBarcode Params</h3>
 
+<<<<<<< HEAD
 <p><strong>MultiBarcode</strong> acquires multiple, unique barcodes from a form in a single scan session and delivers the data either immediately or after a specific requirement is met - the number of barcodes scanned either reaches a specified quantity of barcodes or falls within a specified barcode quantity range. Duplicate barcodes are decoded only once. An NG SimulScan template is <em>not</em> required. (This is <em>not</em> to be confused with MultiBarcode that is a subfeature of <a href="#documentselectiondocumentcapture">Document Capture</a>, which <em>does require</em> the NG SimulScan template.) <strong>MultiBarcode</strong> must be selected as the <strong><a href="#scanningmodes-1">Scanning Mode</a></strong> under <strong>NG SimulScan Configuration.</strong> MultiBarcode includes the following features:</p>
 
 <ul>
@@ -1044,27 +1245,28 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 
 <!-- 
 > _MultiBarcode from NG SimulScan_ is not to be confused with _MultiBarcode from Document Capture,_ which includes [Read Specific Barcode](#dreadspecificbarcode) and [Auto Group Identification](#eautogroupidentification).-->
+=======
+<p><strong>MultiBarcode</strong> acquires multiple, unique barcodes from a form in a single scan session and delivers the data either immediately or after a specific requirement is met - the number of barcodes scanned either reaches a specified quantity of barcodes or falls within a specified barcode quantity range. Duplicate barcodes are decoded only once. An NG SimulScan template is <em>not</em> required. (This is <em>not</em> to be confused with MultiBarcode that is a subfeature of <a href="#documentselectiondocumentcapture">Document Capture</a>, which <em>does require</em> the NG SimulScan template.) <strong>MultiBarcode</strong> must be selected as the <strong><a href="#scanningmodes-1">Scanning Mode</a></strong> under <strong>NG SimulScan Configuration.</strong></p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <table>
-
  <tbody><tr>
   <td>
-  <img style="height:350px" src="multibarcode.png">
+    <img style="height:350px" src="multibarcode.png">
   </td>
-  <td> &nbsp; &nbsp; &nbsp; &nbsp;
-  </td>
+  <td> &nbsp; &nbsp; &nbsp; &nbsp;</td>
   <td>
-  <img style="height:350px" src="multibarcode_params.png">
+    <img style="height:350px" src="multibarcode_params.png">
   </td>
  </tr>
-
 </tbody></table>
 
 <p><i>MultiBarcode params (in DataWedge 8.1 and earlier, this section is displayed as <b>Basic MultiBarcode params</b> instead of <b>MultiBarcode params</b>)</i></p>
 
-<p>MultiBarcode params options:</p>
+<p>To configure MultiBarcode params:</p>
 
 <ul>
+<<<<<<< HEAD
 <li><strong>Instant Reporting -</strong> Enable/Disable immediate reporting of unique barcodes within a scanning session; press and hold the trigger to initiate scanning, release the trigger to stop scanning. Duplicate barcodes are ignored. If <strong>Instant Reporting</strong> is enabled, it ignores the value from <strong>Maximum/Specific number of barcodes per scan</strong> and immediately reports the scanned data. If disabled (default), the decoded data is returned as a single entity after reaching the <strong>Maximum/Specific number of barcodes per scan.</strong> If barcode separators are designated to be output (using <a href="../../output/ip">IP Output</a> or <a href="../../output/keystroke">Keystroke Output</a>) for multibarcodes, these separators are not added - by design, the barcodes are output one at a time with <strong>Instant Reporting.</strong></li>
 
 <li><strong>Minimum number of barcodes per scan -</strong> Represents the lower limit for number of barcodes to scan in a single scan session if <strong>Report decoded barcodes</strong> is enabled. Barcode data is decoded only if the number of barcodes scanned is between the range of <strong>Minimum number of barcodes to scan</strong> and <strong>Maximum/Specific number of barcodes to scan.</strong> <em>Only applies to integrated imagers, not external scanners (e.g. RS5100 ring scanner).</em> </li>
@@ -1082,13 +1284,77 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 
 <li><strong>Report Decoded Barcodes -</strong> Enable/Disable reporting of decoded barcode data in a single scan session irrespective of the specified <strong>Maximum/Specific number of barcodes per scan.</strong> If disabled, the decoded barcodes are not reported if the <strong>Maximum/Specific number of barcodes per scan</strong> is not reached in the scan session. If enabled, the decoded barcodes are reported when the number of barcodes scanned is between the range of <strong>Minimum number of barcodes per scan</strong> and <strong>Maximum/specific number of barcodes per scan.</strong> Consider the following behavior when <strong>Report decoded barcodes</strong> is enabled:
 
+=======
+<li><p><strong>Instant Reporting -</strong> Enable/Disable immediate reporting of unique barcodes within a scan session. As each barcode is decoded, feedback is provided and decoded data is reported individually. The user must press and hold the trigger to initiate scanning, then release the trigger to stop scanning. This applies to workflows where there may be a delay scanning multiple barcodes in the same scan session - with <strong>Instant Reporting</strong> there are no timeouts that could lead to missed scans e.g. when walking around pallets. Duplicate barcodes are ignored. If barcode separators are designated to be output (using <a href="../../output/ip">IP Output</a> or <a href="../../output/keystroke">Keystroke Output</a>) for multibarcodes, these separators are not added - by design, the barcodes are output one at a time.</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <ul>
-<li>If <strong>Continuous Read</strong> is also enabled, continuous reading of barcodes does not work.</li>
+<li>If enabled, it ignores the value from <strong>Maximum/Specific number of barcodes per scan</strong> and immediately reports the scanned data. <strong>Instant Reporting</strong> overrides <strong>Report decoded barcodes.</strong></li>
 
-<li>If <strong>Instant Reporting</strong> is also enabled, <strong>Instant Reporting</strong> takes higher priority.</li></ul>
-</li>
-</ul>
+<li>If disabled (default), the decoded data is returned as a single entity after reaching the <strong>Maximum/Specific number of barcodes per scan.</strong>
+<table>
+<tbody><tr>
+  <td><iframe width="400" height="250" src="https://www.youtube.com/embed/-uoWHFdg0UI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><iframe width="400" height="250" src="https://www.youtube.com/embed/F2snB0kWKTU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+</tr>
+<tr>
+  <td><i>NG SimulScan: Instant Reporting configuration</i></td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><i>NG SimulScan: Instant Reporting demonstration</i></td>
+</tr>
+</tbody></table></li></ul></li>
+
+<li><p><strong>Minimum number of barcodes per scan -</strong> Represents the lower limit for number of barcodes to scan in a single scan session if <strong>Report decoded barcodes</strong> is enabled. Barcode data is decoded only if the number of barcodes scanned is between the range of <strong>Minimum number of barcodes to scan</strong> and <strong>Maximum/Specific number of barcodes to scan.</strong> <em>Only applies to integrated imagers, not external scanners (e.g. RS5100 ring scanner).</em></p></li>
+
+<li><p><strong>Maximum/Specific number of barcodes per scan -</strong> Only applies to integrated imagers, not external scanners (e.g. RS5100 ring scanner). - <em>Variable barcode quantity -</em> Decodes barcodes when the number of barcodes scanned is within range of the minimum and maximum quantity specified. This applies when barcodes vary from label to label - the labels do not follow a specification nor specific quantity of barcodes, such as labels from different manufacturers that use different barcode identifiers. <strong>Report decoded barcodes</strong> must be enabled. Barcode data is decoded only if the number of barcodes scanned is between the range of <strong>Minimum number of barcodes to scan</strong> and <strong>Maximum number of barcodes to scan.</strong> The maximum limit is 100.</p>
+
+<table>
+<tbody><tr>
+<td><iframe width="400" height="250" src="https://www.youtube.com/embed/WSivjDA5Vt4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td><iframe width="400" height="250" src="https://www.youtube.com/embed/lfF-LUrcxTw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+</tr>
+<tr>
+<td><i>NG SimulScan: Variable barcode quantity configuration</i></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td><i>NG SimulScan: Variable barcode quantity demonstration</i></td>
+</tr>
+</tbody></table> - _Fixed barcode quantity -_ Decodes barcodes when the number of barcodes scanned reaches the specified quantity. This applies when the same number of barcodes are expected from label to label and no unique criteria exists to distinguish between each barcode. **Specific number of barcodes per scan** represents the specific quantity of barcodes to be decoded in a single scan session. **Report decoded barcodes** must be disabled. **_Data is returned only after the specified number of barcodes is read._** If the specified number of barcodes is not initially in view of the scanner, the scanner does not decode any data. If the scanner's field of view contains a number of barcodes greater than the specified quantity, the scanner returns the decoded data in the order they were decoded (randomly) until the specified number is reached. For example, if the count is set to 2 and 8 barcodes are in the field of view, the scanner decodes the first 2 unique barcodes it reads, returning the data in random order. If there are less than 2 barcodes in the field of view, a timeout occurs.
+<table>
+<tbody><tr>
+<td><iframe width="400" height="250" src="https://www.youtube.com/embed/G3lDjtHo6uQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td><iframe width="400" height="250" src="https://www.youtube.com/embed/gz5I6zWcxis" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe> </td>
+</tr>
+<tr>
+<td><i>NG SImulscan: Fixed barcode quantity configuration</i></td>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td><i>NG Simulscan: Fixed barcode quantity demonstration</i></td>
+</tr>
+</tbody></table>
+
+<p><br></p></li>
+
+<li><p><strong>Report Decoded Barcodes -</strong> Allows reporting of decoded barcode data in a single scan session irrespective of the specified <strong>Maximum/Specific number of barcodes per scan.</strong></p>
+
+<p></p><ul>
+<li>If disabled (default), the decoded data is returned as a single entity only after reaching <strong>Maximum/Specific number of barcodes per scan</strong>.</li></ul><p></p>
+
+<p></p></li><li>If enabled, the decoded barcodes are reported as a single entity when the number of barcodes scanned is between the range of <strong>Minimum number of barcodes per scan</strong> and <strong>Maximum/specific number of barcodes per scan.</strong> Consider the following behavior when <strong>Report decoded barcodes</strong> is enabled: - If <strong>Continuous Read</strong> is also enabled, continuous reading of barcodes does not work. - If <strong>Instant Reporting</strong> is also enabled, <strong>Instant Reporting</strong> takes higher priority.
+<table>
+<tbody><tr>
+  <td><iframe width="400" height="250" src="https://www.youtube.com/embed/F2snB0kWKTU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><iframe width="400" height="250" src="https://www.youtube.com/embed/kam4jf1IHfk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></td>
+</tr>
+<tr>
+  <td><i>NG SimulScan: Report decoded barcodes configuration</i></td>
+  <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+  <td><i>NG SimulScan: Report decoded barcodes demonstration</i></td>
+</tr>
+</tbody></table></li><p></p></ul><p></p>
+
 
 <p><strong>MultiBarcode Notes:</strong></p>
 
@@ -1115,7 +1381,7 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 
 <p><strong>Barcode Highlighting</strong> provides on-screen feedback when scanning with a camera or imager by highlighting barcodes based on defined rules. Create rules to highlight barcodes and specify which barcodes are reported. This feature guides the user to identify which barcodes are being captured, or aid in finding items. <strong>Barcode Input</strong> must be enabled for <strong>Barcode Highlighting</strong> to function.</p>
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/lKjuAtYNLP8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+<iframe width="400" height="250" src="https://www.youtube.com/embed/lKjuAtYNLP8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
 
 <p><em>Video introducing and demonstrating the use of Barcode Highlighting</em></p>
 
@@ -1204,10 +1470,15 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 <li><p>Tap <strong>Conditions</strong> to specify the conditions for the rule to take into effect.
 <img style="height:350px" src="highlight-conditions.png"></p></li>
 
+<<<<<<< HEAD
 <li><p>Tap <strong>Identifier.</strong></p></li>
 </ol>
 
 <p><img style="height:350px" src="highlight-condition-identifier.png"></p>
+=======
+<li><p>Tap <strong>Identifier.</strong>
+<img style="height:350px" src="highlight-condition-identifier.png"></p></li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <ol>
 <li><p>Specify the appropriate settings as desired:
@@ -1415,52 +1686,55 @@ After the NextGen SimulScan template is imported for Document Capture, the **Doc
 </tr>
 <tr>
 <td align="left" valign="top"><p class="table"><a href="../../decoders/#gs1datamatrix">GS1 Datamatrix</a></p></td>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#gs1digitallink">GS1 Digital Link</a></p></td>
 <td align="left" valign="top"><p class="table"><a href="../../decoders/#gs1qrcode">GS1 QR Code</a></p></td>
-<td align="left" valign="top"><p class="table"><a href="../../decoders/#hanxin">HAN XIN</a></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#hanxin">HAN XIN</a></p></td>
 <td align="left" valign="top"><p class="table"><a href="../../decoders/#interleaved2of5">Interleaved 2 of 5</a></p></td>
 <td align="left" valign="top"><p class="table">Japanese Postal</p></td>
-<td align="left" valign="top"><p class="table"><a href="../../decoders/#korean3of5">Korean 3of5</a></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#korean3of5">Korean 3of5</a></p></td>
 <td align="left" valign="top"><p class="table">MacroPDF<sup>*</sup></p></td>
 <td align="left" valign="top"><p class="table">MAILMARK</p></td>
-<td align="left" valign="top"><p class="table"><a href="../../decoders/#matrix2of5">Matrix 2of5</a></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#matrix2of5">Matrix 2of5</a></p></td>
 <td align="left" valign="top"><p class="table">Maxicode<sup>*</sup></p></td>
 <td align="left" valign="top"><p class="table">MICR E13B</p></td>
-<td align="left" valign="top"><p class="table"><a href="../../decoders/#micropdf">MicroPDF</a><sup>*</sup></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#micropdf">MicroPDF</a><sup>*</sup></p></td>
 <td align="left" valign="top"><p class="table">MicroQR</p></td>
 <td align="left" valign="top"><p class="table">MacroMicroPDF<sup>*</sup></p></td>
-<td align="left" valign="top"><p class="table"><a href="../../decoders/#msi">MSI</a></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#msi">MSI</a></p></td>
 <td align="left" valign="top"><p class="table"><a href="../../decoders/#ocra">OCR A</a></p></td>
 <td align="left" valign="top"><p class="table"><a href="../../decoders/#ocrb">OCR B</a></p></td>
-<td align="left" valign="top"><p class="table">PDF417<sup>*</sup></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table">PDF417<sup>*</sup></p></td>
 <td align="left" valign="top"><p class="table">QR Code<sup>*</sup></p></td>
 <td align="left" valign="top"><p class="table">TLC 39<sup>*</sup></p></td>
-<td align="left" valign="top"><p class="table"><a href="../../decoders/#trioptic39">Trioptic 39</a></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#trioptic39">Trioptic 39</a></p></td>
 <td align="left" valign="top"><p class="table">US Currency</p></td>
 <td align="left" valign="top"><p class="table"><a href="../../decoders/#uspostnet">USPostnet</a></p></td>
-<td align="left" valign="top"><p class="table"><a href="../../decoders/#usplanet">US Planet</a></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#usplanet">US Planet</a></p></td>
 <td align="left" valign="top"><p class="table">US Postal</p></td>
 <td align="left" valign="top"><p class="table">UPC-A<sup>*</sup></p></td>
-<td align="left" valign="top"><p class="table"><a href="../../decoders/#upce0">UPC-E0</a><sup>*</sup></p></td>
 </tr>
 <tr>
+<td align="left" valign="top"><p class="table"><a href="../../decoders/#upce0">UPC-E0</a><sup>*</sup></p></td>
 <td align="left" valign="top"><p class="table">US4state FICS</p></td>
 <td align="left" valign="top"><p class="table"><a href="../../decoders/#upce1">UPC E1</a></p></td>
+</tr>
+<tr>
 <td align="left" valign="top"><p class="table">US4state</p></td>
 </tr>
 </tbody>
@@ -1691,7 +1965,10 @@ If a decoder has no parameters, a checkbox is displayed to enable/disable the de
 <p><img style="height:350px" src="reader_params.png">
 <br></p>
 
-<p><strong>Presentation mode parameters -</strong> Sets the sensitivity level in reaction to movement within the scanner field of view during the scanning session to automatically activate the scanner when movement is detected. Used when <strong>Presentation Mode</strong> is selected for <strong>Aim Type.</strong></p>
+<p><strong>Character Set Configuration -</strong> See <a href="#charactersetconfiguration">Character Set Configuration</a>.</p>
+
+<p><strong>Presentation mode parameters -</strong> Sets the sensitivity level in reaction to movement within the scanner field of view during the scanning session to automatically activate the scanner when movement is detected. Used when <strong>Presentation Mode</strong> is selected for <strong>Aim Type.</strong> <br>
+<i><strong>Note:</strong></i> The DS3678 external scanner supports Presentation Mode on all platforms <em>except</em> SD660. For more information about Zebra devices by platform, visit <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices</a>.</p>
 
 <ul>
 <li><strong>Sensitivity -</strong> Sets the sensitivity level.
@@ -1706,19 +1983,23 @@ If a decoder has no parameters, a checkbox is displayed to enable/disable the de
 </li>
 </ul>
 
+<p><strong>Advanced Scan Engine Settings -</strong> See <a href="#advancedscanenginesettings">Advanced Scan Engine Settings</a>.</p>
+
 <p><strong>1D Quiet Zone Level -</strong> Sets the effort at which the decoder will attempt to decode "marginless" barcodes. Behavior of these levels will vary based on the marginless decoder selected. See the <a href="#reducedquietzone">Reduced Quiet Zone</a> table for behaviors:</p>
 
 <ul>
-<li><p><strong>Level 0 -</strong> The decoder will perform margin decoding as usual.</p></li>
+<li><strong>Level 0 -</strong> The decoder will perform margin decoding as usual.</li>
 
-<li><p><strong>Level 1 -</strong> The decoder will perform more aggressively.</p></li>
+<li><strong>Level 1 -</strong> The decoder will perform more aggressively.</li>
 
-<li><p><strong>Level 2 -</strong> The decoder requires only one side end of barcode.</p></li>
+<li><strong>Level 2 -</strong> The decoder requires only one side end of barcode.</li>
 
-<li><p><strong>Level 3 -</strong> The decoder can decode anything.</p></li>
+<li><strong>Level 3 -</strong> The decoder can decode anything.</li>
 </ul>
 
 <p><em><strong>Note</strong>: Higher marginless levels will increase decoding times and the risk of decoding errors. Zebra recommends enabling only the symbologies that require a higher marginless level and leaving all other symbologies at the default level of 1.</em></p>
+
+<p><strong>Adaptive Scanning -</strong> Enables or disables adaptive scanning. When enabled, the scan engine automatically toggles between 2 scan angles, wide and narrow, allowing the scan engine to decode barcodes based on the distance. <em>This is only supported on devices with SE965 scan engines, such as MC3300 and MC9300.</em></p>
 
 <p><strong>Aim Mode -</strong> Turns aim pattern on and off.</p>
 
@@ -1727,26 +2008,27 @@ If a decoder has no parameters, a checkbox is displayed to enable/disable the de
 <p><strong>Aim Type -</strong> Permits selection of reader behavior when the trigger is pressed:</p>
 
 <ul>
-<li><p><strong>Trigger -</strong> For each trigger press, a single barcode can be scanned.</p></li>
+<li><strong>Trigger -</strong> For each trigger press, a single barcode can be scanned.</li>
 
-<li><p><strong>Timed Continuous -</strong> The proximity sensor detects for an object to be moved within the field of view. When an object is detected, it activates the scan engine to operate in continuous mode. Any barcode detected within its field of view is decoded. The scan engine continues to operate in continuous mode, even after decode or removal of the object from the field of view, until the <strong>Timed Continuous Beam Timer</strong> (see setting below) is reached. If no decode occurs within the configured timeout, the scan engine shuts off and the proximity sensor becomes active, detecting for another object to be seen within the field of view.</p></li>
+<li><strong>Timed Continuous -</strong> The proximity sensor detects for an object to be moved within the field of view. When an object is detected, it activates the scan engine to operate in continuous mode. Any barcode detected within its field of view is decoded. The scan engine continues to operate in continuous mode, even after decode or removal of the object from the field of view, until the <strong>Timed Continuous Beam Timer</strong> (see setting below) is reached. If no decode occurs within the configured timeout, the scan engine shuts off and the proximity sensor becomes active, detecting for another object to be seen within the field of view.</li>
 
-<li><p><strong>Timed Hold –</strong> Once trigger is pressed, an aiming session is started for a time specified by Aim Timer. When this time expires, a decode session is started and scan beam will be visible. The decode session will remain active until the Beam Timer expires, the trigger is released or a barcode is decoded.</p></li>
+<li><strong>Timed Hold –</strong> Once trigger is pressed, an aiming session is started for a time specified by Aim Timer. When this time expires, a decode session is started and scan beam will be visible. The decode session will remain active until the Beam Timer expires, the trigger is released or a barcode is decoded.</li>
 
-<li><p><strong>Timed Release -</strong> Once the trigger is pressed, an aiming session is started and will continue until the trigger is released. If the Aim Timer is expired when the trigger is released, a decode session will be started with scan beam visible for a remaining time equal to Beam Timer or a barcode is decoded.</p></li>
+<li><strong>Timed Release -</strong> Once the trigger is pressed, an aiming session is started and will continue until the trigger is released. If the Aim Timer is expired when the trigger is released, a decode session will be started with scan beam visible for a remaining time equal to Beam Timer or a barcode is decoded.</li>
 
-<li><p><strong>Press and Release -</strong> The scan beam starts when the trigger is pressed and released. The decode session will remain active until the Beam Timer expires or a barcode is decoded.</p></li>
+<li><strong>Press and Release -</strong> The scan beam starts when the trigger is pressed and released. The decode session will remain active until the Beam Timer expires or a barcode is decoded.</li>
 
-<li><p><strong>Presentation -</strong> Automatically activates the scanner and starts scanning immediately when a barcode is presented in its field of view, without any trigger press.</p></li>
+<li><strong>Presentation -</strong> Automatically activates the scanner and starts scanning immediately when a barcode is presented in its field of view, without any trigger press.</li>
 
-<li><p><strong>Continuous Read -</strong> A press and hold of the scan trigger continuously scans barcodes. Scanning stops upon releasing the trigger or when the scanner beam times out. The same barcode can be scanned multiple times. If scanning with the use of intents, for example with the <a href="../../api/softscantrigger/">soft scan trigger</a>, START_SCANNING intent starts continuous scanning until STOP_SCANNING intent is received or until the scanner beam times out. <strong>Not supported with the Zebra RS507 Bluetooth Ring Scanner</strong>.</p></li>
+<li><strong>Continuous Read -</strong> A press and hold of the scan trigger continuously scans barcodes. Scanning stops upon releasing the trigger or when the scanner beam times out. The same barcode can be scanned multiple times. If scanning with the use of intents, for example with the <a href="../../api/softscantrigger/">soft scan trigger</a>, START_SCANNING intent starts continuous scanning until STOP_SCANNING intent is received or until the scanner beam times out. <strong>Not supported with the Zebra RS507 Bluetooth Ring Scanner</strong>.</li>
 
-<li><p><strong>Press and Sustain -</strong> Starts the scan beam when the trigger is pressed and continues the decode session until the Beam Timer is expired, barcode is decoded or read is canceled. <strong>Scan beam is not stopped when the trigger is released</strong>. This avoids unexpected cancellations of a read by subsequently pressing the trigger button of the device; subsequent trigger presses while the beam is ON have no effect. <strong>Applies to internal imager on TC20/TC25 and RS6000/RS507 Bluetooth scanners connected to TC57/TC77 and PS20 devices</strong>.</p></li>
+<li><strong>Press and Sustain -</strong> Starts the scan beam when the trigger is pressed and continues the decode session until the Beam Timer is expired, barcode is decoded or read is canceled. <strong>Scan beam is not stopped when the trigger is released</strong>. This avoids unexpected cancellations of a read by subsequently pressing the trigger button of the device; subsequent trigger presses while the beam is ON have no effect. <strong>Applies to internal imager on TC20/TC25 and RS6000/RS507 Bluetooth scanners connected to TC57/TC77 and PS20 devices</strong>.</li>
 
-<li><p><strong>Press and Continue -</strong> The scan beam starts when the trigger is pressed. A subsequent trigger hold or release keeps the decode session active until the beam timer expires or the next trigger press and release. This avoids early wear of the trigger button and minimizes the user effort to press and hold the hard trigger button during a decode session.</p></li>
+<li><strong>Press and Continue -</strong> The scan beam starts when the trigger is pressed. A subsequent trigger hold or release keeps the decode session active until the beam timer expires or the next trigger press and release. This avoids early wear of the trigger button and minimizes the user effort to press and hold the hard trigger button during a decode session.</li>
 </ul>
 
-<p><strong>DPM Illumination Control -</strong> Controls illumination for DPM barcodes:</p>
+<p><strong>DPM Illumination Control -</strong> Controls illumination for DPM barcodes.<br>
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Note:</strong> This parameter is available only on DPM product SKUs equipped with DPM scan engines.</p>
 
 <ul>
 <li><strong>Direct Illumination -</strong> Scanner uses only direct (white) illumination. Recommended for use with dot peen barcodes - tilt the part 30 degrees for optimal decoding.</li>
@@ -1756,7 +2038,8 @@ If a decoder has no parameters, a checkbox is displayed to enable/disable the de
 <li><strong>Cycle Illumination -</strong> Scanner cycles alternately between direct and indirect illumination. The scanner starts with the illumination used during the last successful decode.</li>
 </ul>
 
-<p><strong>DPM Mode -</strong> Mode to optimize DPM barcode decoding performance based on barcode size (Default value is Mode 2):</p>
+<p><strong>DPM Mode -</strong> Delivers DPM barcode decoding to Zebra Android devices using integrated scan engines and rear cameras, requiring no additional hardware or licensing. Selecting a mode optimizes decoding performance based on barcode size (Default: Mode 2). <br>
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Note:</strong> This parameter is available on all Zebra Android devices and supports integrated barcode scanners and rear-facing cameras. It does <i>not</i> support external scanners or scanning accessories.</p>
 
 <ul>
 <li><strong>Disabled -</strong> No special processing.</li>
@@ -1774,16 +2057,24 @@ If a decoder has no parameters, a checkbox is displayed to enable/disable the de
 <li><strong>High (10) -</strong> Maximum intensity illumination during scanning session (default).</li>
 </ul>
 
-<p><strong>Illumination mode -</strong> Turns illumination on and off.</p>
+<p><strong>Illumination mode -</strong> The camera's illumination LED can be configured as follows:</p>
+
+<ul>
+<li><strong>On:</strong> The illumination LED remains on throughout the scanning session.</li>
+
+<li><strong>Off:</strong> The illumination LED is disabled.</li>
+
+<li><strong>Auto:</strong> The camera automatically controls the illumination based on exposure. The system continuously evaluates ambient light and uses the auto-exposure (AE) system to activate the illumination LED only when ambient light is insufficient for a well-exposed, successful scan. This conserves power and reduces glare in bright environments while still ensuring reliable scanning in low-light conditions. <br><b>Note:</b> Auto mode is <em>not</em> recommended for continuous scanning sessions where lighting conditions may change dynamically, as this can affect performance.</li>
+</ul>
 
 <p><strong>Inverse 1D Mode -</strong> Permits option selection for inverse 1D barcode decoding:</p>
 
 <ul>
-<li><p><strong>Disabled -</strong> Disables decoding of inverse 1D symbologies.</p></li>
+<li><strong>Disabled -</strong> Disables decoding of inverse 1D symbologies.</li>
 
-<li><p><strong>Enabled -</strong> Enables decoding of inverse 1D symbologies only.</p></li>
+<li><strong>Enabled -</strong> Enables decoding of inverse 1D symbologies only.</li>
 
-<li><p><strong>Auto -</strong> Automatically detects and decodes positive and inverse 1D symbologies.</p></li>
+<li><strong>Auto -</strong> Automatically detects and decodes positive and inverse 1D symbologies.</li>
 </ul>
 
 <!--  // Removed per [TUT-41427]
@@ -1802,15 +2093,15 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 <p><strong>Linear Security Level -</strong> Sets the number of times a barcode is read to confirm an accurate decode:</p>
 
 <ul>
-<li><p><strong>Security Redundancy and Length -</strong> Two times read redundancy based on redundancy flags and code length.</p></li>
+<li><strong>Security Redundancy and Length -</strong> Two times read redundancy based on redundancy flags and code length.</li>
 
-<li><p><strong>Security Short or Codabar -</strong> Two times read redundancy if short barcode or Codabar.</p></li>
+<li><strong>Security Short or Codabar -</strong> Two times read redundancy if short barcode or Codabar.</li>
 
-<li><p><strong>Security All Twice -</strong> Two times read redundancy for all barcodes.</p></li>
+<li><strong>Security All Twice -</strong> Two times read redundancy for all barcodes.</li>
 
-<li><p><strong>Security Long and Short -</strong> Two times read redundancy for long barcodes, three times for short barcodes.</p></li>
+<li><strong>Security Long and Short -</strong> Two times read redundancy for long barcodes, three times for short barcodes.</li>
 
-<li><p><strong>Security All Thrice -</strong> Three times read redundancy for all barcodes.</p></li>
+<li><strong>Security All Thrice -</strong> Three times read redundancy for all barcodes.</li>
 </ul>
 
 <p><strong>HW Engine Low Power Timeout -</strong> Time (in ms) of inactivity before scanner enters low-power mode.</p>
@@ -1818,12 +2109,12 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 <p><strong>Picklist -</strong> Permits selection of Picklist mode, which instructs the imager to decode only the barcode directly under the cross-hair/reticle in the preview screen. This feature is most useful for applications in which multiple barcodes may appear in the field of view during a decode session but only one is desired for decoding.</p>
 
 <ul>
-<li><p><strong>Disable -</strong> Disables Picklist mode; any barcode within the field of view can be decoded.</p></li>
+<li><strong>Disable -</strong> Disables Picklist mode; any barcode within the field of view can be decoded.</li>
 
-<li><p><strong>Hardware Picklist -</strong> Picklist mode is enabled by sending a command to hardware.
-8y6</p></li>
+<li><strong>Hardware Picklist -</strong> Picklist mode is enabled by sending a command to hardware.
+8y6</li>
 
-<li><p><strong>Software Picklist -</strong> Picklist feature is handled in the software; no commands are sent to hardware.</p></li>
+<li><strong>Software Picklist -</strong> Picklist feature is handled in the software; no commands are sent to hardware.</li>
 </ul>
 
 <p><em><strong>Notes</strong>:</em></p>
@@ -1837,13 +2128,13 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 <p><strong>Poor Quality Decode Effort -</strong> Permits selection of enhancement modes for decoding barcodes of poor or degraded quality. Available options:</p>
 
 <ul>
-<li><p><strong>Effort Level 0 -</strong> Decoding performance on regular 1D and 2D barcodes is not affected.</p></li>
+<li><strong>Effort Level 0 -</strong> Decoding performance on regular 1D and 2D barcodes is not affected.</li>
 
-<li><p><strong>Effort Level 1 -</strong> The scanner performance on regular 2D barcodes is impacted while decoding performance on Tesco Thailand barcode and Suppository barcode is improved.</p></li>
+<li><strong>Effort Level 1 -</strong> The scanner performance on regular 2D barcodes is impacted while decoding performance on Tesco Thailand barcode and Suppository barcode is improved.</li>
 
-<li><p><strong>Effort Level 2 -</strong> same as Level 1.</p></li>
+<li><strong>Effort Level 2 -</strong> same as Level 1.</li>
 
-<li><p><strong>Effort Level 3 -</strong> same as Level 1.</p></li>
+<li><strong>Effort Level 3 -</strong> same as Level 1.</li>
 </ul>
 
 <p><em><strong>Note:</strong> Same performance from Effort Level 1 to Effort Level 3.</em></p>
@@ -1856,16 +2147,35 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 
 <p><strong>Same Symbol Timeout -</strong> Used to prevent the scanner from decoding the same symbol within a specified time interval (applicable only when Aim Type is set to Continuous Read). A value of 0 indicates that no interval is required between two successive reads.</p>
 
+<div id="snapi">
+
+<b>SNAPI Capture Mode -</b> Enhances data capture capabilities by enabling Barcode Decoding and Image Capture through the SNAPI protocol, allowing seamless communication between Zebra USB Scanners and host devices. It operates in two distinct modes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• <b>Barcode Decode (Default) -</b> Enables the scanner to decode barcodes by default when connected via SNAPI, providing standard functionality for Zebra USB Scanners.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• <b>Image Capture -</b> Allows the scanner to capture images, a capability available only in SNAPI mode and supported by Zebra USB Scanners (SNAPI) with 2D imaging capabilities.
+
+</div>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> For SNAPI Capture Mode, the Zebra USB Scanner <i>must</i> be configured as follows:</p>
+
+<ol>
+<li><b>Connect the Scanner -</b> Connect the Zebra USB Scanner to a Zebra Android device via any USB port.</li>
+
+<li><b>Switch to SNAPI Mode -</b>Scan the SNAPI barcode to change the scanner's mode; the scanner will then automatically restart in SNAPI mode.
+<img style="height:150px" src="snapi-mode.png"></li>
+</ol>
+
 <p><strong>Trigger Wakeup and Scan -</strong> Used to trigger scanning when a device is in a suspended/screen-off state. User needs to set the scanner trigger button as a wakeup source. When a user presses the trigger button in a suspend/screen-off state, scanning starts when the user keeps the trigger pressed.</p>
+
+<p><strong>Minimum Scan Interval -</strong> Specifies the duration to prevent the scan beam from being emitted when a scan is initiated (either via hardware or soft scan trigger). This helps avoid unintended scans or decodes. Parameter values: 0 - 10000 ms, default = 0 ms.</p>
 
 <p><strong>Digimarc Decoding -</strong> Used to enable/disable support for Digimarc, which encodes and invisibly integrates traditional barcode data onto product packaging. <strong>Supported with internal imager and rear camera</strong>. Enabled by default. <a href="https://www.digimarc.com/">More about Digimarc</a>.</p>
 
 <p><strong>Viewfinder Mode -</strong> Permits selection of supported Viewfinder modes:</p>
 
 <ul>
-<li><p><strong>Viewfinder Enabled -</strong> Enables only the viewfinder.</p></li>
+<li><strong>Viewfinder Enabled -</strong> Enables only the viewfinder.</li>
 
-<li><p><strong>Static Reticle -</strong> Enables the viewfinder and a red reticle (cross-hairs) in the center of the screen to aid in positioning the barcode for scanning. <strong>This parameter is supported only when the Camera is used for scanning</strong>.</p></li>
+<li><strong>Static Reticle -</strong> Enables the viewfinder and a green reticle (cross-hair) in the center of the screen to aid in positioning the barcode for scanning. <strong>This parameter is supported only when the Camera is used for scanning.</strong></li>
 </ul>
 
 <p><strong>Zoom -</strong> Required for decoding DotCode barcodes. User needs to set Camera Zoom value to 2 on the following devices: MC33, TC51/TC56, TC70x/TC75x, VC80x, TC52/TC57, TC72/TC77, PS20. If Camera Zoom is set to any value other than 2 on these devices, it can negatively impact the decoding of specific DotCode barcodes. Parameter values: 1 - 8. <strong>Default=1</strong>.</p>
@@ -1912,6 +2222,93 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 
 <hr>
 
+<h3 id="advancedscanenginesettings" class="anchor"><a class="heading-anchor" href="#advancedscanenginesettings"><span></span></a>Advanced Scan Engine Settings</h3>
+
+<p><strong>Advanced Scan Engine Settings</strong> enhance scanning performance by allowing users to adjust the priority focus range. This feature improves efficiency and customization, enabling users to adapt settings to their specific requirements. A warning popup serves as an indicator to learn more about this setting.</p>
+
+<blockquote>
+  <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>IMPORTANT:</strong> Each <strong>Advanced Scan Engine Setting</strong> <em>exclusively applies to devices equipped with the specified scan engine(s)</em> and is visible only if a supported scan engine is detected on the device.</p>
+</blockquote>
+
+<table>
+ <tbody><tr>
+  <td>
+    <img alt="image" style="height:400px" src="advanced-scan-engine.png">
+  </td>
+  <td> &nbsp; &nbsp; &nbsp; &nbsp;
+  </td>
+  <td>
+    <img style="height:400px" src="caution.png">
+  </td>
+  <td> &nbsp; &nbsp; &nbsp; &nbsp;
+  </td>
+  <td>
+    <img style="height:400px" src="advanced-scan-engine-options.png">
+  </td>
+    <td> &nbsp; &nbsp; &nbsp; &nbsp;
+  </td>
+  <td>
+    <img style="height:400px" src="priority-focus-mode-options.png">
+  </td>
+ </tr>
+ <tr>
+    <td colspan="4"><i>Advanced Scan Engine Settings and its options</i></td>
+ </tr>
+</tbody></table>
+
+<p><br></p>
+
+<p><strong>Priority Focus Mode -</strong> select the following options:</p>
+
+<ul>
+<li><p><strong>Starting Focus Point -</strong> When the target crosshair is not easily visible on the barcode for scanning, choose the option that corresponds to the typical distance between the scanner and barcode. This improves scanning performance by optimizing focus based on the specified range. This can be particularly useful for barcodes located in hard-to-reach places, such as high up or on a column. <em>This feature only applies to devices equipped with the SE5500 Scan Engine.</em></p>
+
+<ul>
+<li><strong>None(Default) -</strong> The scanner engine utilizes a built-in algorithm to adjust focus.</li>
+
+<li><strong>Close -</strong> The focus initiates at less than half a foot away.</li>
+
+<li><strong>Short -</strong> The focus initiates at about one foot away.</li>
+
+<li><strong>Mid -</strong> The focus initiates at a distance of one to two feet.</li>
+
+<li><strong>Long -</strong> The focus initiates at about three feet away.</li>
+
+<li><strong>Extra Long -</strong> The focus initiates beyond a distance of four feet.</li></ul></li>
+
+<li><p><strong>Outdoor Starting Focus Point -</strong> When scanning barcodes in direct sunlight or from a reflective surface, choose the option that corresponds to the typical distance between the scanner and barcode. This improves scanning performance by optimizing focus based on the specified range.</p>
+
+<ul>
+<li><strong>None(Default) -</strong> The scanner engine utilizes a built-in algorithm to adjust focus.</li>
+
+<li><strong>Close -</strong> The focus initiates at less than half a foot away.</li>
+
+<li><strong>Short -</strong> The focus initiates at about one foot away.</li>
+
+<li><strong>Mid -</strong> The focus initiates at a distnce of one to two feet.</li>
+
+<li><strong>Long -</strong> The focus initiates at about three feet away.</li>
+
+<li><strong>Extra Long -</strong> The focus initiates beyond a distance of four feet.</li></ul></li>
+</ul>
+
+<p><strong>Enhanced Scan -</strong> This mode boosts the decoding capabilities of advanced scan engines to further optimize performance for specialized scanning applications, such as decoding a barcode situated at a different depth from its surrounding objects (e.g., recessed within a package or placed on a raised surface). When enabled, this setting accelerates the barcode decoding process to significantly improve scanning speed, efficiency, and reliability in targeted use cases; when disabled, the scan engine operates in its standard default mode. </p>
+
+<p>Supported scan engines and their defaults:</p>
+
+<ul>
+<li><strong>SE55 -</strong> Enabled by default</li>
+
+<li><strong>SE58 -</strong> Enabled by default</li>
+
+<li><strong>AC670 -</strong> Disabled by default. <strong>Note:</strong> A subsequent release will change the default to Enabled.</li>
+</ul>
+
+<p><strong>Reflective Barcode Mode -</strong> Barcodes can be challenging to decode on glossy surfaces, such as store shelf labels, even under optimal lighting conditions. This issue is frequently caused by a phenomenon known as Specular Reflection. Enabling <strong>Reflective Barcode Mode</strong> significantly improves decode success rates on reflective surfaces. <em>This feature only applies to devices equipped with the SE55 Scan Engine.</em><br>
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Note:</strong> Enabling this parameter may affect performance in other scanning use cases.</p>
+
+<hr>
+
 <h2 id="scanparams" class="anchor"><a class="heading-anchor" href="#scanparams"><span></span></a>Scan Params</h2>
 
 <p>Scan Parameters allow for configuration of Code ID and scanner-specific decoding feedback options for the scanner selected in the Profile being edited.</p>
@@ -1933,7 +2330,7 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 
 <p><strong>Connection Idle Time -</strong> Specifies the length of time (in seconds) for a peripheral Bluetooth scanner to remain connected until transitioning to standby mode to conserve battery power.</p>
 
-<p><strong>Decode Haptic Feedback -</strong> Enable the mobile computer to vibrate to indicate a successful decode.</p>
+<p><strong>Decode Haptic Feedback -</strong> Enable the mobile computer to vibrate to indicate a successful decode. <em>For Android 13 devices, <strong>Touch Feedback</strong> must be enabled in <strong>Vibration &amp; haptics</strong> under device <strong>Settings</strong> in order for <strong>Decode Haptic Feedback</strong> to function.</em></p>
 
 <p><strong>Display BT Address Barcode -</strong> When enabled (default) and the selected Bluetooth scanner is being accessed while it is not connected to the mobile computer, the Bluetooth address of the mobile computer is displayed through the Bluetooth Pairing Utility for the user to scan and pair with the Bluetooth scanner. Disable this option to prevent the Bluetooth address from being displayed.</p>
 
@@ -1965,6 +2362,8 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 
 <p><strong>Note</strong>: Not all ringtones are supported as decode tones; some ringtones might be truncated when used as a decode tone. Zebra recommends testing all selected tones before deployment.</p>
 
+<p><strong>Ignore ZVC Volume Level&nbsp;-</strong> When enabled, allows the user to prioritize the&nbsp;<strong>Beep Volume Channel</strong>&nbsp;over the Zebra Volume Control (ZVC) volume level.&nbsp;ZVC is a user interface component that simplifies the adjustment of various audio stream volumes on the device. For more information on ZVC, refer to&nbsp;<a href="/mx/audiovoluimgr/">Audio Volume UI Manager</a>. When disabled (default setting), the scanner's audio feedback is based on the ZVC volume level.</p>
+
 <blockquote>
   <p><strong>Important</strong>: Support for decode parameters can vary depending on the scanning device selected. For device-specific support notes, please refer to the <a href="https://www.zebra.com/us/en/sitesearch.html?q=integrator">Integrator Guide</a> that accompanied the unit.</p>
 </blockquote>
@@ -1987,8 +2386,6 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 <p><strong>UDI Decoding Notes:</strong></p>
 
 <ul>
-<li><strong>UDI decoding is supported only on the devices listed above</strong>.</li>
-
 <li><strong>Output of collected UDI data might require settings adjustments</strong> of the token-separation character and/or output order. See the <a href="../../output/keystroke/#udidataoutput">Keystroke Output guide</a> guide for more information.</li>
 
 <li>UDI settings can vary by geographic region. See the relevant sections of <a href="../../output/keystroke">Keystroke Output</a>, <a href="../../output/intent">Intent Output</a> and/or <a href="../../output/ip">IP Output</a> guides for more information.</li>
@@ -1998,11 +2395,63 @@ _**Note:** Zebra does not recommend changing the Image Capture Mode parameter wh
 
 <hr>
 
-<h2 id="ocrparams" class="anchor"><a class="heading-anchor" href="#ocrparams"><span></span></a>OCR Params</h2>
+<h2 id="ocrparamsocraocrb" class="anchor"><a class="heading-anchor" href="#ocrparamsocraocrb"><span></span></a>OCR Params (OCR-A/OCR-B)</h2>
 
-<p>Optical character recognition (OCR) allows digital text to be extracted from images. <strong>OCR Params</strong> applies to <strong>OCR A</strong> and/or <strong>OCR B</strong> decoders, when enabled. OCR A and OCR B only supports upper case letters, not lower case letters. OCR decoding is not as secure as barcode. To decrease OCR misdecodes and speed OCR reading, set an accurate OCR template and character subset, and use a check digit. Enabling OCR can slow barcode decoding. Enabling more than one OCR font could also slow OCR decoding and impact OCR decoding accuracy.</p>
+<p><strong>Optical Character Recognition (OCR)</strong> allows digital text to be extracted from images. The <strong>OCR Params</strong> settings apply specifically to <strong>OCR-A</strong> or <strong>OCR-B</strong> decoders when they are enabled.</p>
 
+<<<<<<< HEAD
 <p><strong>OCR is supported on all Zebra SDM660 platform devices with built-in imagers</strong> (such as TC52, TC57, TC72, and TC77). OCR is <em>not</em> supported on camera-only devices, Bluetooth scanners, SE965-based devices (such as MC3300 and MC9300), Zebra Scanner Expansion Back (ZBack) nor ET51 with integrated scanner.</p>
+=======
+<p><strong>Key Considerations:</strong></p>
+
+<table class="facelift" style="width:100%" border="1" padding="5px">
+    <tbody><tr bgcolor="#dce8ef">
+        <th>Category</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>Character Support</td>
+        <td>OCR-A and OCR-B decoders support uppercase letters only.</td>
+    </tr><tr>
+        <td>Security</td>
+        <td>OCR decoding is not as secure as barcode decoding.</td>
+    </tr>
+    <tr>
+        <td>Performance</td>
+        <td>Enabling OCR can slow barcode decoding performance. Enabling both OCR-A and OCR-B may further slow OCR decoding and reduce accuracy.</td>
+    </tr>
+    <tr>
+        <td>Best Practices</td>
+        <td>For optimal speed and accuracy, set a precise OCR template, a specific character subset, and use a check digit.</td>
+    </tr>
+    <tr>
+        <td>Device Support</td>
+        <td><b>Supported:</b> All Zebra SD660 platform devices with built-in imagers (such as TC52, TC57, TC72, and TC77) and camera-only models.<br><br><b>Not supported:</b> Bluetooth scanners, SE965-based devices (such as MC3300 and MC9300), Zebra Scanner Expansion Back (ZBack), and ET51 with integrated scanner. <br><br>For more information on Zebra devices based on platform, see <a href="https://supportcommunity.zebra.com/s/article/000022440?language=en_US">Zebra Platform Devices.</a></td>
+    </tr>
+</tbody></table>
+
+<!-- 
+- **Character Support:** OCR-A and OCR-B decoders support uppercase letters only.
+- **Security:** OCR decoding is not as secure as barcode decoding.
+- **Performance:** 
+    - Enabling OCR can slow barcode decoding performance. Enabling both OCR-A and OCR-B may further slow OCR decoding and reduce accuracy.
+- **Best Practices:** For optimal speed and accuracy, set a precise OCR template, a specific character subset, and use a check digit.
+- **Device Support:** 
+    - **Supported:** All Zebra SD660 platform devices with built-in imagers (such as TC52, TC57, TC72, and TC77) and camera-only models. When OCR is active on camera-only models, the cross-hair aimer in the camera viewfinder changes from red to a larger green cross-hair.
+    - **Not supported:** Bluetooth scanners, SE965-based devices (such as MC3300 and MC9300), Zebra Scanner Expansion Back (ZBack) nor ET51 with integrated scanner. 
+    For more information on Zebra devices based on platform, see [Zebra Platform Devices](https://supportcommunity.zebra.com/s/article/000022440?language=en_US).
+-->
+
+<!--
+Optical character recognition (OCR) allows digital text to be extracted from images. **OCR Params** applies to **OCR A** and/or **OCR B** decoders, when enabled. OCR A and OCR B only supports upper case letters, not lower case letters. OCR decoding is not as secure as barcode. To decrease OCR misdecodes and speed OCR reading, set an accurate OCR template and character subset, and use a check digit. Enabling OCR can slow barcode decoding. Enabling more than one OCR font could also slow OCR decoding and impact OCR decoding accuracy.
+
+**OCR is supported on all Zebra SD660 platform devices with built-in imagers** (such as TC52, TC57, TC72, and TC77). OCR is _not_ supported on camera-only devices, Bluetooth scanners, SE965-based devices (such as MC3300 and MC9300), Zebra Scanner Expansion Back (ZBack) nor ET51 with integrated scanner. For more information on Zebra devices based on platform, see [Zebra Platform Devices](https://supportcommunity.zebra.com/s/article/000022440?language=en_US).
+-->
+
+<p><br></p>
+
+<p>The rest of this section discusses the OCR Params.</p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p><strong>Inverse OCR -</strong> White or light words on a black or dark background. Select an option for decoding inverse OCR:</p>
 
@@ -2279,7 +2728,220 @@ Maximum Length - 100 (Default - 99999999)<br></p>
         <td>This feature sets up multiple templates for OCR decoding. For each template in the multiple template string, use a capital letter X as a separator between the templates. <br><br>For example, set the OCR Template as 99999XAAAAA to decode OCR strings of either 12345 or ABCDE.  </td>
         <td colspan="3">Following are sample templates with descriptions of valid data for each definition. The Field Definition is followed by its description:<br><br>"M"99977&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b>M</b> followed by three digits and two optional digits.<br>"X"997777"X"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b>X</b> followed by two digits, four optional digits, and an X.<br>9959775599 &nbsp;&nbsp;&nbsp;&nbsp; : Two digits followed by any character, a digit, two optional digits, any two characters, and two digits.<br>A55"-"999"-"99 &nbsp;&nbsp; : A letter followed by two characters, a dash, three digits, a dash, and two digits.<br>33A"."99 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Two alphanumeric characters followed by a letter, a period, and two digits.<br>999992991&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Five digits followed by an optional alpha, two digits, and an optional alphanumeric.<br>"PN98"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : Literal field - <b>PN98</b></td>
   </tr>
-    </tbody></table>
+</tbody></table>
+
+<hr>
+
+<h2 id="barcodeparsing" class="anchor"><a class="heading-anchor" href="#barcodeparsing"><span></span></a>Barcode Parsing</h2>
+
+<h3 id="gs1parsing" class="anchor"><a class="heading-anchor" href="#gs1parsing"><span></span></a>GS1 Parsing</h3>
+
+<p><strong>GS1 Parsing</strong> refers to the process of extracting and interpreting information encoded within GS1 barcodes, which represent various product attributes. This typically includes information such as the SSCC (Serial Shipping Container Code), GTIN (Global Trade Item Number), serial number, batch/lot number, and more. </p>
+
+<p>The output of parsed GS1 data may require adjustments to the token-separation character and/or output order. See <a href="../../output/keystroke/">Keystroke Output</a> for more information.</p>
+
+<p><strong>GS1 Parsing</strong> is applied only to barcodes decoded with a recognized GS1 barcode symbology. Barcodes decoded using standard symbologies (such as standard Code 128 or standard QR Code) are not treated as GS1, even if their data string begins with a value that matches a GS1 Application Identifier (AI). This strict symbology requirement prevents standard barcodes from being misinterpreted as GS1 data when the <strong>GS1 Parsing</strong> feature is enabled.</p>
+
+<p>To successfully parse GS1 data, the barcode must be decoded using its specific GS1 barcode symbology. This requires the corresponding decoder to be explicitly enabled in DataWedge’s <a href="#decoderselection">Decoder Selection</a> settings.</p>
+
+<p>The supported GS1 barcode symbologies and their required decoders are outlined below:</p>
+
+<table class="facelift" style="width:100%" border="1" padding="5px">
+  <thead>
+    <tr bgcolor="#dce8ef">
+      <th style="text-align: left;">GS1 Barcode Symbology</th>
+      <th style="text-align: left;">Decoder to Enable</th>
+      <th style="text-align: left;">Enabled by Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left;"><strong>GS1-128</strong> (Reported as EAN-128)</td>
+      <td style="text-align: left;">Code 128</td>
+      <td style="text-align: left;"><strong>Yes</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: left;"><strong>GS1 DataBar</strong></td>
+      <td style="text-align: left;">GS1 DataBar</td>
+      <td style="text-align: left;">No</td>
+    </tr>
+    <tr>
+      <td style="text-align: left;"><strong>GS1 DataBar Limited</strong></td>
+      <td style="text-align: left;">GS1 DataBar Limited</td>
+      <td style="text-align: left;">No</td>
+    </tr>
+    <tr>
+      <td style="text-align: left;"><strong>GS1 DataBar Expanded</strong></td>
+      <td style="text-align: left;">GS1 DataBar Expanded</td>
+      <td style="text-align: left;">No</td>
+    </tr>
+    <tr>
+      <td style="text-align: left;"><strong>GS1 DataMatrix</strong></td>
+      <td style="text-align: left;">GS1 DataMatrix</td>
+      <td style="text-align: left;">No</td>
+    </tr>
+    <tr>
+      <td style="text-align: left;"><strong>GS1 QR Code</strong></td>
+      <td style="text-align: left;">GS1 QR Code</td>
+      <td style="text-align: left;">No</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Note:</strong> If the relevant GS1 decoder is disabled, the scanner defaults to decoding the barcode as a standard symbology. Consequently, the data will not be parsed as GS1, regardless of whether <strong>GS1 Parsing</strong> is enabled in the DataWedge profile. Always verify your Decoder Selection settings if GS1 parsing is failing.</p>
+
+<p>Behavior notes based on DataWedge options:</p>
+
+<ul>
+<li>The GS1 Parsing feature is disabled if the scanning mode is UDI or Document Capture.</li>
+
+<li>When MultiBarcode is enabled, only the first GS1 barcode found is parsed.</li>
+
+<li>When GS1 Parsing is enabled with QR Launch feature, QR Launch takes priority.</li>
+
+<li>If multiple identifiers with the same ID are contained in the GS1 data, only 1 of them is be parsed.</li>
+
+<li>Zebra recommends to add a Key event delay if a token separator is used.</li>
+</ul>
+
+<p>See supported <a href="#gs1applicationidentifiersais">GS1 Application Identifiers</a>.</p>
+
+<h4 id="enabledisablegs1parsing" class="anchor"><a class="heading-anchor" href="#enabledisablegs1parsing"><span></span></a>Enable/Disable GS1 Parsing</h4>
+
+<p>Follow these steps to enable/disable GS1 Parsing:</p>
+
+<ol>
+<li>In DataWedge, open your profile and tap <strong>Configure scanner settings</strong> or <strong>Configure NG scanner settings</strong> (if using MultiBarcode) under Barcode Input.
+<img alt="image" style="height:350px" src="configure_settings.png"></li>
+
+<li>Scroll down and tap <strong>Barcode Parsing.</strong>
+<img alt="image" style="height:400px" src="scanner-config-parsing.png"></li>
+
+<li>Toggle the checkbox to enable GS1 Parsing (disabled by default).
+<img alt="image" style="height:400px" src="gs1-parsing.png"></li>
+</ol>
+
+<h3 id="digitallinkparsing" class="anchor"><a class="heading-anchor" href="#digitallinkparsing"><span></span></a>Digital Link Parsing</h3>
+
+<p><strong>Digital Link Parsing</strong> enables parsing for GS1 Digital Link barcodes. GS1 Digital Link is a global standard for creating web links to access information about a product, location, organization, asset or anything else. It is a URL-based system for encoding information in a way that is easily accessible, shareable, and understandable by both humans and machines.</p>
+
+<p>Parsing GS1 Digital Link involves breaking down the URL into its constituent elements, which represent various attributes of a product. This typically includes information such as the GTIN (Global Trade Item Number), serial number, batch/lot number and more. The output of collected GS1 Digital Link data may require setting adjustments of the token-separation character and/or output order. See <a href="../../output/keystroke/">Keystroke Output</a> for more information. GS1 Digital Link Parsing supports only primary domains, not subdomains, within the URL.</p>
+
+<p>Example of a Digital Link URL (<em>Note: This is NOT a live link</em>):
+<code>https://www.zebra.com//01/09506000134376/10/ZEBRA_LOT/21/985345679654788?17=221231</code></p>
+
+<p>Behavior Notes:</p>
+
+<ul>
+<li>The GS1 Digital Link Parsing feature is disabled if the <a href="#scanningmodes">scanning mode</a> is UDI or Document Capture.</li>
+
+<li>When <a href="../../input/barcode/#scanningmodes-1">MultiBarcode</a> is enabled, only the first digital link barcode detected is parsed.</li>
+
+<li>When GS1 Digital Link Parsing is enabled with the <a href="../../input/barcode/#qrcodelaunchoptions">QR Code Launch</a> feature, QR Code Launch takes priority.</li>
+
+<li>If multiple identifiers with the same ID are contained in the GS1 data, only 1 of them is parsed.</li>
+
+<li>Zebra recommends to add a <a href="../../output/keystroke/#keystrokeoutputsetup">Key event delay</a> if a token separator is used.</li>
+</ul>
+
+<p>See supported <a href="#gs1applicationidentifiersais">GS1 Application Identifiers</a>.</p>
+
+<h4 id="enabledisabledigitallinkparsing" class="anchor"><a class="heading-anchor" href="#enabledisabledigitallinkparsing"><span></span></a>Enable/Disable Digital Link Parsing</h4>
+
+<p>Follow these steps to enable/disable Digital Link Parsing:</p>
+
+<ol>
+<li>In DataWedge, open your profile and tap <strong>Configure scanner settings</strong> or <strong>Configure NG SimulScan settings</strong> (if using MultiBarcode) under Barcode Input.
+<img alt="image" style="height:350px" src="configure_settings.png"></li>
+
+<li>Scroll down and tap <strong>Barcode Parsing.</strong>
+<img alt="image" style="height:400px" src="scanner-config-parsing.png"></li>
+
+<li>Toggle the checkbox to enable Digital Link Parsing (disabled by default).
+<img alt="image" style="height:400px" src="digital-link-parsing.png"></li>
+</ol>
+
+<h3 id="gs1applicationidentifiersais" class="anchor"><a class="heading-anchor" href="#gs1applicationidentifiersais"><span></span></a>GS1 Application Identifiers (AIs)</h3>
+
+<p>DataWedge supports the following GS1 Application Identifiers for parsing:</p>
+
+<table class="facelift" style="width:100%" border="1" padding="5px">
+    <tbody><tr bgcolor="#dce8ef">
+        <th>Application<br>Identifiers<br>(AIs)</th>
+        <th>GS1 Data Title</th>
+        <th>Regular Expression</th>
+    </tr>
+    <tr>
+        <td>NA</td>
+        <td>Digital Link Domain</td>
+        <td></td>
+  </tr>
+    <tr>
+        <td>00</td>
+        <td>Serial Shipping Container Code (SSCC)</td>
+        <td>^00(\d{18})$</td>
+  </tr>
+    <tr>
+        <td>01</td>
+        <td>Device Identifier (GTIN) </td>
+        <td>^01(\d{14})$</td>
+   </tr>
+    <tr>
+        <td>02</td>
+        <td>Global Trade Item Number (GTIN) of contained trade items (CONTENT) </td>
+        <td>^02(\d{14})$</td>
+   </tr>
+    <tr>
+        <td>10</td>
+        <td>Batch or lot number (BATCH/LOT) </td>
+        <td>^10([\x21-\x22\x25-\x2F\x30-\x39\x3A-\x3F\x41-\x5A\x5F\x61-\x7A]{0,20})$</td>
+   </tr>
+    <tr>
+        <td>11</td>
+        <td>Production date (YYMMDD) (PROD DATE) </td>
+        <td>^11(\d{6})$</td>
+   </tr>
+    <tr>
+        <td>15</td>
+        <td>Best before date (YYMMDD) (BEST BEFORE or BEST BY)</td>
+        <td>^15(\d{6})$</td>
+   </tr>
+    <tr>
+        <td>17</td>
+        <td>Expiration date (YYMMDD) (USE BY OR EXPIRY) </td>
+        <td>^17(\d{6})$</td>
+   </tr>
+    <tr>
+        <td>21</td>
+        <td>Serial number (SERIAL) </td>
+        <td>^21([\x21-\x22\x25-\x2F\x30-\x39\x3A-\x3F\x41-\x5A\x5F\x61-\x7A]{0,20})$</td>
+   </tr>
+       <tr>
+        <td>30</td>
+        <td>Variable count of items (variable measure trade item) (VAR. COUNT)</td>
+        <td>^30(\d{0,8})$</td>
+   </tr>
+       <tr>
+        <td>37</td>
+        <td>Count of trade items or trade item pieces contained in a logistic unit (COUNT) </td>
+        <td>^37(\d{0,8})$</td>
+   </tr>
+       <tr>
+        <td>91</td>
+        <td>Company internal information (INTERNAL) </td>
+        <td>^91([\x21-\x22\x25-\x2F\x30-\x39\x3A-\x3F\x41-\x5A\x5F\x61-\x7A]{0,90})$</td>
+   </tr>
+       <tr>
+        <td>400</td>
+        <td>Customers purchase order number (ORDER NUMBER) </td>
+        <td>^400([\x21-\x22\x25-\x2F\x30-\x39\x3A-\x3F\x41-\x5A\x5F\x61-\x7A]{0,30})$</td>
+   </tr>
+       <tr>
+        <td>420</td>
+        <td>Ship to / Deliver to postal code within a single postal authority (SHIP TO POST) </td>
+        <td>^420([\x21-\x22\x25-\x2F\x30-\x39\x3A-\x3F\x41-\x5A\x5F\x61-\x7A]{0,20})$</td>
+   </tr>
+</tbody></table>
 
 <hr>
 
@@ -2333,7 +2995,8 @@ Maximum Length - 100 (Default - 99999999)<br></p>
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    <br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <div class="col-sm-2">
                         <!--

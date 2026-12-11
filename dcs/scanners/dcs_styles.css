@@ -1,7 +1,9 @@
 /*
-    File        : dcs_styles.css
-    Description : DCS content specific styles
-    Author      : Eranga Tennakoon - GQCD86 
+    File Name       : dcs_styles.css
+    Description     : DCS content specific styles
+    Author          : Eranga Tennakoon - GQCD86 
+    Release Notes   :
+        05/12/2024 - Tab controls added for code segments (Objective C and Swift for iOS SDK)
 */
 
 /*
@@ -16,6 +18,7 @@ table.hovertable {
     border-color: #000000;
     border-collapse: collapse;
 }
+
 table.hovertable th {
     background-color:#d1d4d5;
     border-width: 1px;
@@ -24,9 +27,11 @@ table.hovertable th {
     border-color: #000000;
     text-align: center;
 }
+
 table.hovertable tr {
     /*background-color:#d4e3e5;*/
 }
+
 table.hovertable td {
     border-width: 1px;
     padding: 4px;
@@ -34,6 +39,37 @@ table.hovertable td {
     border-color: #000000;
     vertical-align: top;
 }
+
+table.tbl_mini {
+    /*font-family: verdana,arial,sans-serif;
+    font-size:11px;*/
+    color:#333333;
+    border-width: 1px;
+    border-color: #000000;
+    border-collapse: collapse;
+}
+
+table.tbl_mini th {
+    background-color:#d1d4d5;
+    border-width: 1px;
+    padding: 4px;
+    border-style: solid;
+    border-color: #000000;
+    text-align: left;
+}
+
+table.tbl_mini tr {
+    /*background-color:#d4e3e5;*/
+}
+
+table.tbl_mini td {
+    border-width: 1px;
+    padding: 4px;
+    border-style: solid;
+    border-color: #000000;
+    vertical-align: top;
+}
+
 .center {
     display: block;
     margin-left: auto;
@@ -99,4 +135,408 @@ ul#scanners_list {
     border-radius: 5px; 
     box-sizing: border-box;
     border: 1px solid #cccccc;
+}
+
+/*
+    Following sections defines the styles in tab pages.
+*/
+
+/* Style tab links */
+.tablink {
+    background-color: white;
+    color: white;
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 17px;
+    /*width: 25%;
+    border: 2px solid #eeeeee;*/
+  }
+  
+  .tablink:hover {
+    background-color: white;
+    border-bottom: 2px solid #777;
+  }
+  
+  /* Style the tab content (and add height:100% for full page content) */
+  .tabcontent {
+    /*color: white;*/
+    display: none;
+    padding: 0px 20px;
+    height: 100%;
+  }
+
+  .container_sections{
+    /*padding-left: 225px;*/
+    /*margin: 0px;
+  position: absolute;
+  top: 22%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);*/
+  width: 50%;
+  margin: 0 auto;
+  }
+  
+  #tab_windows {}
+  #tab_linux {}
+  #tab_android {}
+  #tab_ios {}
+
+  #sections_inner {
+    width:100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-content: center;
+  }
+
+  #sections_outer {
+
+  }
+
+  .verticalTableHeader {
+    text-align:center;
+    white-space:nowrap;
+    transform-origin:50% 50%;
+    transform: rotate(90deg);
+
+}
+.verticalTableHeader:before {
+    content:'';
+    padding-top:110%;/* takes width as reference, + 10% for faking some extra padding */
+    display:inline-block;
+    vertical-align:middle;
+}
+.important_text {
+    font-family: Consolas,monaco,monospace;
+    /* font-size: .875rem; */
+    color: #f0506e;
+    white-space: nowrap;
+    padding: 2px 6px;
+}
+
+.alert-important {
+    background-color: #fff3cd;
+    border-left: 5px solid #ff6b6b;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.alert-important::before {
+    content: "⚠️";
+    font-size: 2.5em;
+    flex-shrink: 0;
+}
+
+.alert-important-text {
+    font-size: 1.4rem;
+    color: #333;
+    margin: 0;
+    line-height: 3;
+}
+
+.alert-important-text strong {
+    color: #d32f2f;
+    font-weight: 600;
+}
+
+/*
+    Following section defines the styles for tab controls for multiple code segments.
+*/
+
+.tab-container {
+    margin-bottom: 20px;
+}
+.tab-header {
+    display: flex;
+}
+.tab {
+    cursor: pointer;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+.tab.active {
+    background-color: #000;
+    color: #fff;
+}
+.tab-content {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 0 5px 5px 5px;
+    display: none;
+    /*background-color: #ccc;*/
+}
+.tab-content.active {
+    display: block;
+}
+
+/*
+    Following section defined the styles of the 'Copy' and 'Download' options/buttons of code snippets.
+*/
+
+.code-container {
+    position: relative;
+    border-radius: 5px;
+}
+
+.button {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    background-color: #f8f8f2;
+    color: #000000;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.copy-button {
+    top: 10px;
+    margin-right: 35px;
+}
+
+.copy-button:hover {
+    /* background-color: #000000;
+    color: #ffffff; */
+}
+
+.download-button {
+    right: 10px;
+    top: 10px;
+}
+
+.button img {
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+}
+
+/*
+    Following section defines the styles for page redirect text.
+*/
+.redirect-container {
+   transform: translate(-50%, -50%); /* Shift back by half its size for true centering */
+   text-align: center; /* Center text inside the div */
+   padding: 20px;
+   background-color: #ffffff;
+   border-radius: 8px;
+   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+   margin-left: 50%;
+   margin-top: 15%;
+}
+.redirect-container p {
+   font-size: 15px;
+   margin: 10px 0;
+   color: #333;
+}
+.redirect-container a {
+   color: #0066cc;
+   text-decoration: none;
+}
+.redirect-container a:hover {
+   text-decoration: underline;
+}
+
+/*
+    Following section defines the styles to format individual columns of tables.
+*/
+
+/*
+    Path - iot-connector/about/
+    Columns - Windows, Linux
+*/
+.tblCentered-IoT-COM tr th:nth-child(2), 
+.tblCentered-IoT-COM tr td:nth-child(2),
+.tblCentered-IoT-COM tr th:nth-child(3),
+.tblCentered-IoT-COM tr td:nth-child(3) {
+    text-align: center;
+}
+
+/*
+    Path    - maui/getting-started/
+    Table   - No 4
+    Columns - Attribute Values
+*/
+.tblCentered-Battery-Stats tr th:nth-child(2), 
+.tblCentered-Battery-Stats tr td:nth-child(2) {
+    text-align: center;
+}
+
+/*
+    Path    - datawedge-windows/about/
+    Table   - No 1
+    Columns - Windows Support
+*/
+.tblCentered-DWS-COM tr th:nth-child(2), 
+.tblCentered-DWS-COM tr td:nth-child(2) {
+    text-align: center;
+}
+
+.tblCentered-ADF tr td:nth-child(3),
+.tblCentered-ADF tr td:nth-child(4),
+.tblCentered-ADF tr td:nth-child(5) {
+    text-align: center;
+}
+
+/*.tblCentered-appendix-criteria tr td:nth-child(3),
+.tblCentered-appendix-criteria tr td:nth-child(4) {
+    text-align: center;
+    width: 140px;
+}*/
+
+.tblCentered-appendix-criteria td.centered {
+    text-align: center;
+    width: 140px;
+}
+
+
+/*
+    The following section defines the basic HTML tag formatting.
+*/
+
+.center-bold-italic {
+  text-align: center;    /* Center horizontally */
+  font-weight: bold;     /* Bold */
+  font-style: italic;    /* Italic */
+}
+
+/*
+    Heading-anchor "copy link" icon - MAIN (h1) SECTION HEADERS ONLY.
+
+    Every heading across dcs/scanners carries this markup:
+        <hN class="anchor"><a class="heading-anchor" href="#id"><span></span></a>Heading Text</hN>
+    The link itself stays in the markup on every heading level (h1-h4) for
+    back-compat, but it is only ever made visible on h1 "main section" titles
+    (About, ADF 2.0 Guide, Appendix, etc.) - sub-headings are left untouched so
+    the page doesn't get an icon on every single heading.
+
+    On h1, the icon sits AFTER the heading text (reordered via flexbox, since
+    the <a> itself is first in the markup) and vertically centered with it. No
+    background change on hover - just the icon fading in/out.
+
+    dcs_script.js turns a click into a copy-to-clipboard action (instead of
+    letting the browser navigate) and injects the .heading-anchor-tooltip
+    bubble styled below, so the hover text and "Copied!" confirmation don't
+    rely on the native, unstylable title="" attribute.
+*/
+.heading-anchor {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    opacity: 0;
+    font-size: 0.5em;
+    line-height: 1;
+    color: #999;
+    text-decoration: none;
+    vertical-align: middle;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+.heading-anchor::before {
+    font-family: 'FontAwesome';
+    content: "\f0c1";
+}
+.heading-anchor:hover,
+.heading-anchor:focus {
+    color: #005580;
+}
+
+h1.anchor {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+h1.anchor .heading-anchor {
+    order: 2;
+    margin-left: 10px;
+}
+h1.anchor:hover .heading-anchor,
+h1.anchor:focus-within .heading-anchor,
+h1.anchor .heading-anchor:focus {
+    opacity: 1;
+}
+
+/* Tooltip bubble injected by dcs_script.js next to the heading-anchor icon */
+.heading-anchor-tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%) translateY(4px) scale(0.9);
+    transform-origin: bottom center;
+    margin-bottom: 8px;
+    background: #333;
+    color: #fff;
+    font-size: 12px;
+    font-weight: normal;
+    text-transform: none;
+    padding: 4px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+}
+.heading-anchor-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #333;
+}
+.heading-anchor:hover .heading-anchor-tooltip,
+.heading-anchor:focus .heading-anchor-tooltip,
+.heading-anchor-tooltip.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+/* Forces the tooltip closed a few seconds after a copy, even while the
+   mouse is still hovering the icon (otherwise :hover above would keep
+   "Copied!" open indefinitely until the reader moves away). Cleared on
+   mouseleave so the next hover shows the normal tooltip again. */
+.heading-anchor-tooltip.suppressed { opacity: 0 !important; }
+.heading-anchor-tooltip.copied { background: #2e7d32; }
+.heading-anchor-tooltip.copied::after { border-top-color: #2e7d32; }
+
+/* Phone-width overflow guard for the single-page layouts (#page-content).
+   Anything wider than the screen - a wide table, a long registry path or
+   URL - makes the browser widen the layout viewport and shrink the page,
+   leaving a blank strip on the right where the fixed "Back to Top" button
+   sits. Let long unbroken strings wrap, and let each table scroll sideways
+   inside the content column instead of pushing the page wider. */
+@media (max-width: 767px) {
+    #page-content {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+    /* Bootstrap sets code { white-space: nowrap }, so a long inline code
+       string cannot wrap. Code inside <pre> keeps its own scrolling. */
+    #page-content :not(pre) > code {
+        white-space: normal;
+    }
+    #page-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+/* Inline code (e.g. registry paths, API names) rendered at 62.5% of the
+   surrounding text and was hard to read. Match the surrounding text size.
+   Code inside <pre> blocks is unaffected. */
+#page-content :not(pre) > code {
+    font-size: 1em;
 }

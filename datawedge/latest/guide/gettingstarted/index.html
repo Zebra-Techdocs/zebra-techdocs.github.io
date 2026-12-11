@@ -68,7 +68,11 @@
                         <li class="navbar-text pull-left"><strong><a href="/">TechDocs Home</a></strong></li>
                         <p class="navbar-text">
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                         </p>
 
                     </ul>
@@ -79,42 +83,74 @@
 
 
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/about">
+=======
+                            <a href="/datawedge/15-0/guide/about">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     About
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/gettingstarted">
+=======
+                            <a href="/datawedge/15-0/guide/gettingstarted">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Get Started
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/profiles">
+=======
+                            <a href="/datawedge/15-0/guide/profiles">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Profiles
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/programmers-guides">
+=======
+                            <a href="/datawedge/15-0/guide/programmers-guides">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Guides
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/matrix">
+=======
+                            <a href="/datawedge/15-0/guide/matrix">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Feature Matrix
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/api">
+=======
+                            <a href="/datawedge/15-0/guide/api">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     APIs
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/samples">
+=======
+                            <a href="/datawedge/15-0/guide/samples">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     Samples
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/guide/faq">
+=======
+                            <a href="/datawedge/15-0/guide/faq">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     FAQ
                             </a>
                         </li>
@@ -124,7 +160,11 @@
                             </a>
                         </li>
                         <li>
+<<<<<<< HEAD
                             <a href="/datawedge/11-4/search">
+=======
+                            <a href="/datawedge/15-0/search">
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -247,7 +287,11 @@
                                     <h1 id="get-started" class="anchor"><a class="heading-anchor" href="#get-started"><span></span></a>Get Started</h1>
                                     <p>
                                             DataWedge
+<<<<<<< HEAD
                                             11.4
+=======
+                                            15.0
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                     </p>
                                 </div>
                             </section>                    
@@ -262,24 +306,17 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p>DataWedge provides the capability for any application on Zebra devices to easily capture data from various input sources (such as barcode scanner, RFID and voice) and optionally manipulate the data as needed based on simple options or complex rules. DataWedge actions and settings are controlled using DataWedge profiles configured either from the UI or programmatically using Android intents. When an application activity is displayed in the foreground, DataWedge automatically detects which profile the app or activity is associated to and applies the configuration from the profile. There are 2 approaches to interacting with DataWedge:</p>
+<p>DataWedge provides the capability for any application on Zebra devices to easily capture data from various input sources (such as barcode scanner, RFID and voice) and optionally manipulate the data as needed based on simple options or complex rules. DataWedge actions and settings are controlled using DataWedge profiles configured either from the UI or programmatically using Android intents. When an application activity is displayed in the foreground, DataWedge automatically detects which profile the app or activity is associated to and applies the configuration from the profile.</p>
+
+<p>DataWedge use is based on the following roles:</p>
 
 <ul>
-<li><strong>No-Code</strong> - No coding is required. DataWedge captures the data and automatically delivers it to the application based on the configured profile. Create a <a href="../profiles">profile</a> through the DataWedge UI to control how the data is captured and processed. Associate the app/activity to the profile and set the output to <a href="../output/keystroke">Keystroke</a> to deliver the captured data to the app when it is in the foreground.</li>
+<li><strong><a href="#administratoruserrole">Administrator or User</a> -</strong> configure DataWedge through the UI to capture data and deliver it to a specified app; no coding needed</li>
 
-<li><strong>DataWedge Integration</strong> - Develop data capture apps based on one of the following approaches:
-
-
-<ul>
-<li><strong>Low-Code</strong> - Basic method to receive data from generic Android <a href="../output/intent">intents</a> via broadcast receiver, service or activity without the need for finer control of scanning or data processing. Refer to <a href="../samples/basicintent1">basic intent sample app</a>.</li>
-
-<li><strong><a href="../api">DataWedge APIs</a></strong> - Use intents to control DataWedge settings and specify how the data is captured, processed, and delivered to the app without concern of the underlying hardware.</li></ul>
-</li>
+<li><strong><a href="#developerrole">Developer</a> -</strong> develop apps to capture data using Android intents</li>
 </ul>
 
-<p><strong><em>Zebra strongly recommends the use of DataWedge for all applications that require barcode scanning.</em></strong> While Zebra will continue to support EMDK Barcode APIs, the efficiency and feature richness of intent-based interfaces make it a simpler alternative to app development than using EMDK Barcode APIs. Developing EMDK apps require a thorough knowledge of scanning APIs - designing and coding EMDK apps can be time consuming due to its higher level of difficulty. DataWedge offers a simpler interface, better API ease-of-use and flexibility. DataWedge data may be retrieved from any application regardless of the underlying application technology (e.g. Java, Xamarin, any cross-platform framework that supports intents). EMDK provides a subset of DataWedge features. See <a href="/help/#datawedgevsemdkcomparison">DataWedge vs EMDK Comparison table</a> for more information.</p>
-
-<p><strong>Important: Control of barcode scanning hardware is exclusive.</strong> If an app uses EMDK for scanning, it takes priority over DataWedge and scanning still takes place. If this EMDK app does not relinquish control of the scanner, it prevents apps that rely on DataWedge from scanning. Therefore, it is important to understand how to take control of a device's scanner hardware and, if necessary, release it to other apps when scanning is complete.</p>
+<p>This section serves as a guide to DataWedge features and functionality.</p>
 
 <hr>
 
@@ -299,6 +336,11 @@
 <li>Use optical character recognition (<a href="../input/workflow/#ocrwedge">OCR</a>) to automatically capture text and convert it to digital data for delivery to any app for special use cases, e.g. reading license plates, vehicle identification numbers (VIN), tire identification numbers (TIN), utility meters and identification documents</li>
 
 <li>Use <a href="../input/workflow/#freeformocr">Free-Form OCR</a> to capture printed text from a free-form image using the built-in scanner</li>
+<<<<<<< HEAD
+=======
+
+<li><a href="../input/barcode/#barcodehighlighting">Barcode Highlighting</a> provides on-screen feedback by highlighting barcodes based on defined rules to identify the barcode being captured and aid in finding items.</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li>Read radio-frequency identification (RFID) tags with <a href="../input/rfid">RFID Input</a></li>
 
@@ -359,7 +401,7 @@
 
 <p><strong><a href="../profiles">Profiles and Plugins</a></strong> form the basis of most DataWedge functionality. Profiles include all the information about how DataWedge should behave when providing data capture services for a particular application. Much of that information comes from Plugins, which determine how the data will be input, processed and output.</p>
 
-<p>Each Profile generally contains four elements:</p>
+<p>A DataWedge Profile contains four main components:</p>
 
 <ul>
 <li><strong>Input Plugin -</strong> determines how data should be acquired (e.g. barcode scanner)</li>
@@ -371,12 +413,15 @@
 <li><strong>Associated Application/Activity -</strong> specifies the app/activity for the profile to be applied to</li>
 </ul>
 
+<p><img alt="image" style="height:450px" src="./dw_profile.jpg"></p>
+
+<!--
+_<b>DataWedge Profile.</b> When the associated app/activity is in the foreground, DataWedge loads the Profile and performs actions to acquire (input), format (process), if needed, and deliver (output) the data based on the Profile configuration. Data Capture Plus and Enterprise Keyboard Configuration are optional separate utilities that perform specific functions for the app/activity. See [Profiles](../profiles) for more information._ -->
+
 <!-- When associated with an app, DataWedge can be invoked to scan and acquire the data, format or append it in a specified way, and pass it to the associated app when the app comes to the foreground. DataWedge also includes Profile0, which works with any unassociated application that comes to the foreground. Profile0 contains baseline settings that can be tailored to suit individual needs. This allows DataWedge to be used out of the box with little or no setup.
 -->
 
-<p><strong><a href="../profiles">DataWedge profile</a> -</strong> Each app that uses DataWedge is associated with a DataWedge profile, which contains options that determine how the data is to be acquired (input), processed (data formatting), and delivered to the receiving app (output). These options are referred to as plugins (e.g. barcode input plugin). DataWedge continually monitors the foreground application - when it detects a change to the foreground app, it activates the appropriate profile associated with the app, if one exists. If the app is not associated with any profile, <strong><em>Profile0</em></strong> is the default generic profile that takes effect. A profile can be <a href="../settings/#exportaprofile">exported</a> so the same DataWedge configurations can be deployed across multiple devices.</p>
-
-<p>For example, there are two different apps that exist on a device that use DataWedge to capture data. Both apps send an Intent whenever data needs to be captured, the action of that Intent being different for each app. By creating two separate DataWedge profiles, each containing different settings for the Intent plugin, both apps can be used seemlessly to capture different types of data.</p>
+<p><strong><a href="../profiles">DataWedge profile</a> -</strong> Each app that uses DataWedge must be associated with a DataWedge profile, which contains options that determine how the data is to be acquired (input), processed (data formatting), and delivered to the receiving app (output). These options are referred to as plugins. DataWedge continually monitors the foreground application - when it detects a change to the foreground app, it activates the appropriate profile associated with the app, if one exists. If the app is not associated with any profile, <strong><em>Profile0</em></strong> is the default generic profile that takes effect. A profile can be <a href="../settings/#exportaprofile">exported</a> so the same DataWedge configurations can be deployed across multiple devices.</p>
 
 <!--
 For example, "App A" might require a TAB to be sent after each dataset is passed from DataWedge, "App B" might require the ENTER key to be pressed instead. Through Profiles, DataWedge can be configured to process the same set of captured data according to the requirements of any number of individual applications. Alternatively, a single Profile can be created and associated with many applications, acquiring and processing data in the same way for all. -->
@@ -454,14 +499,44 @@ The app now uses DataWedge for barcode data acquisition. Test and adjust input, 
 
 <hr>
 
-<h2 id="howdoi" class="anchor"><a class="heading-anchor" href="#howdoi"><span></span></a>How Do I...?</h2>
+<h2 id="administratoruserrole" class="anchor"><a class="heading-anchor" href="#administratoruserrole"><span></span></a>Administrator &amp; User Role</h2>
+
+<p>System administrators or end users can configure DataWedge through the UI to capture data and deliver it to a specified app. No coding is needed. Use the DataWedge UI to create profiles and configure settings. DataWedge captures the data and automatically delivers it to the specified application based on the configured profile.</p>
+
+<p>General steps to create and configure a profile:</p>
+
+<ul>
+<li>Create a <a href="../profiles">profile</a> through the DataWedge UI to control how the data is captured and processed.</li>
+
+<li>Associate the app/activity to the profile.</li>
+
+<li>Set the output to <a href="../output/keystroke">Keystroke</a> to deliver the captured data to the app when it is in the foreground.</li>
+</ul>
+
+<p>For security, administrators can prevent apps from accessing DataWedge intent APIs by allowing only approved apps to be granted API access; see <a href="../programmers-guides/secure-intent-apis/">Control Access to DataWedge intent APIs guide</a>. This involves the use of <a href="/mx/datawedgemgr">DataWedge Manager (DataWedgeMgr)</a> from MX, which also allows control of the following:</p>
+
+<ul>
+<li>Access to DataWedge user interface</li>
+
+<li>Auto-import of DataWedge settings</li>
+
+<li>Import of NG SimulScan Template</li>
+</ul>
+
+<p><br></p>
+
+<h3 id="howdoi" class="anchor"><a class="heading-anchor" href="#howdoi"><span></span></a>How Do I...?</h3>
+
+<p>This section provides step-by-step procedures to perform common tasks in the DataWedge UI for administrators and end users.</p>
 
 <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+
+<b>Data Capture: </b><br>
 
   <div class="panel panel-default">
     <div class="panel-heading panel-heading-custom" role="tab" id="scanBarcode">
       <h4 class="panel-title anchor" id="-scan-barcodes-from-the-integrated-barcode-scanner-camera-or-a-connected-peripheral-"><a class="heading-anchor" href="#-scan-barcodes-from-the-integrated-barcode-scanner-camera-or-a-connected-peripheral-"><span></span></a>
-        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseBarcode" aria-expanded="false" aria-controls="collapseBarcode">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseBarcode" aria-expanded="false" aria-controls="collapseBarcode"><img src="chevron-down.svg" style="display:inline">
           Scan barcodes from the integrated barcode scanner, camera, or a connected peripheral
         </a>
       </h4>
@@ -527,9 +602,391 @@ The app now uses DataWedge for barcode data acquisition. Test and adjust input, 
   </div>
 
   <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="msr">
+      <h4 class="panel-title anchor" id="-capture-data-from-a-magnetic-stripe-reader-msr-to-read-cards-such-as-a-credit-or-debit-card-"><a class="heading-anchor" href="#-capture-data-from-a-magnetic-stripe-reader-msr-to-read-cards-such-as-a-credit-or-debit-card-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseMsr" aria-expanded="false" aria-controls="collapseMsr"><img src="chevron-down.svg" style="display:inline">
+          Capture data from a Magnetic Stripe Reader (MSR) to read cards, such as a credit or debit card
+        </a>
+      </h4>
+    </div>
+    <div id="collapseMsr" class="panel-collapse collapse" role="tabpanel" aria-labelledby="msr">
+      <div class="panel-body">
+              <!-- panel-body begin -->
+            <a href="../createprofile/">Create a profile</a> specifying the input, process, output, and associated app(s). Alternatively, use Profile0, the default generic profile that applies to any app that comes to the foreground that is not associated with a profile. See <a href="../profiles/">Profiles</a> for more information.
+            <ul>
+                <li>Enable <a href="../input/msr/">MSR Input</a> to capture the data. Specify the capture settings as needed.</li>
+                <li>Enable <a href="../output/intent/">Intent Output</a> to collect data and pass it programmatically to an app using <a href="../api/">DataWedge intent APIs</a>.
+                    <ul>
+                        <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                            <ul>
+                                <li>Add prefix to the data</li>
+                                <li>Add suffix to the data</li>
+                                <li>Send data as hexadecimal</li>
+                                <li>Append a TAB character</li>
+                                <li>Append an ENTER character</li>
+                            </ul>
+                        </li>
+                        <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                    </ul>
+                </li>
+            </ul>
+            <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="rfid">
+      <h4 class="panel-title anchor" id="-capture-data-from-radio-frequency-identification-rfid-tags-using-integrated-rfid-zebra-mobile-computers-"><a class="heading-anchor" href="#-capture-data-from-radio-frequency-identification-rfid-tags-using-integrated-rfid-zebra-mobile-computers-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseRfid" aria-expanded="false" aria-controls="collapseRfid"><img src="chevron-down.svg" style="display:inline">
+          Capture data from Radio-frequency identification (RFID) tags using integrated RFID Zebra mobile computers
+        </a>
+      </h4>
+    </div>
+    <div id="collapseRfid" class="panel-collapse collapse" role="tabpanel" aria-labelledby="rfid">
+      <div class="panel-body">
+              <!-- panel-body begin -->
+             <a href="../createprofile/">Create a profile</a> specifying the input, process, output, and associated app(s).  Alternatively, use Profile0, the default generic profile that applies to any app that comes to the foreground that is not associated with a profile. See <a href="../profiles/">Profiles</a> for more information.
+            <ul>
+                <li>Enable <a href="../input/rfid/">RFID Input</a> to capture the data. Specify the capture settings as needed.</li>
+                <li>Select an output method:
+                    <ul>
+                        <li>Enable <a href="../output/keystroke/">Keystroke Output</a> to collect the data and deliver it as a series of keystrokes, eliminating the need for any application coding.
+                            <ul>
+                                <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                    <ul>
+                                        <li>Add prefix to the data</li>
+                                        <li>Add suffix to the data</li>
+                                        <li>Send data as hexadecimal</li>
+                                        <li>Append a TAB character</li>
+                                        <li>Append an ENTER character</li>
+                                    </ul>
+                                </li>
+                                <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                            </ul>
+                        </li>
+                        <li>Enable <a href="../output/intent/">Intent Output</a> to collect data and pass it programmatically to an app using <a href="../api/">DataWedge intent APIs</a>.
+                            <ul>
+                                <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                    <ul>
+                                        <li>Add prefix to the data</li>
+                                        <li>Add suffix to the data</li>
+                                        <li>Send data as hexadecimal</li>
+                                        <li>Append a TAB character</li>
+                                        <li>Append an ENTER character</li>
+                                    </ul>
+                                </li>
+                                <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                            </ul>
+                        </li>
+                        <li>Enable <a href="../output/ip">Internet Protocol (IP) Output</a> to collect data and pass it to a specific IP address and port using TCP or UDP.
+                            <ul>
+                                <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                    <ul>
+                                        <li>Add prefix to the data</li>
+                                        <li>Add suffix to the data</li>
+                                        <li>Send data as hexadecimal</li>
+                                        <li>Append a TAB character</li>
+                                        <li>Append an ENTER character</li>
+                                    </ul>
+                                </li>
+                                <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="serial">
+      <h4 class="panel-title anchor" id="-capture-data-from-a-scanner-or-other-device-connected-to-a-serial-port-"><a class="heading-anchor" href="#-capture-data-from-a-scanner-or-other-device-connected-to-a-serial-port-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseSerial" aria-expanded="false" aria-controls="collapseSerial"><img src="chevron-down.svg" style="display:inline">
+          Capture data from a scanner or other device connected to a serial port
+        </a>
+      </h4>
+    </div>
+    <div id="collapseSerial" class="panel-collapse collapse" role="tabpanel" aria-labelledby="serial">
+      <div class="panel-body">
+      <!-- panel-body begin -->
+        <a href="../createprofile/">Create a profile</a> specifying the input, process, output, and associated app(s).  Alternatively, use Profile0, the default generic profile that applies to any app that comes to the foreground that is not associated with a profile. See <a href="../profiles/">Profiles</a> for more information.
+        <ul>
+            <li>Enable <a href="../input/serial/">Serial Input</a> to capture the data. Specify the capture settings as needed.</li>
+            <li>Select an output method:
+                <ul>
+                    <li>Enable <a href="../output/keystroke/">Keystroke Output</a> to collect the data and deliver it as a series of keystrokes, eliminating the need for any application coding.
+                        <ul>
+                            <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                <ul>
+                                    <li>Add prefix to the data</li>
+                                    <li>Add suffix to the data</li>
+                                    <li>Send data as hexadecimal</li>
+                                    <li>Append a TAB character</li>
+                                    <li>Append an ENTER character</li>
+                                </ul>
+                            </li>
+                            <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                        </ul>
+                    </li>
+                    <li>Enable <a href="../output/intent/">Intent Output</a> to collect data and pass it programmatically to an app using <a href="../api/">DataWedge intent APIs</a>.
+                    <ul>
+                        <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                            <ul>
+                                <li>Add prefix to the data</li>
+                                <li>Add suffix to the data</li>
+                                <li>Send data as hexadecimal</li>
+                                <li>Append a TAB character</li>
+                                <li>Append an ENTER character</li>
+                            </ul>
+                        </li>
+                        <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                    </ul>
+                    </li>
+                     <li>Enable <a href="../output/ip">Internet Protocol (IP) Output</a> to collect data and pass it to a specific IP address and port using TCP or UDP.
+                        <ul>
+                            <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                <ul>
+                                    <li>Add prefix to the data</li>
+                                    <li>Add suffix to the data</li>
+                                    <li>Send data as hexadecimal</li>
+                                    <li>Append a TAB character</li>
+                                    <li>Append an ENTER character</li>
+                                </ul>
+                            </li>
+                            <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                        </ul>
+                     </li>
+                </ul>
+            </li>
+        </ul>
+        <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+<div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="voice">
+      <h4 class="panel-title anchor" id="-use-voice-capture-to-acquire-data-with-voice-input-converting-spoken-entries-into-keystrokes-"><a class="heading-anchor" href="#-use-voice-capture-to-acquire-data-with-voice-input-converting-spoken-entries-into-keystrokes-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseVoice" aria-expanded="false" aria-controls="collapseVoice"><img src="chevron-down.svg" style="display:inline">
+          Use voice capture to acquire data with voice input, converting spoken entries into keystrokes
+        </a>
+      </h4>
+    </div>
+    <div id="collapseVoice" class="panel-collapse collapse" role="tabpanel" aria-labelledby="voice">
+      <div class="panel-body">
+      <!-- panel-body begin -->
+        <a href="../createprofile/">Create a profile</a> specifying the input, process, output, and associated app(s).  Alternatively, use Profile0, the default generic profile that applies to any app that comes to the foreground that is not associated with a profile. See <a href="../profiles/">Profiles</a> for more information.
+        <ul>
+            <li>Enable <a href="../input/voice/">Voice Input</a> to capture the data. Specify the capture settings as needed.</li>
+            <li>Select an output method:
+                <ul>
+                    <li>Enable <a href="../output/keystroke/">Keystroke Output</a> to collect the data and deliver it as a series of keystrokes, eliminating the need for any application coding.
+                        <ul>
+                            <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                <ul>
+                                    <li>Add prefix to the data</li>
+                                    <li>Add suffix to the data</li>
+                                    <li>Send data as hexadecimal</li>
+                                    <li>Append a TAB character</li>
+                                    <li>Append an ENTER character</li>
+                                </ul>
+                            </li>
+                            <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                        </ul>
+                    </li>
+                    <li>Enable <a href="../output/intent/">Intent Output</a> to collect data and pass it programmatically to an app using <a href="../api/">DataWedge intent APIs</a>.
+                    <ul>
+                        <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                            <ul>
+                                <li>Add prefix to the data</li>
+                                <li>Add suffix to the data</li>
+                                <li>Send data as hexadecimal</li>
+                                <li>Append a TAB character</li>
+                                <li>Append an ENTER character</li>
+                            </ul>
+                        </li>
+                        <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                    </ul>
+                    </li>
+                     <li>Enable <a href="../output/ip">Internet Protocol (IP) Output</a> to collect data and pass it to a specific IP address and port using TCP or UDP.
+                        <ul>
+                            <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                <ul>
+                                    <li>Add prefix to the data</li>
+                                    <li>Add suffix to the data</li>
+                                    <li>Send data as hexadecimal</li>
+                                    <li>Append a TAB character</li>
+                                    <li>Append an ENTER character</li>
+                                </ul>
+                            </li>
+                            <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                        </ul>
+                     </li>
+                </ul>
+            </li>
+        </ul>
+        <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="multibarcode">
+      <h4 class="panel-title anchor" id="-capture-multiple-unique-barcodes-in-a-single-scan-also-known-as-multibarcode-"><a class="heading-anchor" href="#-capture-multiple-unique-barcodes-in-a-single-scan-also-known-as-multibarcode-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseMultibarcode" aria-expanded="false" aria-controls="collapseMultibarcode"><img src="chevron-down.svg" style="display:inline">
+          Capture multiple, unique barcodes in a single scan, also known as Multibarcode
+        </a>
+      </h4>
+    </div>
+    <div id="collapseMultibarcode" class="panel-collapse collapse" role="tabpanel" aria-labelledby="multibarcode">
+      <div class="panel-body">
+      <!-- panel-body begin -->
+        <a href="../createprofile/">Create a profile</a> specifying the input, process, output, and associated app(s).  Alternatively, use Profile0, the default generic profile that applies to any app that comes to the foreground that is not associated with a profile. See <a href="../profiles/">Profiles</a> for more information.
+        <ul>
+            <li>Enable <a href="../input/barcode/">Barcode Input</a> to capture the data. Specify the capture settings as needed, including: set <a href="../input/barcode/#scanningmodes-1">Scanning Mode</a> to MultiBarcode (part of NG SimulScan) and set <a href="../input/barcode/#multibarcodeparams">MultiBarcode parameters.</a></li>
+            <li>Select an output method:
+                <ul>
+                    <li>Enable <a href="../output/keystroke/">Keystroke Output</a> to collect the data and deliver it as a series of keystrokes, eliminating the need for any application coding.
+                        <ul>
+                            <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                <ul>
+                                    <li>Add prefix to the data</li>
+                                    <li>Add suffix to the data</li>
+                                    <li>Send data as hexadecimal</li>
+                                    <li>Append a TAB character</li>
+                                    <li>Append an ENTER character</li>
+                                </ul>
+                            </li>
+                            <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                        </ul>
+                    </li>
+                    <li>Enable <a href="../output/intent/">Intent Output</a> to collect data and pass it programmatically to an app using <a href="../api/">DataWedge intent APIs</a>.
+                    <ul>
+                        <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                            <ul>
+                                <li>Add prefix to the data</li>
+                                <li>Add suffix to the data</li>
+                                <li>Send data as hexadecimal</li>
+                                <li>Append a TAB character</li>
+                                <li>Append an ENTER character</li>
+                            </ul>
+                        </li>
+                        <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                    </ul>
+                    </li>
+                     <li>Enable <a href="../output/ip">Internet Protocol (IP) Output</a> to collect data and pass it to a specific IP address and port using TCP or UDP.
+                        <ul>
+                            <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                                <ul>
+                                    <li>Add prefix to the data</li>
+                                    <li>Add suffix to the data</li>
+                                    <li>Send data as hexadecimal</li>
+                                    <li>Append a TAB character</li>
+                                    <li>Append an ENTER character</li>
+                                </ul>
+                            </li>
+                            <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                        </ul>
+                     </li>
+                </ul>
+            </li>
+            <li>Specify the scanning device through <a href="../input/barcode/#scannerselection">Scanner Selection</a>.</li>
+            <li>Enable the desired barcode type, or <a href="../input/barcode/#decoderselection">decoder</a>, to scan and specify decoder parameter options, if needed. </li>
+        </ul>
+        <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="documentCapture">
+      <h4 class="panel-title anchor" id="-capture-a-document-based-on-a-pre-defined-or-custom-template--retrieve-data-from-the-document-by-scanning-a-barcode-or-capture-part-of-or-the-entire-document-as-an-image-using-document-capture-"><a class="heading-anchor" href="#-capture-a-document-based-on-a-pre-defined-or-custom-template--retrieve-data-from-the-document-by-scanning-a-barcode-or-capture-part-of-or-the-entire-document-as-an-image-using-document-capture-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDocumentCapture" aria-expanded="false" aria-controls="collapseDocumentCapture"><img src="chevron-down.svg" style="display:inline">
+          Capture a document based on a pre-defined or custom template – retrieve data from the document by scanning a barcode, or capture part of or the entire document as an image using Document Capture
+        </a>
+      </h4>
+    </div>
+    <div id="collapseDocumentCapture" class="panel-collapse collapse" role="tabpanel" aria-labelledby="documentCapture">
+      <div class="panel-body">
+      <!-- panel-body begin -->
+        <a href="../createprofile/">Create a profile</a> specifying the input, process, output, and associated app(s).  Alternatively, use Profile0, the default generic profile that applies to any app that comes to the foreground that is not associated with a profile. See <a href="../profiles/">Profiles</a> for more information.
+        <ul>
+            <li>Enable <a href="../input/barcode/">Barcode Input</a> to capture the data. Specify the capture settings as needed, including: set <a href="../input/barcode/#scanningmodes-1">Scanning Mode</a> to Document Capture (part of NG SimulScan) and set the <a href="../input/barcode/#documentselectiondocumentcapture">Document Selection</a> with the proper template. Refer to <a href="../programmers-guides/ng-simulscan/">Document Capture Programmer’s Guide.</a></li>
+                <ul>
+                    <li>Use <a href="../programmers-guides/content-provider/">DataWedge content provider</a> to retrieve scanned data into your app.</li>
+                </ul>
+            <li>Set the output method:
+                <ul>
+                    <li>Enable <a href="../output/intent/">Intent Output</a> to collect data and pass it programmatically to an app using <a href="../api/">DataWedge intent APIs</a>.
+                    <ul>
+                        <li>Enable <a href="../output/intent/#intentoutputsetup">Use Content Providers</a>.</li>
+                        <li>Enable <a href="../process/bdf/">Basic Data Formatting</a> if one of the following is required:
+                            <ul>
+                                <li>Add prefix to the data</li>
+                                <li>Add suffix to the data</li>
+                                <li>Send data as hexadecimal</li>
+                                <li>Append a TAB character</li>
+                                <li>Append an ENTER character</li>
+                            </ul>
+                        </li>
+                        <li>Enable <a href="../process/adf/">Advanced Data Formatting</a> if custom data processing rules are required.</li>
+                    </ul>
+                    </li>
+                </ul>
+            </li>
+            <li>Specify the scanning device through <a href="../input/barcode/#scannerselection">Scanner Selection</a>.</li>
+            <li>Enable the desired barcode type, or <a href="../input/barcode/#decoderselection">decoder</a>, to scan and specify decoder parameter options, if needed. </li>
+        </ul>
+        <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="NotifyAPI">
+      <h4 class="panel-title anchor" id="-control-the-led-and-beeper-of-a-connected-bluetooth-scanner-such-aas-the-rs5100-by-sending-intents-"><a class="heading-anchor" href="#-control-the-led-and-beeper-of-a-connected-bluetooth-scanner-such-aas-the-rs5100-by-sending-intents-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseNotifyAPI" aria-expanded="false" aria-controls="collapseNotifyAPI"><img src="chevron-down.svg" style="display:inline">
+          Control the LED and beeper of a connected Bluetooth scanner, such aas the RS5100, by sending intents
+        </a>
+      </h4>
+    </div>
+    <div id="collapseNotifyAPI" class="panel-collapse collapse" role="tabpanel" aria-labelledby="NotifyAPI">
+      <div class="panel-body">
+              <!-- panel-body begin -->
+            <a href="../api/notify/">Use the DataWedge Notify API</a> to play notification sounds and/or activate aa colored LED following a scan from a connected Bluetooth scanner with Remote Scanner Management (RSM). 
+            <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+<br><b>Data Formatting:</b><br>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="dataFormat">
+      <h4 class="panel-title anchor" id="-format-data-captured-before-delivery-to-the-application-eg-add-suffix-add-prefix-send-enter-or-create-a-custom-formatting-rule-"><a class="heading-anchor" href="#-format-data-captured-before-delivery-to-the-application-eg-add-suffix-add-prefix-send-enter-or-create-a-custom-formatting-rule-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDataFormat" aria-expanded="false" aria-controls="collapseDataFormat"><img src="chevron-down.svg" style="display:inline">
+          Format data captured before delivery to the application, e.g. add suffix, add prefix, send enter, or create a custom formatting rule.
+        </a>
+      </h4>
+    </div>
+    <div id="collapseDataFormat" class="panel-collapse collapse" role="tabpanel" aria-labelledby="dataFormat">
+      <div class="panel-body">
+            <!-- panel-body begin -->
+            Select one of the data capture input methods, e.g. barcode, MSR, RFID, etc., to acquire data and follow the steps supplied for either <a href="../process/bdf/">Basic Data Formatting</a> or <a href="../process/adf/">Advanced Data Formatting</a>.
+            <!-- panel-body end -->
+      </div>
+    </div>
+ </div>
+
+<br><b>Configuration:</b><br>
+
+  <div class="panel panel-default">
     <div class="panel-heading panel-heading-custom" role="tab" id="feedback">
       <h4 class="panel-title anchor" id="-configure-the-feedback-type-audio-haptic-led-or-screen-notification-to-alert-the-user-of-the-results-when-scanning-barcodes-"><a class="heading-anchor" href="#-configure-the-feedback-type-audio-haptic-led-or-screen-notification-to-alert-the-user-of-the-results-when-scanning-barcodes-"><span></span></a>
-        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFeedback" aria-expanded="false" aria-controls="collapseFeedback">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFeedback" aria-expanded="false" aria-controls="collapseFeedback"><img src="chevron-down.svg" style="display:inline">
           Configure the feedback type (audio, haptic, LED, or screen notification) to alert the user of the results when scanning barcodes
         </a>
       </h4>
@@ -546,7 +1003,7 @@ The app now uses DataWedge for barcode data acquisition. Test and adjust input, 
   <div class="panel panel-default">
     <div class="panel-heading panel-heading-custom" role="tab" id="decoder">
       <h4 class="panel-title anchor" id="-configure-decoder-parameters-to-set-criteria-for-the-specific-decoder-or-barcode-symbology-"><a class="heading-anchor" href="#-configure-decoder-parameters-to-set-criteria-for-the-specific-decoder-or-barcode-symbology-"><span></span></a>
-        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDecoder" aria-expanded="false" aria-controls="collapseDecoder">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDecoder" aria-expanded="false" aria-controls="collapseDecoder"><img src="chevron-down.svg" style="display:inline">
           Configure decoder parameters to set criteria for the specific decoder or barcode symbology
         </a>
       </h4>
@@ -562,17 +1019,55 @@ The app now uses DataWedge for barcode data acquisition. Test and adjust input, 
   </div>
 
   <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="readerParam">
+      <h4 class="panel-title anchor" id="-control-how-the-barcode-data-is-captured-by-configuring-barcode-reader-parameters-such-as-aim-timer-aim-type-picklist-and-illumination-"><a class="heading-anchor" href="#-control-how-the-barcode-data-is-captured-by-configuring-barcode-reader-parameters-such-as-aim-timer-aim-type-picklist-and-illumination-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseReaderParam" aria-expanded="false" aria-controls="collapseReaderParam"><img src="chevron-down.svg" style="display:inline">
+          Control how the barcode data is captured by configuring barcode reader parameters, such as aim timer, aim type, picklist, and illumination
+        </a>
+      </h4>
+    </div>
+    <div id="collapseReaderParam" class="panel-collapse collapse" role="tabpanel" aria-labelledby="readerParam">
+      <div class="panel-body">
+            <!-- panel-body begin -->
+            Configure <a href="../input/barcode/#readerparams">Reader params</a> settings.
+            <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
     <div class="panel-heading panel-heading-custom" role="tab" id="dataFormat">
-      <h4 class="panel-title anchor" id="-format-data-captured-before-delivery-to-the-application-eg-add-suffix-add-prefix-send-enter-or-create-a-custom-formatting-rule-"><a class="heading-anchor" href="#-format-data-captured-before-delivery-to-the-application-eg-add-suffix-add-prefix-send-enter-or-create-a-custom-formatting-rule-"><span></span></a>
-        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDataFormat" aria-expanded="false" aria-controls="collapseDataFormat">
-          Format data captured before delivery to the application, e.g. add suffix, add prefix, send enter, or create a custom formatting rule.
+      <h4 class="panel-title anchor" id="-designate-an-area-of-the-device-screen-eg-floating-button-or-full-screen-to-behave-as-a-scan-trigger-using-data-capture-plus-dcp-"><a class="heading-anchor" href="#-designate-an-area-of-the-device-screen-eg-floating-button-or-full-screen-to-behave-as-a-scan-trigger-using-data-capture-plus-dcp-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDataFormat" aria-expanded="false" aria-controls="collapseDataFormat"><img src="chevron-down.svg" style="display:inline">
+          Designate an area of the device screen (e.g. floating button or full screen) to behave as a scan trigger using Data Capture Plus (DCP)
         </a>
       </h4>
     </div>
     <div id="collapseDataFormat" class="panel-collapse collapse" role="tabpanel" aria-labelledby="dataFormat">
       <div class="panel-body">
             <!-- panel-body begin -->
-            Select one of the data capture input methods, e.g. barcode, MSR, RFID, etc., to acquire data and follow the steps supplied for either <a href="../process/bdf/">Basic Data Formatting</a> or <a href="../process/adf/">Advanced Data Formatting</a>.
+            <a href="../createprofile/">Create a profile</a> specifying the input, process, output, and associated app(s). Alternatively, use Profile0, the default generic profile that applies to any app that comes to the foreground that is not associated with a profile. See <a href="../profiles/">Profiles</a> for more information.
+            <li>Enable <a href="../input/dcp">Data Capture Plus</a>. Specify the settings as needed.</li>
+            <li>Tap and hold the designated screen area for the device to respond as if the hardware trigger was pressed.</li>
+            <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="ekb">
+      <h4 class="panel-title anchor" id="-designate-an-enterprise-keyboard-whether-built-in-or-custom-as-the-default-input-method-editor-ime-"><a class="heading-anchor" href="#-designate-an-enterprise-keyboard-whether-built-in-or-custom-as-the-default-input-method-editor-ime-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseEkb" aria-expanded="false" aria-controls="collapseEkb"><img src="chevron-down.svg" style="display:inline">
+          Designate an Enterprise Keyboard, whether built-in or custom, as the default input method editor (IME)
+        </a>
+      </h4>
+    </div>
+    <div id="collapseEkb" class="panel-collapse collapse" role="tabpanel" aria-labelledby="ekb">
+      <div class="panel-body">
+            <!-- panel-body begin -->
+            <a href="../createprofile/">Create a profile</a> specifying the input, process, output, and associated app(s). Alternatively, use Profile0, the default generic profile that applies to any app that comes to the foreground that is not associated with a profile. See <a href="../profiles/">Profiles</a> for more information.
+            <li>Enable <a href="../utilities/ekb/">Enterprise Keyboard Configuration</a>. Specify the settings as needed.</li>
+            <li>The designated Enterprise keyboard automatically appears as the on-screen keyboard for each user input field within the associated app.</li>
             <!-- panel-body end -->
       </div>
     </div>
@@ -581,7 +1076,7 @@ The app now uses DataWedge for barcode data acquisition. Test and adjust input, 
   <div class="panel panel-default">
     <div class="panel-heading panel-heading-custom" role="tab" id="deployment">
       <h4 class="panel-title anchor" id="-deploy-datawedge-configurations-"><a class="heading-anchor" href="#-deploy-datawedge-configurations-"><span></span></a>
-        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDeployment" aria-expanded="false" aria-controls="collapseDeployment">
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDeployment" aria-expanded="false" aria-controls="collapseDeployment"><img src="chevron-down.svg" style="display:inline">
           Deploy DataWedge configurations
         </a>
       </h4>
@@ -595,15 +1090,97 @@ The app now uses DataWedge for barcode data acquisition. Test and adjust input, 
     </div>
   </div>
 
-</div>
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="restore">
+      <h4 class="panel-title anchor" id="-return-datawedge-to-factory-default-settings-"><a class="heading-anchor" href="#-return-datawedge-to-factory-default-settings-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseRestore" aria-expanded="false" aria-controls="collapseRestore"><img src="chevron-down.svg" style="display:inline">
+          Return DataWedge to factory default settings
+        </a>
+      </h4>
+    </div>
+    <div id="collapseRestore" class="panel-collapse collapse" role="tabpanel" aria-labelledby="restore">
+      <div class="panel-body">
+            <!-- panel-body begin -->
+            <a href="../settings/#disableapps">Restore</a> DataWedge to factory default settings.
+            <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
 
-<p>See <a href="../programmers-guides/how-do-i/">How Do I ...</a> for more step-by-step procedures on how to perform common tasks in DataWedge to capture data.</p>
+<br><b>Security:</b><br>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="controlAPI">
+      <h4 class="panel-title anchor" id="-allow-only-approved-apps-to-configure-datawedge-by-controlling-access-to-datawedge-intent-apis-"><a class="heading-anchor" href="#-allow-only-approved-apps-to-configure-datawedge-by-controlling-access-to-datawedge-intent-apis-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseControlAPI" aria-expanded="false" aria-controls="collapseControlAPI"><img src="chevron-down.svg" style="display:inline">
+          Allow only approved apps to configure DataWedge by controlling access to DataWedge intent APIs
+        </a>
+      </h4>
+    </div>
+    <div id="collapseControlAPI" class="panel-collapse collapse" role="tabpanel" aria-labelledby="controlAPI">
+      <div class="panel-body">
+            <!-- panel-body begin -->
+            See <a href="../programmers-guides/secure-intent-apis/">control access to DataWedge intent APIs guide</a>.
+            <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel panel-default">
+    <div class="panel-heading panel-heading-custom" role="tab" id="disableApps">
+      <h4 class="panel-title anchor" id="-prevent-specific-apps-from-capturing-data-for-security-reasons-"><a class="heading-anchor" href="#-prevent-specific-apps-from-capturing-data-for-security-reasons-"><span></span></a>
+        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseDisableApps" aria-expanded="false" aria-controls="collapseDisableApps"><img src="chevron-down.svg" style="display:inline">
+          Prevent specific apps from capturing data for security reasons
+        </a>
+      </h4>
+    </div>
+    <div id="collapseDisableApps" class="panel-collapse collapse" role="tabpanel" aria-labelledby="disableApps">
+      <div class="panel-body">
+            <!-- panel-body begin -->
+            Add the specific app to the <a href="../settings/#disableapps">Disabled App List</a>.
+            <!-- panel-body end -->
+      </div>
+    </div>
+  </div>
+</div>
 
 <hr>
 
-<h2 id="bestpractices" class="anchor"><a class="heading-anchor" href="#bestpractices"><span></span></a>Best Practices</h2>
+<h2 id="developerrole" class="anchor"><a class="heading-anchor" href="#developerrole"><span></span></a>Developer Role</h2>
 
-<p>See <a href="../programmers-guides/dw-programming/#bestpractices">Best Practices</a>.</p>
+<p>Develop data capture apps using one of the following methods:</p>
+
+<ul>
+<li><strong>Generic Android intents (low-code)</strong> - Basic method to receive data from generic Android <a href="../output/intent">intents</a> via broadcast receiver, service or activity without the need for finer control of scanning or data processing. Refer to <a href="../samples/basicintent1">basic intent sample app</a>.</li>
+
+<li><strong>DataWedge APIs</strong> - Use <a href="../api">DataWedge APIs</a> based on Android intents to control DataWedge settings and specify how the data is captured, processed, and delivered to the app without concern of the underlying hardware.</li>
+</ul>
+
+<p>General steps to develop an app using DataWedge intent APIs:</p>
+
+<ul>
+<li>Create a profile to control how the data is captured, processed and output.</li>
+
+<li>Register for the intent in your app.</li>
+
+<li>Receive the intent in your app, extract the data from the Intent extras and process it as needed.</li>
+</ul>
+
+<p>For additional developer resources, refer to <a href="../programmers-guides/dw-programming">Programmer's guides</a>, <a href="../programmers-guides/articles">Developer Articles and Blogs</a> and <a href="../samples">Samples</a> providing guidance on use of <a href="../api/">DataWedge intent APIs</a> and best practices.</p>
+
+<p><br></p>
+
+<h3 id="bestpractices" class="anchor"><a class="heading-anchor" href="#bestpractices"><span></span></a>Best Practices</h3>
+
+<p><strong><em>Zebra strongly recommends the use of DataWedge for all applications that require barcode scanning.</em></strong> While Zebra will continue to support EMDK Barcode APIs, the efficiency and feature richness of intent-based interfaces make it a simpler alternative to app development than using EMDK Barcode APIs. Developing EMDK apps require a thorough knowledge of scanning APIs - designing and coding EMDK apps can be time consuming due to its higher level of difficulty. DataWedge offers a simpler interface, better API ease-of-use and flexibility. DataWedge data may be retrieved from any application regardless of the underlying application technology (e.g. Java, Xamarin, any cross-platform framework that supports intents). EMDK provides a subset of DataWedge features. See <a href="/help/#datawedgevsemdkcomparison">DataWedge vs EMDK Comparison table</a> for more information.</p>
+
+<blockquote>
+  <p><strong>Important: Control of barcode scanning hardware is exclusive.</strong> If an app uses EMDK for scanning, it takes priority over DataWedge and scanning still takes place. If this EMDK app does not relinquish control of the scanner, it prevents apps that rely on DataWedge from scanning. Therefore, it is important to understand how to take control of a device's scanner hardware and, if necessary, release it to other apps when scanning is complete.</p>
+</blockquote>
+
+<p><strong>If there are two different apps on a device that use DataWedge to capture data</strong> and both apps send an Intent whenever data needs to be captured, the action of that Intent would be different for each app. Therefore, two separate DataWedge profiles can be created, each containing different settings for the Intent plugin for both apps to be used seamlessly to capture different types of data.</p>
+
+<p>See <a href="../programmers-guides/dw-programming/#bestpractices">Best Practices</a> within the DataWedge Programmer's Guide.</p>
 
 <hr>
 
@@ -655,7 +1232,11 @@ The app now uses DataWedge for barcode data acquisition. Test and adjust input, 
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
+<<<<<<< HEAD
                         ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2023 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+=======
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2024 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                     </div>
                     <div class="col-sm-2">
                         <!--

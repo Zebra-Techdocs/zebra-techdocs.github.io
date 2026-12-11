@@ -67,7 +67,7 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             Device Tracker
-                                            5.2
+                                            6.3
                         </p>
 
                     </ul>
@@ -75,42 +75,47 @@
                 <div class="collapse navbar-collapse navbar-right">
                     <ul class="nav navbar-nav">
                         <li>
-                            <a href="/devicetracker/5-2/guide/about">
+                            <a href="/devicetracker/6-3/guide/about">
                                         About
                             </a>
                         </li>
                         <li>
-                            <a href="/devicetracker/5-2/guide/getstarted">
-                                        Get Started
+                            <a href="/devicetracker/6-3/guide/getstarted">
+                                        Quick Start
                             </a>
                         </li>
                         <li>
-                            <a href="/devicetracker/5-2/guide/setup">
+                            <a href="/devicetracker/6-3/guide/setup">
                                         Installation
                             </a>
                         </li>
                         <li>
-                            <a href="/devicetracker/5-2/guide/config">
+                            <a href="/devicetracker/6-3/guide/config">
                                         Configuration
                             </a>
                         </li>
                         <li>
-                            <a href="/devicetracker/5-2/guide/use">
+                            <a href="/devicetracker/6-3/guide/use">
                                         Track Devices
                             </a>
                         </li>
                         <li>
-                            <a href="/devicetracker/5-2/guide/dashboard">
+                            <a href="/devicetracker/6-3/guide/dashboard">
                                         Dashboard
                             </a>
                         </li>
                         <li>
-                            <a href="/devicetracker/5-2/guide/faq">
+                            <a href="/devicetracker/6-3/guide/faq">
                                         FAQ
                             </a>
                         </li>
                         <li>
-                            <a href="/devicetracker/5-2/search">
+                            <a href="https://supportcommunity.zebra.com/s/global-search/device%20tracker?language=en_US">
+                                    <i class="fa fa-graduation-cap"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/devicetracker/6-3/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -220,7 +225,7 @@
                                     <h1 id="dashboard" class="anchor"><a class="heading-anchor" href="#dashboard"><span></span></a>Dashboard</h1>
                                     <p>
                                             Device Tracker
-                                            5.2
+                                            6.3
                                     </p>
                                 </div>
                             </section>                    
@@ -258,6 +263,8 @@
 <i>Administrator Dashboard Menu</i></p></li>
 </ol>
 
+<p>The subsequent sections describe the menu items listed.</p>
+
 <h3 id="devicessummary" class="anchor"><a class="heading-anchor" href="#devicessummary"><span></span></a>Devices Summary</h3>
 
 <p><em>Devices Summary</em> displays the device count across <em>all sites</em> of an organization based on device state or status. To access <em>Devices Summary,</em> click on <strong>Dashboard</strong> in the left menu and select <strong>Devices Summary.</strong>
@@ -287,7 +294,7 @@
 
 <li><strong>Never Connected –</strong> Number of devices that are registered but never connected to the server.</li>
 
-<li><strong>Checked Out -</strong> Number of devices that have been <a href="../use/#devicecheckout">checked out</a> by a user.</li>
+<li><strong>Checked Out -</strong> Number of devices that have been checked out by a user with Identity Guardian.</li>
 
 <li><strong>Low Battery –</strong> Number of devices that have reached the low power threshold, requiring attention for it to be charged prior to battery depletion.</li>
 
@@ -318,7 +325,7 @@
 <h3 id="mobiledevices" class="anchor"><a class="heading-anchor" href="#mobiledevices"><span></span></a>Mobile Devices</h3>
 
 <p><em>Mobile Devices</em> displays the <a href="#devicessummary">Devices Summary</a> followed by a table of devices that provides access to device information details. Based on the site drop-down selection, the device list includes devices across all sites (if <em>All Sites</em> is selected) or devices to a specific site (if the specific site name is selected).
-<img alt="image" style="height:425px" src="admin-mobile-devices.png">
+<img alt="image" style="height:450px" src="admin-mobile-devices.png">
 <i>Mobile Devices - Admin Dashboard</i></p>
 
 <p>The table below the <em>Devices Summary</em> shows the list of devices corresponding to the drop-down selection (<em>All Devices, Unassigned Devices,</em> or site name) with the following information:</p>
@@ -330,9 +337,26 @@
 
 <li><strong>Device Model -</strong> Model number of the device.</li>
 
-<li><strong>Last Used By -</strong> Last user that checked in to the device.</li>
+<li><strong>Accessory -</strong> Model name and serial number of the accessory (e.g. Bluetooth scanner) separated by an underscore (_). <a href="../config/#bluetoothscanners">Track Bluetooth Scanners</a> must be enabled under <strong>Settings.</strong> The text color indicates the accessory status in relation to the mobile device:
 
-<li><strong>Location -</strong> Device location based on the access point it is connected to.</li>
+
+<ul>
+<li><strong><font color="green">Green</font> -</strong> The accessory is paired and connected to the device.</li>
+
+<li><strong><font color="red">Red</font> -</strong> The accessory is paired but disconnected from the device. This can occur in any of the following scenarios: the accessory is idle, the device or accessory is rebooted, or the accessory disconnects from the device.</li>
+
+<li><strong>Black -</strong> The accessory <em>was previously</em> paired and connected with the device but is <strong>no longer</strong> paired and connected, e.g. when the accessory is placed on a charged cradle. As a result of being unpaired, the accessory is removed from the <a href="../use/#bluetoothscanners">My Bluetooth Scanner</a> section of the device client app.</li></ul>
+</li>
+
+<li><strong>Site -</strong> Assigned site of the mobile device.</li>
+
+<li><strong>Map View -</strong> A GPS pin icon is displayed if the GPS device location is known. Click on the pin icon to display the GPS coordinates and mapped location of the device.</li>
+
+<li><strong>Location -</strong> Device location based on the access point (AP) it is connected to. Displays either the AP friendly name or MAC address (if AP friendly name is not assigned)</li>
+
+<li><strong>Checked Out By -</strong> If <a href="/identityguardian">Identity Guardian</a> is in use, it displays the current user that checked out the device.</li>
+
+<li><strong>Last User -</strong> Last user that checked out the device.</li>
 
 <li><strong>Status -</strong> Status of the mobile device: In Service, To Be Found, Finding, Found, Cannot Find, Decommissioned, Unlicensed</li>
 
@@ -342,18 +366,18 @@
 
 <li><strong>Charging -</strong> Charging (device is connected to a power supply and charging) or Not Charging (device is not connected to a power supply).</li>
 
-<li><strong>Site -</strong> Assigned site of the mobile device.</li>
+<li><strong>Last Check In -</strong> The elapsed time since the last device check-in, if Identity Guardian is in use.</li>
 
-<li><strong>Checked Out At -</strong> Time stamp when the device was last checked out.</li>
+<li><strong>Checked Out At -</strong> Time stamp when the device was last checked out, if Identity Guardian is in use.</li>
 
-<li><strong>Last Updated -</strong> Time stamp the device last reported to the server.</li>
+<li><strong>Last Reported -</strong> Time stamp the device last reported to the server.</li>
 </ul>
 
 <p>Also see <a href="../config/#managedevices">Manage Devices</a> to add, modify and delete devices.</p>
 
 <p>In the mobile devices table, select one or more devices to take action by ticking the checkbox next to the device name. The <strong>Actions</strong> button is visible, containing a drop-down menu of actions to take.</p>
 
-<p><img alt="image" style="height:450px" src="mobile-devices-actions.png">
+<p><img alt="image" style="height:450px" src="mobile-devices-actions.jpg">
    <i>Select Action for Selected Device(s)</i></p>
 
 <p>Select the desired action based on the Edit or Tracking category (options may vary depending on the state of the device):</p>
@@ -371,25 +395,31 @@
 <p><strong>Tracking:</strong></p>
 
 <ul>
+<li><strong>Request Current Device's Location -</strong> Retrieves the location of the selected device. <a href="../config/#mapbasedlocationing">Map Based Locationing</a> must be enabled.</li>
+
 <li><strong>Mark Device for Finding -</strong> This changes the device(s) status to <strong>To Be Found</strong>, placing the device in the <strong>To Be Found</strong> list used in the device search process.</li>
 
 <li><strong>Mark Device as InService -</strong> The device status is changed from <strong>To Be Found</strong> back to <strong>In Service.</strong></li>
 
-<li><strong>Checkin Device -</strong> Checks in the <a href="#checkout">checked out</a> device(s).</li>
+<li><strong>Play Sound -</strong> Remotely play a sound on the lost or misplaced device to aid in finding it.</li>
 
 <li><strong>Add Notes -</strong> A dialog box appears prompting to enter notes or comments for the selected device(s).</li>
 
 <li><strong>Recommission Device -</strong> Changes the device(s) status from the <strong>Decommissioned</strong> state (i.e. removed from the active device license pool) and <a href="#recommissionadevice">recommissions</a> the device back to the <strong>In Service</strong> state.</li>
 
 <li><strong>Decommission Device -</strong> Removes the device(s) from the active device pool and places it out-of-service with the <a href="#decommissionadevice">Decommissioned</a> status.
+<!-- // REMOVED in 6.2
+- **Checkin Device -** Checks in the [checked out](#checkout) device(s).
+--></li>
+</ul>
+
 <!--  // REMOVED IN 5.1 GA
 - **Start Finding -** Begins the device search process. Refer to [Find a Device](../use/#findadevice). This is visible only if the device is marked **To Be Found.** During the device search, click one of the following when appropriate:
   _ **Stop Finding -** Stops the device search process; changes the state of the device from **Being Found** back to **To Be Found** so another device can initiate the finding process.
   _ **Play Sound -** Emits a sound from the device being located; listen and follow the sound to locate the device.
   _ **Found -** Indicates the device is successfully located after conducting the device search.
   _ **Cannot Find -** Indicates the device could not be found after the search was conducted
-  --></li>
-</ul>
+  -->
 
 <p>Select a single device from the devices table to display the <strong>Device Details</strong> providing the following information:</p>
 
@@ -401,6 +431,8 @@
 <li><strong>Device Model -</strong> Model of the device</li>
 
 <li><strong>Location -</strong> Device location based on last AP connected</li>
+
+<li><strong>Map View -</strong> If <a href="../config/#mapbasedlocationing">Map Based Locationing</a> is enabled, the GPS coordinates are displayed. Click on the GPS coordinates to display a map of the device location.</li>
 
 <li><strong>Status -</strong> One of the following:
 
@@ -464,13 +496,13 @@
 
 <li><strong>Disabled -</strong> Secondary BLE beacon capability is disabled, if it exists on the device.</li>
 
-<li><strong>Not Available -</strong> The device does not have secondary BLE beacon capability.</li></ul>
+<li><strong>Not Available -</strong> No secondary BLE beacon detected.</li></ul>
 </li>
 
 <li><strong>Display ON -</strong> Displays true or false if the device is on (may be active) or off (inactive), respectively.</li>
 
-<li><strong>Checked Out By -</strong> The current user that has checked out the device.
-<img alt="image" style="height:400px" src="admin-device-details.png">
+<li><strong>Checked Out By -</strong> If <a href="/identityguardian">Identity Guardian</a> is in use, it displays the current user that has checked out the device.
+<img alt="image" style="height:450px" src="admin-device-details.png">
 <i>Mobile Devices - Device Details</i></li>
 </ul>
 
@@ -491,15 +523,17 @@
 <p><strong>Tracking:</strong></p>
 
 <ul>
+<li><strong>Refresh Current Device's Location -</strong> Retrieves the current GPS coordinates of the device. <a href="../config/#mapbasedlocationing">Map Based Locationing</a> must be enabled.</li>
+
 <li><strong>Mark Device for Finding -</strong> This changes the device(s) status to <strong>To Be Found</strong>, placing the device in the <strong>To Be Found</strong> list used in the device search process.</li>
 
 <li><strong>Mark Device as InService -</strong> The device status is changed from <strong>To Be Found</strong> back to <strong>In Service.</strong></li>
 
-<li><strong>Checkin Device -</strong> Checks in the <a href="#checkout">checked out</a> device(s).</li>
-
 <li><strong>Add Notes -</strong> A dialog box appears prompting to enter notes or comments for the selected device(s).</li>
 
 <li><strong>Decommission Device -</strong> Removes the device(s) from the active device pool and places it out-of-service with the <a href="#decommissionadevice">Decommissioned</a> status.</li>
+
+<li><strong>Play Sound -</strong> Remotely play a sound on the lost or misplaced device to aid in finding it.</li>
 
 <li><strong>Recommission Device -</strong> Changes the device(s) status from the <strong>Decommissioned</strong> state (i.e. removed from the active device license pool) and <a href="#recommissionadevice">recommissions</a> the device back to the <strong>In Service</strong> state.</li>
 
@@ -517,17 +551,90 @@
 </li>
 </ul>
 
+<!-- // REMOVED IN 6.2
+- **Checkin Device -** Checks in the [checked out](#checkout) device(s).
+-->
+
+<p><br></p>
+
+<h4 id="mapbasedlocationing" class="anchor"><a class="heading-anchor" href="#mapbasedlocationing"><span></span></a>Map Based Locationing</h4>
+
+<p>When <strong><a href="../config/#mapbasedlocationing">Map Based Locationing</a></strong> is enabled, a <strong>Map View</strong> column is added to the Mobile Devices dashboard:</p>
+
+<p><img alt="image" style="height:450px" src="devices-gps.jpg"></p>
+
+<p>Click on the GPS icon to display the map and last reported coordinates of the device:</p>
+
+<p><img alt="image" style="height:400px" src="gps-map.jpg"></p>
+
+<p>Alternatively, the last reported GPS coordinates can be viewed by clicking on the device row within <strong>Mobile Devices</strong>, which then displays the GPS coordinates in the <strong>Device Details</strong> screen:</p>
+
+<table>
+  <tbody><tr>
+  <!--
+   <td>
+        <img alt="image" style="height:350px" src="select-device.jpg" />
+   </td> 
+   <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>-->
+   <td> 
+        <img alt="image" style="height:450px" src="device-details-gps.png">
+   </td>
+  </tr>
+  <tr>
+    <td>
+  <!--      <i>Select device from Mobile Devices dashboard to display Device Details with GPS location</i> -->
+    </td>
+  </tr>
+</tbody></table>
+
+<p>Map Based Locationing is reported or updated when any of the following events occur:</p>
+
+<ul>
+<li>Device reboot</li>
+
+<li>Device connects to a network</li>
+
+<li>Device charging/discharging</li>
+
+<li>Low battery:
+
+
+<ul>
+<li>Low battery threshold is reached on the device as specified in Settings &gt; Automation</li>
+
+<li>Device battery reaches 18% or lower, then reports again every 2% battery drop</li></ul>
+</li>
+</ul>
+
+<p>Aside from these event triggers, the manager or administrator can request for the current device's location on-demand in the web portal. This updates the GPS coordinates to the current location. This request is performed either from the <strong>Mobile Devices</strong> dashboard or the <strong>Device Details</strong> screen with the action <strong>Refresh Current Device's Location.</strong></p>
+
+<p><img alt="image" style="height:450px" src="devices-request-gps.jpg"></p>
+
+<p><em>Mobile Devices dashboard - Request for device's location</em></p>
+
+<p><br></p>
+
+<p><img alt="image" style="height:450px" src="device-details-gps-request.jpg"></p>
+
+<p><em>Device Details - Request for device's location</em></p>
+
+<p><br></p>
+
 <h4 id="filterbysite" class="anchor"><a class="heading-anchor" href="#filterbysite"><span></span></a>Filter By Site</h4>
 
 <p>To filter by site, click the <strong>All Sites</strong> drop-down and select the desired site or enter a site name in the search field. A limited number of sites are listed. For the full site list, see <a href="#sites">Sites</a>.
 <img alt="image" style="height:250px" src="admin-mobile-devices-site.png">
 <i>Select Site - Admin Dashboard</i></p>
 
+<p><br></p>
+
 <h4 id="searchdevice" class="anchor"><a class="heading-anchor" href="#searchdevice"><span></span></a>Search Device</h4>
 
 <p>To perform a device search within the table, click on the search bar located in the top right above the device table and enter the text to search based on the option selected: Device Model, Serial #, Device Name, Checked Out Username and Location.
 <img alt="image" style="height:450px" src="admin-mobile-devices-search.png">
 <i>Search Mobile Devices - Admin Dashboard</i></p>
+
+<p><br></p>
 
 <h4 id="exportdata" class="anchor"><a class="heading-anchor" href="#exportdata"><span></span></a>Export Data</h4>
 
@@ -641,30 +748,40 @@
 <p>To view license information:</p>
 
 <ol>
-<li>From the administrator dashboard, tap <strong>License Summary</strong> in the left menu.</li>
+<li><p>From the administrator dashboard, tap <strong>License Summary</strong> in the left menu under <strong>Dashboard</strong>.</p></li>
 
-<li>The following information is provided based on unexpired licenses:
+<li><p>Two types of licenses are displayed: <strong>Mobile Device</strong> and <strong>Accessory</strong> (such as <a href="../config/#bluetoothscanners">Bluetooth scanners</a>). The following information is provided for each based on unexpired licenses:</p>
+
+<ul>
+<li><strong>Total licenses -</strong> total number of licenses that have been purchased
 
 
 <ul>
-<li><strong>Total licenses -</strong> quantity of licenses that have been purchased
+<li><strong>Total licenses available -</strong> number of licenses that are available and can be allocated to devices</li>
 
+<li><strong>Total licenses consumed -</strong> number of licenses allocated to devices</li></ul>
 
-<ul>
-<li><strong>Total licenses available -</strong> quantity of licenses that are available and can be allocated to devices</li>
+<p></p></li><p></p>
 
-<li><strong>Total licenses consumed -</strong> quantity of licenses allocated to devices</li></ul>
-</li>
+<p></p><li><strong>List of licenses</strong> shows the License Count and Expiration Date of current licenses. This data is static and removed from the list after the expiration date is surpassed.</li><p></p>
 
-<li><strong>List of licenses purchased</strong> shows corresponding quantity and expiration date. This data is static and removed from the list after the expiration date is surpassed.</li>
+<p></p><li><strong>Sync Licenses</strong> button refreshes license data on-demand and synchronizes with the Zebra Enterprise Software Licensing system. The license information is updated once each day. The time stamp displayed beside this button indicates the date and time when the license data last synchronized from the licensing server to the web portal.</li><p></p>
 
-<li><strong>Sync Licenses</strong> button refreshes license data on-demand and synchronizes with the Zebra Enterprise Software Licensing system. The license information is updated once each day.</li>
+<p></p><li><strong>Release Licenses -</strong> applies to Accessory Licenses. This option allows the administrator to release, or decommision, the license for specific accessory devices. To release a license from an accessory device:</li><p></p></ul><p></p>
 
-<li><strong>Time stamp</strong> (next to Sync Licenses button) shows the last time the license information was synchronized with the license server.</li></ul>
-</li>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. Create a .CSV file containing a header row with column names, followed by data rows listing the model number and serial number for each of your devices. For example:<br></p>
+
+<pre class="prettyprint"><code>    ModelNumber,SerialNumber
+    RS61B0-KBSSZWR,S123456789
+</code></pre>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. Click <strong>Release Licenses</strong> from License Summary.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. Drag the .CSV file or select the file to upload. Click <strong>Import.</strong><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d. A message appears indicating the import was successful.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e. Click <strong>Sync Licenses.</strong> The number of <strong>Available</strong> licenses is incremented and the number of <strong>Consumed</strong> licenses is decremented.</p></li>
 </ol>
 
-<p><img alt="image" style="height:350px" src="license.png"></p>
+<p><img alt="image" style="height:550px" src="license.png"></p>
 
 <p><em>License Summary in Device Tracker web portal</em></p>
 
@@ -686,11 +803,7 @@
 
 <h4 id="importantnotes" class="anchor"><a class="heading-anchor" href="#importantnotes"><span></span></a>Important Notes</h4>
 
-<p>Important information pertaining to Device Tracker licensing:</p>
-
-<!--  // DOESN'T MAKE SENSE TO INCLUDE ANYMORE
-- The <a href="../dashboard/#licensesummary">Device Tracker web portal</a> provides the total license count. The <a href="../dashboard/#devicedashboard">device dashboard</a> provides the total number of devices being tracked. The difference between these two totals result to the number of devices that have no license.
--->
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Important information pertaining to Device Tracker licensing:</p>
 
 <ul>
 <li><strong>License allocation and deallocation</strong> is based on enrollment to the Device Tracker server, regardless of the <a href="../dashboard/#devicedashboard">connection state</a> (disconnected or connected) seen from the device dashboard.</li>
@@ -715,6 +828,26 @@
 <li>Device Tracker administrators can manually trigger license synchronization by using the <strong>Sync Licenses</strong> button in the License Summary screen on the Device Tracker web portal.</li></ul>
 </li>
 </ul>
+
+<h3 id="productivity" class="anchor"><a class="heading-anchor" href="#productivity"><span></span></a>Productivity</h3>
+
+<p>The Productivity dashboard presents a graphical representation of the number of devices lost and found, the average duration devices remain lost and the average recovery time for devices. This information is available at both company-wide and individual site levels. These graphs provide a quick overview of Device Tracker's effectiveness, the speed of device recovery and the quantity of lost devices successfully located, especially when contrasting the metrics of a single site against those at a company-wide level.</p>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Administrators <em>must</em> select the site from the <strong>Site</strong> dropdown for the site data to be displayed in the graphs.</p>
+
+<p><img alt="image" style="height:450px" src="productivity-dashboard-admin.jpg"></p>
+
+<p>The graphs are presented based on the site and duration period selected. The options for the duration period are:</p>
+
+<ul>
+<li><strong>Weekly -</strong> displays data from the past 6 weeks on a weekly basis, up until the day before the current date. Each data point signifies a distinct week within this timeframe.</li>
+
+<li><strong>Monthly -</strong> displays data from the past 6 months on a monthly basis, up until the day before the current date. Each data point signifies a distinct month within this timeframe.</li>
+</ul>
+
+<p>The top two graphs illustrate the trends of lost and found devices at both the overall company level and individual site level. This enables a comparison of a site's performance in relation to the average across the entire company.</p>
+
+<p>The bottom two graphs display the trends of the average duration devices remain lost versus the average duration to locate a device. The left graph illustrates the average durations from a company-wide level and the right graph displays the average durations from an individual site level. A device is deemed lost from the moment it is marked "To Be Found" until it changes to a different state (e.g. Found or Not Found). The duration to find a device commences from the moment <a href="../use/#finddevice">"Start Finding"</a> is selected until the device is actually found.</p>
 
 <hr>
 
@@ -762,7 +895,7 @@
 
 <li><strong>Never Connected –</strong> Number of devices that are registered but never connected to the server.</li>
 
-<li><strong>Checked Out -</strong> Number of devices that have been <a href="../use/#devicecheckout">checked out</a> by a user.</li>
+<li><strong>Checked Out -</strong> Number of devices that have been checked out by a user with Identity Guardian.</li>
 
 <li><strong>Low Battery –</strong> Number of devices that have reached the low power threshold, requiring attention for it to be charged prior to battery depletion.</li>
 
@@ -779,10 +912,24 @@
 
 <p><em>Mobile Devices</em> displays the <a href="#devicessummary">Devices Summary</a> followed by a table of devices that provides access to device information details.</p>
 
-<p><img alt="image" style="height:400px" src="mgr-mobile-devices.png">
+<p><img alt="image" style="height:450px" src="mgr-mobile-devices.jpg">
    <i>Manager Dashboard - Mobile Devices</i></p>
 
 <p>The table shows the list of all devices from the assigned site with the following information:</p>
+
+<!--
+- **Device Name -** Assigned friendly name to the mobile device for ease of identification e.g. based on department or role.
+- **Serial # -** Serial number of the mobile device.
+- **Device Model -** Model number of the device.
+- **Last Used By -** Last user that checked out the device.
+- **Location -** Device location based on the access point it is connected to.
+- **Status -** Status of the mobile device: In Service, To Be Found, Finding, Found, Cannot Find, Decommissioned, Unlicensed
+- **Connection -** Connected (device is connected to the server) or Not Connected (device previously connected to the server and is now disconnected due to no communication with the server for approximately 12 minutes or longer)
+- **Battery % -** Current battery level of the mobile device.
+- **Charging -** Charging (device is connected to a power supply and charging) or Not Charging (device is not connected to a power supply).
+- **Site -** Assigned site of the mobile device.
+- **Checked Out At -** Time stamp when the device was last checked out.
+- **Last Updated -** Time stamp the device last reported to the server.-->
 
 <ul>
 <li><strong>Device Name -</strong> Assigned friendly name to the mobile device for ease of identification e.g. based on department or role.</li>
@@ -791,9 +938,26 @@
 
 <li><strong>Device Model -</strong> Model number of the device.</li>
 
-<li><strong>Last Used By -</strong> Last user that checked out the device.</li>
+<li><strong>Site -</strong> Assigned site of the mobile device.</li>
 
-<li><strong>Location -</strong> Device location based on the access point it is connected to.</li>
+<li><strong>Accessory -</strong> Model name and serial number of the accessory (e.g. Bluetooth scanner) separated by an underscore (_). <a href="../config/#bluetoothscanners">Track Bluetooth Scanners</a> must be enabled under <strong>Settings.</strong> The text color indicates the accessory status in relation to the mobile device:
+
+
+<ul>
+<li><strong><font color="green">Green</font> -</strong> The accessory is paired and connected to the device.</li>
+
+<li><strong><font color="red">Red</font> -</strong> The accessory is paired but disconnected from the device. This can occur in any of the following scenarios: the accessory is idle, the device or accessory is rebooted, or the accessory disconnects from the device.</li>
+
+<li><strong>Black -</strong> The accessory <em>was previously</em> paired and connected with the device but is <strong>no longer</strong> paired and connected, e.g. when the accessory is placed on a charged cradle. As a result of being unpaired, the accessory is removed from the <a href="../use/#bluetoothscanners">My Bluetooth Scanner</a> section of the device client app.</li></ul>
+</li>
+
+<li><strong>Map View -</strong> A GPS pin icon is displayed if the GPS device location is known. Click on the pin icon to display the GPS coordinates and mapped location of the device.</li>
+
+<li><strong>Location -</strong> Device location based on the access point (AP) it is connected to. Displays either the AP friendly name or MAC address (if AP friendly name is not assigned)</li>
+
+<li><strong>Checked Out By -</strong> If <a href="/identityguardian">Identity Guardian</a> is in use, it displays the current user that checked out the device.</li>
+
+<li><strong>Last Used By -</strong> Last user that checked out the device, if Identity Guardian is in use.</li>
 
 <li><strong>Status -</strong> Status of the mobile device: In Service, To Be Found, Finding, Found, Cannot Find, Decommissioned, Unlicensed</li>
 
@@ -803,11 +967,11 @@
 
 <li><strong>Charging -</strong> Charging (device is connected to a power supply and charging) or Not Charging (device is not connected to a power supply).</li>
 
-<li><strong>Site -</strong> Assigned site of the mobile device.</li>
+<li><strong>Last Check In -</strong> The elapsed time since the last device check-in, if Identity Guardian is in use.</li>
 
-<li><strong>Checked Out At -</strong> Time stamp when the device was last checked out.</li>
+<li><strong>Checked Out At -</strong> Time stamp when the device was last checked out, if Identity Guardian is in use.</li>
 
-<li><strong>Last Updated -</strong> Time stamp the device last reported to the server.</li>
+<li><strong>Last Reported -</strong> Time stamp the device last reported to the server.</li>
 </ul>
 
 <p>Select a single device from the devices table to display the <strong>Device Details</strong> with the following information:</p>
@@ -842,7 +1006,7 @@
 
 <li><strong>Battery Level -</strong> The battery level of the device (%).</li>
 
-<li><strong>Battery Status -</strong>
+<li><strong>Battery Status:</strong>
 
 
 <ul>
@@ -883,12 +1047,12 @@
 
 <li><strong>Disabled -</strong> Secondary BLE beacon capability is disabled, if it exists on the device.</li>
 
-<li><strong>Not Available -</strong> The device does not have secondary BLE beacon capability.</li></ul>
+<li><strong>Not Available -</strong> No secondary BLE beacon detected.</li></ul>
 </li>
 
 <li><strong>Display ON -</strong> Displays true or false if the device is on (may be active) or off (inactive), respectively.</li>
 
-<li><strong>Checked Out By -</strong> The current user that has checked out the device.</li>
+<li><strong>Checked Out By -</strong> If <a href="/identityguardian">Identity Guardian</a> is in use, it displays the current user that has checked out the device.</li>
 </ul>
 
 <p><img alt="image" style="height:400px" src="mgr-device-details.png">
@@ -905,14 +1069,16 @@
 
 <li><strong>Mark Device as InService -</strong> The device status is changed from <strong>To Be Found</strong> back to <strong>In Service.</strong></li>
 
-<li><strong>Checkin Device -</strong> Checks in the <a href="#checkout">checked out</a> device(s).</li>
-
 <li><strong>Add Notes -</strong> A dialog box appears prompting to enter notes or comments for the selected device(s).</li>
 
 <li><strong>Recommission Device -</strong> Changes the device(s) status from the <strong>Decommissioned</strong> state (i.e. removed from the active device license pool) and <a href="#recommissionadevice">recommissions</a> the device back to the <strong>In Service</strong> state.</li>
 
 <li><strong>Decommission Device -</strong> Removes the device(s) from the active device pool and places it out-of-service with the <a href="#decommissionadevice">Decommissioned</a> status.</li>
 </ul>
+
+<!-- // REMOVED IN 6.2
+- **Checkin Device -** Checks in the [checked out](#checkout) device(s).
+-->
 
 <p>The <strong>Actions</strong> menu is accessible from the <em>Mobile Devices</em> screen after selecting a device or from the <em>Device Details</em> screen.</p>
 
@@ -1197,6 +1363,26 @@ Above the mobile device table, the **Actions** menu provides the following optio
 <p>To export data, click <strong>Export Data</strong> at the top right. Data is exported to a .CSV file.
 <img alt="image" style="" src="mgr-ap.png"></p>
 
+<h3 id="productivity-1" class="anchor"><a class="heading-anchor" href="#productivity-1"><span></span></a>Productivity</h3>
+
+<p>The Productivity dashboard presents a graphical representation of the number of devices lost and found, the average duration devices remain lost and the average recovery time for devices. This information is available at both company-wide and individual site levels. These graphs provide a quick overview of Device Tracker's effectiveness, the speed of device recovery and the quantity of lost devices successfully located, especially when contrasting the metrics of a single site against those at a company-wide level.</p>
+
+<p>Managers view data pertaining to their assigned site in comparison to data from the entire company.</p>
+
+<p><img alt="image" style="height:450px" src="productivity-dashboard-mgr.jpg"></p>
+
+<p>The graphs are presented based on a selected duration period:</p>
+
+<ul>
+<li><strong>Weekly -</strong> displays data from the past 6 weeks on a weekly basis, up until the day before the current date. Each data point signifies a distinct week within this timeframe.</li>
+
+<li><strong>Monthly -</strong> displays data from the past 6 months on a monthly basis, up until the day before the current date. Each data point signifies a distinct month within this timeframe.</li>
+</ul>
+
+<p>The top two graphs illustrate the trends of lost and found devices at both the overall company level and individual site level. This enables a comparison of a site's performance in relation to the average across the entire company.</p>
+
+<p>The bottom two graphs display the trends of the average duration devices remain lost versus the average duration to locate a device. The left graph illustrates the average durations from a company-wide level and the right graph displays the average durations from an individual site level. A device is deemed lost from the moment it is marked "To Be Found" until it changes to a different state (e.g. Found or Not Found). The duration to find a device commences from the moment <a href="../use/#finddevice">"Start Finding"</a> is selected until the device is actually found.</p>
+
 <hr>
 
 <h2 id="devicedashboard" class="anchor"><a class="heading-anchor" href="#devicedashboard"><span></span></a>Device Dashboard</h2>
@@ -1336,11 +1522,12 @@ Above the mobile device table, the **Actions** menu provides the following optio
 <br></li>
 </ul>
 
+<!--
+
 <p>If <a href="../config/#checkincheckoutdevice">Device Checkout</a> is enabled:</p>
 
-<ul>
-<li><strong>Checked Out –</strong> filters devices that are checked-out by users after scanning their user barcode, associating the user to the device.</li>
-</ul>
+
+- **Checked Out –** filters devices that are checked-out by users after scanning their user barcode, associating the user to the device. -->
 
 <p><img alt="image" style="height:350px" src="dashboard.png">
 <i>Dashboard</i>
@@ -1460,7 +1647,7 @@ Tap and hold on any device card to display the available device actions:</p>
 
 <li><strong>Disabled -</strong> the device has secondary BLE beacon capability and beaconing is disabled</li>
 
-<li><strong>Not Available -</strong> the device does not have secondary BLE beacon capability</li></ul></li>
+<li><strong>Not Available -</strong> no secondary BLE beacon detected</li></ul></li>
 
 <li><p><strong>Battery Level –</strong> displays the battery level (high, medium, or low) along with the percent (%) of battery remaining:</p>
 
@@ -1551,9 +1738,21 @@ To perform a device search:</p>
 
 <h3 id="eventsbysite" class="anchor"><a class="heading-anchor" href="#eventsbysite"><span></span></a>Events By Site</h3>
 
+<<<<<<< HEAD
 <p><em>Events By Site</em> provides a report of event changes based on the transition of device status/states (e.g. disconnected, found, not found, low battery, etc.) per site within the date range selected. An event is considered as a state change from one device state to another, regardless of the duration the device remains in the new state. The events for this report are based on the device finding process, device charging and low battery. The device count for the states are cumulative, incrementing each time a device reaches that state. Data is collected every day at 3 am America/Chicago time (CST) no matter which region the user is located.</p>
 
 <p>To view <em>Events By Site:</em></p>
+=======
+<p><em>Events By Site</em> provides a report of event changes within a site based on the transition of device states (e.g. disconnected, found, not found, low battery, etc.) when moving from one state to another. A single date or date range may be selected for the report. The site report can be exported as a CSV file. Administrators can view data based on site location or display data across all sites. Managers can view data based on their assigned site.</p>
+
+<p>An event is a transition from one device state to another, regardless of the duration the device remains in the new state. The events for this report are based on the device finding process, device charging, low battery and connection state. The device count for the states are cumulative, incrementing each time a device reaches that state. Data is collected each day at 3 am based on the local site time zone.</p>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/A_gtt6MMhKE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+
+<p><em>Video: Learn about Events by Site reports</em></p>
+
+<p><strong>To view <em>Events By Site:</em></strong></p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <ol>
 <li>Login to the web portal as an administrator.</li>
@@ -1566,6 +1765,7 @@ To perform a device search:</p>
 
 <li>The data is displayed.</li>
 
+<<<<<<< HEAD
 <li>To download the displayed data in .CSV format, click <strong>Export Data.</strong>
 <img alt="image" style="height:300px" src="report-events-by-site.png"></li>
 </ol>
@@ -1669,13 +1869,133 @@ when the [site is registered](../config/#managesites). The end of day summary re
 <p><em>End of Day Device Summary</em> reports can be sent by email to administrators, managers or other users. The email recipients and scheduled report time are configured either <a href="../config/#managesites">manually or through .CSV file import</a>. The report is sent by email each day when the specified scheduled report time is reached. It is sent from email address <code>zdtrksupport@zebra.com</code> to the list of email recipients. Each site can be configured with different scheduled report times. Data is not available for the current date until the scheduled report time elapses.</p>
 
 <p>To view <em>End of Day Device Summary:</em></p>
+=======
+<li>To download the displayed data in .CSV format, click <strong>Export Data.</strong></li>
+</ol>
+
+<p><img alt="image" style="height:400px" src="report-events-by-site.jpg"></p>
+
+<p>Data displayed (<strong>Note:</strong> All device counts are cumulative):</p>
+
+<ul>
+<li><strong>Disconnected –</strong> Number of devices that lost connection to the server at one point in time for at least 12 minutes or more</li>
+
+<li><strong>To Be Found –</strong> Number of devices that were marked "To Be Found," which initiated the device search; this provides an indication on how often devices are becoming misplaced at a site</li>
+
+<li><strong>Found –</strong> Number of devices that are successfully found after a device search</li>
+
+<li><strong>Being Found –</strong> Number of devices that are being searched; this is triggered when a user initiates a device search</li>
+
+<li><strong>Cannot Find –</strong> Number of devices that could not be found after a search was conducted</li>
+
+<li><strong>Charging –</strong> Number of devices that are powered on and in the charging state</li>
+
+<li><strong>Low Battery –</strong> Number of devices that have reached the low power threshold, requiring attention for it to be charged prior to battery depletion</li>
+
+<li><strong>Moved In -</strong> Number of devices that were transferred into the site</li>
+
+<li><strong>Moved Out -</strong> Number of devices that were transferred out of the site</li>
+</ul>
+
+<p><strong>To view event and device details, click on the device count link in the table.</strong> The device details include: time stamp, device model, serial number, device name, user, AP location, connection state (connected/not connected), battery %, charging state (charging/not charging), and site.</p>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;Details for <strong>To Be Found</strong> and <strong>Found</strong> states additionally include:</p>
+
+<ul>
+<li>Breakdown of <strong>automatic vs manual events</strong> based on device state - specifies whether the event was automatically (via <a href="../config/#automation">automation rules</a>) or manually triggered (e.g. user changes states during the finding process), categorized by device state transition</li>
+
+<li>List of events based on how the device was flagged as <strong>To Be Found</strong> or <strong>Found.</strong> This provides insight into the events that led to the device state.</li>
+
+<li><strong>Average time -</strong> average time elapsed across all devices based on one of the following device states:
+
+
+<ul>
+<li><strong>To Be Found -</strong> duration of time while the device is in the <strong>To Be Found</strong> state</li>
+
+<li><strong>Found -</strong> duration of time while a device in the <strong>Being Found</strong> state transitions to <strong>Found</strong> state</li></ul>
+</li>
+
+<li><strong>Total time -</strong> total time elapsed across all devices based on one of the following device states:
+
+
+<ul>
+<li><strong>To Be Found -</strong> duration of time while the device is in the <strong>To Be Found</strong> state</li>
+
+<li><strong>Found -</strong> duration of time while a device in the <strong>Being Found</strong> state transitions to <strong>Found</strong> state</li></ul>
+</li>
+</ul>
+
+<p>&nbsp;&nbsp;&nbsp;&nbsp;Details for <strong>Moved In</strong> and <strong>Moved Out</strong> additionally include:</p>
+
+<ul>
+<li><strong>Moved In:</strong>
+
+
+<ul>
+<li><strong>Current site -</strong> site where device is currently located</li>
+
+<li><strong>First seen -</strong> timestamp indicating when the device was moved to the current site</li>
+
+<li><strong>Status -</strong> device status (To Be Found, Being Found, etc.) when the device was moved into the current site</li>
+
+<li><strong>Checked Out By -</strong> user who checked out the device during its movement into the current site, if <a href="/identityguardian">Identity Guardian</a> is in use</li>
+
+<li><strong>Last Site -</strong> previous site from where the device moved from</li>
+
+<li><strong>Last Seen -</strong> timestamp indicating when the device was last seen in the previous site</li>
+
+<li><strong>Status -</strong> device status (To Be Found, Being Found, etc.) when the device was moved out of the previous site</li>
+
+<li><strong>Checked Out By -</strong> user who checked out the device during its movement out of the previous site, if <a href="/identityguardian">Identity Guardian</a> is in use</li></ul>
+</li>
+
+<li><strong>Moved Out:</strong>
+
+
+<ul>
+<li><strong>Last site -</strong> previous site from where the device moved from</li>
+
+<li><strong>Last Seen -</strong> timestamp indicating when the device was last seen in the previous site</li>
+
+<li><strong>Status -</strong> device status (To Be Found, Being Found, etc.) when the device was moved out of the previous site</li>
+
+<li><strong>Checked Out By -</strong> user who checked out the device during its movement out of the previous site, if <a href="/identityguardian">Identity Guardian</a> is in use</li>
+
+<li><strong>Current site -</strong> site where device is currently located</li>
+
+<li><strong>First seen -</strong> timestamp indicating when the device was moved to the current site</li>
+
+<li><strong>Status -</strong> device status (To Be Found, Being Found, etc.) when the device was moved into the current site</li>
+
+<li><strong>Checked Out By -</strong> user who checked out the device during its movement into the current site, if <a href="/identityguardian">Identity Guardian</a> is in use</li>
+
+<li><strong>Last Site -</strong> previous site the device moved from</li></ul>
+</li>
+</ul>
+
+<h3 id="endofdaydevicesummary" class="anchor"><a class="heading-anchor" href="#endofdaydevicesummary"><span></span></a>End of Day Device Summary</h3>
+
+<p><em>End of Day Device Summary</em> provides a snapshot of device counts based on their state at that moment in time (e.g. disconnected, found, not found, low battery, etc.). The data is <em>not</em> cumulative (aside from the Connected Accessories total count). This summary report helps to identify and track the accountability of devices at the end of the day on a daily basis. From the web portal, administrators can display data based on site location or display data across all sites.</p>
+
+<p><em>End of Day Device Summary</em> reports can be sent by email to administrators, managers or other users. The following options are configured either <a href="../config/#managesites">manually or through .CSV file import</a>: email subscription, scheduled report time, email recipients, report option (based on device states), and option to include email attachments. The report is emailed daily at the predefined report time and is sent from email address <code>zdtrksupport@zebra.com</code> to the listed email recipients. The email contains a summary list showing the count of devices meeting each selected reporting option. Following this summary list are separate tables providing details on each device. If email attachments are enabled in the report settings, individual .CSV files containing device data are attached to the email per the selected report option. Each site can be configured with different scheduled report times. Data is not available for the current date until the scheduled report time elapses.</p>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/v-RfM6afDIs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+
+<p><em>Video: Learn how to customize and view End of Day reports</em></p>
+
+<p><strong>To view <em>End of Day Device Summary:</em></strong></p>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <ol>
 <li><p>Login to the web portal as an administrator.</p></li>
 
 <li><p>Click <strong>Reports</strong> in the left menu and click <strong>End of Day Device Summary.</strong></p></li>
 
+<<<<<<< HEAD
 <li><p>In the <strong>Site</strong> dropdown, select the specific site for which to generate the report, or select <strong>All</strong> to generate a report for all sites. <!-- For administrators, in the **Site** dropdown, select the specific site to generate the report for or select **All** to generate a report for all sites. For managers, only the data for their assigned site can be viewed.--></p></li>
+=======
+<li><p>In the <strong>Site</strong> dropdown, select the specific site for which to generate the report, or select <strong>All</strong> to generate a report for all sites.</p></li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <li><p>Select the date to generate the report.</p></li>
 
@@ -1683,14 +2003,23 @@ when the [site is registered](../config/#managesites). The end of day summary re
 
 <li><p>To download the displayed data in .CSV format, click <strong>Export Data.</strong></p>
 
+<<<<<<< HEAD
 <p><img alt="image" style="height:350px" src="report-end-of-day-device-summary.png"></p></li>
 </ol>
 
 <p>To identify the devices that are still checked out, see <a href="#endofdaydevicedetail">End of Day Device Detail</a>.</p>
+=======
+<p><img alt="image" style="height:450px" src="report-end-of-day-device-summary.jpg"></p></li>
+</ol>
+
+<!--
+To identify the devices that are still checked out, see [End of Day Device Detail](#endofdaydevicedetail).-->
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 
 <p>Data displayed:</p>
 
 <ul>
+<<<<<<< HEAD
 <li><strong>Site -</strong> Site name</li>
 
 <li><strong>Registered -</strong> Number of devices registered with the cloud server</li>
@@ -1706,6 +2035,39 @@ when the [site is registered](../config/#managesites). The end of day summary re
 <li><strong>Charging -</strong> Number of devices currently charging and therefore not in use</li>
 
 <li><strong>To Be Found -</strong> Number of devices set to "To Be Found"</li>
+=======
+<li><strong>Site -</strong> Name of site</li>
+
+<li><strong>Total Devices -</strong> Number of devices registered with the cloud server at the site</li>
+
+<li><strong>Never Connected -</strong> Number of devices that have never connected to the server</li>
+
+<li><strong>Disconnected -</strong> Number of devices that lost connection to the server</li>
+
+<li><strong>Checked Out -</strong> Number of devices checked out by users (with <a href="/identityguardian">Identity Guardian</a>) and presumed to be in use</li>
+
+<li><strong>Low Battery -</strong> Number of devices that have reached the low power threshold, requiring attention for it to be charged prior to battery depletion.</li>
+
+<li><strong>Charging -</strong> Number of devices charging</li>
+
+<li><strong>Discharging -</strong> Number of devices discharging</li>
+
+<li><strong>Idle -</strong> Number of devices that are not charging and are in the idle state i.e. have not been moved for the duration of the Device Idle threshold</li>
+
+<li><strong>To Be Found -</strong> Number of devices set to "To Be Found" to initiate the finding process</li>
+
+<li><strong>Being Found -</strong> Number of devices in the process of being found</li>
+
+<li><strong>Cannot Find -</strong> Number of devices that could not be found</li>
+
+<li><strong>Found -</strong> Number of devices that were lost or misplaced, then found</li>
+
+<li><strong>Moved Out -</strong> Number of devices transferred out of the site</li>
+
+<li><strong>Moved In -</strong> Number of devices transferred into the site</li>
+
+<li><strong>Connected Accessories -</strong> Total number of accessories connected to the device in a day</li>
+>>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
 </ul>
 
 <!-- NOTE: REMOVED FROM v5.1
@@ -1738,6 +2100,8 @@ Data displayed:
 <h2 id="seealso" class="anchor"><a class="heading-anchor" href="#seealso"><span></span></a>See Also</h2>
 
 <ul>
+<li><a href="../getstarted/">Quick Start</a></li>
+
 <li><a href="../license">Licensing</a></li>
 
 <li><a href="../setup">Install &amp; Setup</a></li>
@@ -1747,8 +2111,6 @@ Data displayed:
 <li><a href="../secondaryble">Secondary BLE</a></li>
 
 <li><a href="../use">Track Devices</a></li>
-
-<li><a href="../dashboard">Dashboard</a></li>
 
 <li><a href="../faq">FAQ</a></li>
 </ul><p></p>
@@ -1785,7 +2147,7 @@ Data displayed:
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2024 Zebra Technologies Corp. and/or its affiliates.<br><a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                     <div class="col-sm-2">
                         <!--

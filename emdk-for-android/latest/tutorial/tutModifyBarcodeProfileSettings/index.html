@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="modifying-profiles-with-profileconfig-api" class="anchor"><a class="heading-anchor" href="#modifying-profiles-with-profileconfig-api"><span></span></a>Modifying Profiles With ProfileConfig API</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -260,7 +261,7 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p>This guide will walk you through creating an EMDK For Android application that will make use <a href="/emdk-for-android/11-0/api">Profile Config</a> object to modify Profile Settings programmatically in order to get barcode data into your application using the <a href="/emdk-for-android/11-0/mx/data-capture/keystroke">KeyStroke output</a> feature of <a href="/emdk-for-android/11-0/guide/profile-manager">EMDK Profiles</a>.</p>
+<p>This guide will walk you through creating an EMDK For Android application that will make use <a href="/emdk-for-android/15-2/api">Profile Config</a> object to modify Profile Settings programmatically in order to get barcode data into your application using the <a href="/emdk-for-android/15-2/mx/data-capture/keystroke">KeyStroke output</a> feature of <a href="/emdk-for-android/15-2/guide/profile-manager">EMDK Profiles</a>.</p>
 
 <blockquote>
   <p><strong>Note</strong>: As of EMDK 6.8, DataWedge can no longer be configured for data capture through Profile Manager. Zebra recommends using the <a href="/datawedge/latest/guide/api">DataWedge APIs</a> instead.</p>
@@ -272,46 +273,48 @@
   <p>Note: Provide "ModifyBarcodeProfileTutorial" as the project name for this tutorial.</p>
 </blockquote>
 
-<p>Start by creating a new Android Studio <a href="/emdk-for-android/11-0/tutorial/tutCreateProjectAndroidStudio">project</a>.</p>
+<p>Start by creating a new Android Studio <a href="/emdk-for-android/15-2/tutorial/tutCreateProjectAndroidStudio">project</a>.</p>
 
 <h2 id="addingadatacaptureprofile" class="anchor"><a class="heading-anchor" href="#addingadatacaptureprofile"><span></span></a>Adding a DataCapture Profile</h2>
 
 <ol>
-<li><p>Click <a href="/emdk-for-android/11-0/tutorial/tutAddProfileManagerFeature">here</a> to see how to add a specific feature to the Profile Manager.</p></li>
+<li><p>Click <a href="/emdk-for-android/15-2/tutorial/tutAddProfileManagerFeature">here</a> to see how to add a specific feature to the Profile Manager.</p></li>
 
-<li><p>Provide "ModifyBarcodeProfile" as the Profile Name for this tutorial.</p>
+<li><p>Provide "ModifyBarcodeProfile" as the Profile Name for this tutorial.</p></li>
+</ol>
 
 <blockquote>
-  <p>Note: You can provide any Profile Name but make sure to access it with the similar name in the Android code. </p>
-</blockquote></li>
+  <p>Note: You can provide any Profile Name but make sure to access it with the similar name in the Android code.</p>
+</blockquote>
 
+<ol>
 <li><p>Now, you can see all the available features on the left hand side of the Profile Editor window. Select any feature from the list and click "Right Arrow" (Ex: "ActivitySelection" has been selected. By using this feature Activities can be associated with the application. Then the data capture feature will be enabled automatically when the specified activity is in foreground).</p>
 
 <p><img src="../../images/modify_profile_settings_images/activity_selection.jpg" alt="img"></p></li>
 
-<li><p>Provide the name to identify each feature (Ex: DataCaptureActivity). This is required while editing features programmatically.  </p>
+<li><p>Provide the name to identify each feature (Ex: DataCaptureActivity). This is required while editing features programmatically.</p>
 
 <p><img src="../../images/modify_profile_settings_images/activity_selection_parameters.jpg" alt="img"></p></li>
 
-<li><p>Click "ActivitySelection" under parameters.  </p>
+<li><p>Click "ActivitySelection" under parameters.</p>
 
-<p><img src="../../images/modify_profile_settings_images/activity_selection_parameter_package_name.jpg" alt="img">  </p></li>
+<p><img src="../../images/modify_profile_settings_images/activity_selection_parameter_package_name.jpg" alt="img"></p></li>
 
-<li><p>Specify the applications package name and click "Apply".  </p>
+<li><p>Specify the applications package name and click "Apply".</p>
 
-<p><img src="../../images/modify_profile_settings_images/activity_selection_parameter_activity_name.jpg" alt="img"> </p></li>
+<p><img src="../../images/modify_profile_settings_images/activity_selection_parameter_activity_name.jpg" alt="img"></p></li>
 
-<li><p>Specify an Activity inside the application and click "Apply".  </p>
+<li><p>Specify an Activity inside the application and click "Apply".</p>
 
-<p><img src="../../images/modify_profile_settings_images/activity_selection_done.jpg" alt="img">  </p></li>
+<p><img src="../../images/modify_profile_settings_images/activity_selection_done.jpg" alt="img"></p></li>
 
-<li><p>Click "OK".  </p></li>
+<li><p>Click "OK".</p></li>
 
 <li><p>Select any data capture feature and click Right Arrow (Ex: "Barcode" has been selected).</p>
 
 <p><img src="../../images/modify_profile_settings_images/barcode.jpg" alt="img"></p></li>
 
-<li><p>Click on the "Barcode" feature in the "Data Input" section. The parameter list will be populated. </p>
+<li><p>Click on the "Barcode" feature in the "Data Input" section. The parameter list will be populated.</p>
 
 <p><img src="../../images/modify_profile_settings_images/barcode_profile_editor.jpg" alt="img"></p></li>
 
@@ -321,40 +324,40 @@
 
 <p><img src="../../images/modify_profile_settings_images/barcode_select_decoders.jpg" alt="img"></p></li>
 
-<li><p>Click "Apply". </p></li>
+<li><p>Click "Apply".</p></li>
 
 <li><p>Select the Keystroke feature in the "Data Delivery" section and click "Right Arrow" (Ex: "Keystroke" has been selected).</p>
 
-<p><img src="../../images/modify_profile_settings_images/keystroke_editor.jpg" alt="img">  </p></li>
+<p><img src="../../images/modify_profile_settings_images/keystroke_editor.jpg" alt="img"></p></li>
 
-<li><p>Provide name to Keystroke output (Ex: DataDeliveryKeystroke). This is required when editing the features programmatically. Enable the feature and change some parameters. </p>
+<li><p>Provide name to Keystroke output (Ex: DataDeliveryKeystroke). This is required when editing the features programmatically. Enable the feature and change some parameters.</p>
 
 <p><img src="../../images/modify_profile_settings_images/enable_keystroke.jpg" alt="img"></p>
 
 <p><img src="../../images/modify_profile_settings_images/enable_keystroke_data_formatting.jpg" alt="img"></p></li>
 
-<li><p>Click "Apply" and "Finish".  </p>
+<li><p>Click "Apply" and "Finish".</p>
 
-<p><img src="../../images/modify_profile_settings_images/profile_editing_done.jpg" alt="img"> </p></li>
+<p><img src="../../images/modify_profile_settings_images/profile_editing_done.jpg" alt="img"></p></li>
 
-<li><p>Click "Close".  </p>
+<li><p>Click "Close".</p>
 
 <blockquote>
-  <p>Note: 
-  Now the "EMDKConfig.xml" is created under "\assets" folder. This file will contain a definition of all of your profiles that you create. </p>
+  <p>Note:
+  Now the "EMDKConfig.xml" is created under "\assets" folder. This file will contain a definition of all of your profiles that you create.</p>
 </blockquote></li>
 
-<li><p>You can inspect the EMDKConfig.xml to see it is reflecting the changes made to the parameters via EMDK Profile Manager GUI earlier.  However, it is advised that this file not be manually updated and only be controlled via the Profile Manager.</p>
+<li><p>You can inspect the EMDKConfig.xml to see it is reflecting the changes made to the parameters via EMDK Profile Manager GUI earlier. However, it is advised that this file not be manually updated and only be controlled via the Profile Manager.</p>
 
 <p><img src="../../images/modify_profile_settings_images/emdk_config_activity_selection_changes.jpg" alt="img"></p>
 
-<p><img src="../../images/modify_profile_settings_images/emdk_config_keystroke_changes.jpg" alt="img">   </p></li>
+<p><img src="../../images/modify_profile_settings_images/emdk_config_keystroke_changes.jpg" alt="img"></p></li>
 </ol>
 
 <h2 id="enablingandroidpermissions" class="anchor"><a class="heading-anchor" href="#enablingandroidpermissions"><span></span></a>Enabling Android Permissions</h2>
 
 <ol>
-<li><p>Modify the Application's Manifest.xml to use the EMDK library and to set permission for the EMDK. </p>
+<li><p>Modify the Application's Manifest.xml to use the EMDK library and to set permission for the EMDK.</p>
 
 <p><img src="../../images/modify_profile_settings_images/manifest_file_default.jpg" alt="img"></p>
 
@@ -372,13 +375,13 @@
 
 <p>When done, your manifest.xml should look like:</p>
 
-<p><img src="../../images/modify_profile_settings_images/manifest_file_updated.jpg" alt="img">  </p></li>
+<p><img src="../../images/modify_profile_settings_images/manifest_file_updated.jpg" alt="img"></p></li>
 </ol>
 
 <h2 id="addingsomecode" class="anchor"><a class="heading-anchor" href="#addingsomecode"><span></span></a>Adding Some Code</h2>
 
 <ol>
-<li><p>Now we will start to add some code. </p>
+<li><p>Now we will start to add some code.</p>
 
 <p>First you must add references to the libraries:</p>
 
@@ -407,7 +410,7 @@ public void onOpened(EMDKManager emdkManager) {
  }
 </code></pre>
 
-}           
+}
 </code></pre>
 
 <p>We will now create some global variables to hold the profile name as well as instance objects of EMDKManager and ProfileManager that we will use throughout the code:</p>
@@ -423,7 +426,7 @@ private ProfileManager profileManager = null;
 private EMDKManager emdkManager = null;
 </code></pre>
 
-<p>In the onCreate method, we call getEMDKManager so that the EMDK can be initialized and checked to see if it is ready. </p>
+<p>In the onCreate method, we call getEMDKManager so that the EMDK can be initialized and checked to see if it is ready.</p>
 
 <pre class="prettyprint"><code>
 // The EMDKManager object creation
@@ -445,7 +448,7 @@ if (results.statusCode == EMDKResults.STATUS_CODE.SUCCESS) {
 
 <p>So far your code should look like:</p>
 
-<p><img src="../../images/modify_profile_settings_images/main_activity_declare_profile_name.jpg" alt="img"> </p></li>
+<p><img src="../../images/modify_profile_settings_images/main_activity_declare_profile_name.jpg" alt="img"></p></li>
 
 <li><p>Now we need to use the <code>onOpened</code> method to get a reference to the EMDKManager. The EMDKListener interface will trigger this event when the EMDK is ready to be used. This must be implemented in order to get a reference to the EMDKManager APIs. This event will pass the EMDKManager instance and we assign it to the global variable <code>emdkManager</code> that we created in the previous steps. We then use that instance object to get an instance of ProfileManager and assign it to the global variable <code>profileManager</code>. This is how we will interface with the APIs in the rest of the code:</p>
 
@@ -457,7 +460,7 @@ profileManager = (ProfileManager) emdkManager.getInstance(EMDKManager.FEATURE_TY
 </code></pre>
 
 <blockquote>
-  <p>Note: 
+  <p>Note:
   Sometimes the default parameter in <code>onOpened</code> method is <code>arg0</code>. So you have to rename that parameter to <code>emdkManager</code>.</p>
 </blockquote>
 
@@ -491,12 +494,12 @@ public void onOpened(EMDKManager emdkManager) {
             Toast.LENGTH_SHORT).show();
   }
 
-}   
+}
 </code></pre>
 
 <p>Your onOpened method should now look like this:</p>
 
-<p><img src="../../images/modify_profile_settings_images/onopened_method.jpg" alt="img">  </p></li>
+<p><img src="../../images/modify_profile_settings_images/onopened_method.jpg" alt="img"></p></li>
 
 <li><p>Now let's override the "onDestroy" method so we can release the EMDKManager resources:</p>
 
@@ -513,9 +516,9 @@ emdkManager.release();
 }
 </code></pre>
 
-<p>Your onDestroy method should now look like this: </p>
+<p>Your onDestroy method should now look like this:</p>
 
-<p><img src="../../images/modify_profile_settings_images/on_destroy_method.jpg" alt="img"> </p></li>
+<p><img src="../../images/modify_profile_settings_images/on_destroy_method.jpg" alt="img"></p></li>
 
 <li><p>Now lets add some of the string values in "res/values/strings.xml" that we would be using in our layout files.</p>
 
@@ -650,7 +653,7 @@ emdkManager.release();
 </code></pre>
 
   &lt;/RelativeLayout&gt;
-&lt;/ScrollView&gt;       
+&lt;/ScrollView&gt;
 </code></pre>
 
 <p>Your activity_main.xml file should now look like this:</p>
@@ -766,14 +769,14 @@ public void onNothingSelected(AdapterView&lt;?&gt; parent) {
 
 <li><p>The method 'setDeviceType()' takes the position of the user selected device type from the drop down and modifies the profile settings by accessing Profile Manager API.</p>
 
-<p>In order to get access to the Profile Manager's API, EMDK provides three ways:   </p>
+<p>In order to get access to the Profile Manager's API, EMDK provides three ways:</p>
 
 <ul>
 <li>Document - data will be handled as a XML Document</li>
 
 <li>String - data will be handled as a raw string</li>
 
-<li>ProfileConfig - data will be handled as a ProfileConfig class </li></ul>
+<li>ProfileConfig - data will be handled as a ProfileConfig class</li></ul>
 
 <p>The preferred way is to use the profileConfig option and the examples below present using such option. Using the Document or String methods may not work if the XML is not structured properly.</p>
 
@@ -781,7 +784,7 @@ public void onNothingSelected(AdapterView&lt;?&gt; parent) {
 
 <pre class="prettyprint"><code>
 // Profile Config reference for modifying Profiles.
-private ProfileConfig profileConfigObj = null;      
+private ProfileConfig profileConfigObj = null;
 </code></pre>
 
 <p>This would look like:</p>
@@ -802,53 +805,52 @@ private ProfileConfig profileConfigObj = null;
 
 <p>The method accepts a String argument, which is the type of scanning device selected by the user from drop down. Based on this parameter, the problemConfig object would be modified and set to the user selected device type.</p>
 
-<p>Here's the code for selecting specific type of scanning device programmatically by  modifying the profileConfig object in 'setDeviceType' method.  </p>
+<p>Here's the code for selecting specific type of scanning device programmatically by modifying the profileConfig object in 'setDeviceType' method.</p>
 
-<pre class="prettyprint"><code>
-// Sets the scanner device type selected by user from the spinner
-public void setDeviceType(String deviceType) {
- // Create the ProfileConfig object
- profileConfigObj = new ProfileConfig();
- // Get the ProfileConfig from the profile XML
- EMDKResults results = profileManager.processProfile(profileName,
-        ProfileManager.PROFILE_FLAG.GET, profileConfigObj);
+<p>:::java
+  // Sets the scanner device type selected by user from the spinner
+  public void setDeviceType(String deviceType) {
+   // Create the ProfileConfig object
+   profileConfigObj = new ProfileConfig();
+   // Get the ProfileConfig from the profile XML
+   EMDKResults results = profileManager.processProfile(profileName,
+          ProfileManager.PROFILE_FLAG.GET, profileConfigObj);</p>
 
- // Check the return status of processProfile
- if (results.statusCode == EMDKResults.STATUS_CODE.FAILURE) {
-    Toast.makeText(MainActivity.this, "Failed to get Profile",
-            Toast.LENGTH_SHORT).show();
-    return;
- }
- // Set the profile config object to the user selected device type from
- // the spinner
- if (deviceType.equalsIgnoreCase("AUTO")) {
-    profileConfigObj.dataCapture.barcode.scannerSelection = DEVICETYPES.AUTO;
- } else if (deviceType.equalsIgnoreCase("INTERNAL_LASER1")) {
-    profileConfigObj.dataCapture.barcode.scannerSelection = DEVICETYPES.INTERNAL_LASER1;
- } else if (deviceType.equalsIgnoreCase("INTERNAL_CAMERA1")) {
-    profileConfigObj.dataCapture.barcode.scannerSelection = DEVICETYPES.INTERNAL_CAMERA1;
- } else {
-    profileConfigObj.dataCapture.barcode.scannerSelection = DEVICETYPES.INTERNAL_IMAGER1;
- }
- // Call processPrfoile with profile name, SET flag and config data
- // to update the profile
- results = profileManager.processProfile(profileName,
-        ProfileManager.PROFILE_FLAG.SET, profileConfigObj);
+<p>// Check the return status of processProfile
+   if (results.statusCode == EMDKResults.STATUS_CODE.FAILURE) {
+      Toast.makeText(MainActivity.this, "Failed to get Profile",
+              Toast.LENGTH_SHORT).show();
+      return;
+   }
+   // Set the profile config object to the user selected device type from
+   // the spinner
+   if (deviceType.equalsIgnoreCase("AUTO")) {
+      profileConfigObj.dataCapture.barcode.scannerSelection = DEVICETYPES.AUTO;
+   } else if (deviceType.equalsIgnoreCase("INTERNAL_LASER1")) {
+      profileConfigObj.dataCapture.barcode.scannerSelection = DEVICETYPES.INTERNAL_LASER1;
+   } else if (deviceType.equalsIgnoreCase("INTERNAL_CAMERA1")) {
+      profileConfigObj.dataCapture.barcode.scannerSelection = DEVICETYPES.INTERNAL_CAMERA1;
+   } else {
+      profileConfigObj.dataCapture.barcode.scannerSelection = DEVICETYPES.INTERNAL_IMAGER1;
+   }
+   // Call processPrfoile with profile name, SET flag and config data
+   // to update the profile
+   results = profileManager.processProfile(profileName,
+          ProfileManager.PROFILE_FLAG.SET, profileConfigObj);</p>
 
- // Check the return status of processProfile
- if (results.statusCode == EMDKResults.STATUS_CODE.SUCCESS) {
+<p>// Check the return status of processProfile
+   if (results.statusCode == EMDKResults.STATUS_CODE.SUCCESS) {</p>
 
-<pre><code>// Device type selected
+<pre class="prettyprint"><code>  // Device type selected
 </code></pre>
 
- } else {
+<p>} else {</p>
 
-<pre><code>// Failed to select device type
+<pre class="prettyprint"><code>  // Failed to select device type
 </code></pre>
 
- }
-}
-</code></pre>
+<p>}
+  }</p>
 
 <p>So the method would look like:</p>
 
@@ -899,7 +901,7 @@ return;
     barcodeStatusButton.setText("Disable Barcode");
  }
 
-}       
+}
 </code></pre>
 
 <p>The checkBarcodeStatus() method finally looks like:</p>
@@ -914,7 +916,7 @@ return;
 
 <p>Once the checkboxes have been selected, the user will press 'Update Profile' button that would update the profile settings based on users selection.</p>
 
-<p>So we will implement both of these functionalities using 'profileConfig' object. </p>
+<p>So we will implement both of these functionalities using 'profileConfig' object.</p>
 
 <p>In order to implement this, we need to implement 'on click listener' of both of these buttons. We can do it by writing a common 'on click' method and perform operations based on the button ID's.</p>
 
@@ -923,7 +925,7 @@ return;
 <pre class="prettyprint"><code>
 // Set the on click listeners on buttons
 setButton.setOnClickListener(onClickListener);
-barcodeStatusButton.setOnClickListener(onClickListener);        
+barcodeStatusButton.setOnClickListener(onClickListener);
 </code></pre>
 
 <p>This makes the onCreate() method looks like:</p>
@@ -961,7 +963,7 @@ public void onClick(View view) {
 </code></pre>
 
   }
-};       
+};
 </code></pre>
 
 <p>So the on click listener would finally look like:</p>
@@ -1158,28 +1160,32 @@ if (results.statusCode == EMDKResults.STATUS_CODE.FAILURE) {
 <h2 id="runningtheapplication" class="anchor"><a class="heading-anchor" href="#runningtheapplication"><span></span></a>Running the Application</h2>
 
 <ol>
-<li><p>Connect the device to a USB port.</p>
+<li>Connect the device to a USB port.</li>
+</ol>
 
 <blockquote>
   <p>Note: <br>
   Make sure the device is in USB debug.</p>
-</blockquote></li>
+</blockquote>
 
-<li><p>Run the application.  </p>
+<ol>
+<li><p>Run the application.</p>
 
 <p><img src="../../images/modify_profile_settings_images/initial_screen.png" alt="img"></p></li>
 
-<li><p>Enable/Disable Barcode scanning by pressing Barcode button on top of the screen. </p>
+<li><p>Enable/Disable Barcode scanning by pressing Barcode button on top of the screen.</p></li>
+</ol>
 
 <blockquote>
   <p>Note: If the barcode disabled, you will not be able to scan any type of barcode.</p>
 </blockquote>
 
-<p><img src="../../images/modify_profile_settings_images/update_barcode_status.png" alt="img"></p></li>
+<p><img src="../../images/modify_profile_settings_images/update_barcode_status.png" alt="img"></p>
 
+<ol>
 <li><p>Choose the specific type of barcode scanning device from the drop down.</p>
 
-<p><img src="../../images/modify_profile_settings_images/drop_down_for_device_type.png" alt="img">  </p></li>
+<p><img src="../../images/modify_profile_settings_images/drop_down_for_device_type.png" alt="img"></p></li>
 
 <li><p>Now select the desired barcode types from the checkboxes and press the Update Settings button. This will modify the profile settings.</p>
 
@@ -1187,27 +1193,27 @@ if (results.statusCode == EMDKResults.STATUS_CODE.FAILURE) {
 
 <p>Now press trigger button to scan the respective types of barcodes.</p></li>
 
-<li><p>The scanned data will be populated in the Edit Text field added to the UI.</p>
+<li><p>The scanned data will be populated in the Edit Text field added to the UI.</p></li>
+</ol>
 
 <blockquote>
   <p>Note:
   Only those typs of barcodes will be scanned that are checked in the checkboxes.</p>
 </blockquote>
 
-<p><img src="../../images/modify_profile_settings_images/scan_data.png" alt="img">  </p></li>
-</ol>
+<p><img src="../../images/modify_profile_settings_images/scan_data.png" alt="img"></p>
 
 <h2 id="importantprogrammingtips" class="anchor"><a class="heading-anchor" href="#importantprogrammingtips"><span></span></a>Important Programming Tips</h2>
 
 <ol>
-<li>It is required to do the following changes in the application's AndroidManifest.xml:  </li>
+<li>It is required to do the following changes in the application's AndroidManifest.xml:</li>
 </ol>
 
 <blockquote>
   <p>Note:</p>
   
   <ul>
-  <li>Include the permission for EMDK:  </li>
+  <li>Include the permission for EMDK:</li>
   </ul>
 </blockquote>
 
@@ -1219,7 +1225,7 @@ if (results.statusCode == EMDKResults.STATUS_CODE.FAILURE) {
   <p>Note:</p>
   
   <ul>
-  <li>Use the EMDK library:  </li>
+  <li>Use the EMDK library:</li>
   </ul>
 </blockquote>
 
@@ -1265,7 +1271,7 @@ if (results.statusCode == EMDKResults.STATUS_CODE.FAILURE) {
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -1283,6 +1289,15 @@ if (results.statusCode == EMDKResults.STATUS_CODE.FAILURE) {
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

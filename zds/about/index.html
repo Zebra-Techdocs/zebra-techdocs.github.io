@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en"><head>
+
     <meta charset="utf-8">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
@@ -32,9 +33,20 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
-<script src="/js/jquery.js"></script></head><!--/head-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-01QJCMQM9N');
+</script><script src="/js/jquery.js"></script></head><!--/head-->
+
+<!-- Google tag -->
+
+
+
 
 
 <body id="home" class="homepage" data-spy="scroll" data-offset="100" data-target="#toc">
@@ -59,6 +71,7 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             ZDS
+                                            14.0.3.1016
                         </p>
 
                     </ul>
@@ -200,6 +213,7 @@
                                     <h1 id="about-zebra-data-service" class="anchor"><a class="heading-anchor" href="#about-zebra-data-service"><span></span></a>About Zebra Data Service</h1>
                                     <p>
                                             ZDS
+                                            14.0.3.1016
                                     </p>
                                 </div>
                             </section>                    
@@ -219,24 +233,108 @@
 <p>The Zebra Data Service (ZDS) system is a set of background services running on all supported Zebra devices and is responsible for collecting and uploading analytics data coming from ZDS plug-ins and Zebra-authorized third-party apps. Data is uploaded to the Zebra analytics database every 24 hours by default with transport secured with HTTPS. ZDS accepts configuration changes to the upload interval, data-collection events and other parameters through a barcode scanned by the device. Learn more about <a href="../faq/#qcananyzdsparameterscanbechanged">changing ZDS parameters</a>. </p>
 
 <blockquote>
-  <p><strong>ZDS components are self-updating to ensure that devices contain the most up-to-date features and bug-fixes</strong>. Learn more <a href="../faq/#qwhatisthesizeofthezdsupdatedownload">about ZDS updates</a>.</p>
+  <p><strong>ZDS components are self-updating to ensure that devices contain the most up-to-date features and bug-fixes</strong>.<br>
+  Learn more <a href="../faq/#qwhatisthesizeofthezdsupdatedownload">about ZDS updates</a>.</p>
 </blockquote>
 
-<h3 id="availablereports" class="anchor"><a class="heading-anchor" href="#availablereports"><span></span></a>Available Reports</h3>
+<!-- 5/4/26 TUT-127665 removed per eng
 
-<p>The image below shows some of the reports available for visualizing data collected from devices within an organization. </p>
+### Available Reports
+The image below shows some of the reports available for visualizing data collected from devices within an organization. 
 
-<p><img alt="image" style="height:350px" src="VisibilityIQ_dashboard.png">
-<em>Click image to enlarge; ESC to exit</em>. 
-<br></p>
+<img alt="image" style="height:350px" src="VisibilityIQ_dashboard.png"/>
+_Click image to enlarge; ESC to exit_. 
+<br>
+ -->
 
 <hr>
 
 <p><a id="clock_config"></a></p>
 
+<h3 id="newinzds14031016" class="anchor"><a class="heading-anchor" href="#newinzds14031016"><span></span></a>New in ZDS 14.0.3.1016</h3>
+
+<ul>
+<li><strong>Data collection enhancements</strong>:
+
+
+<ul>
+<li>Tracks causes of temperature over/under conditions</li>
+
+<li>Collects low/high battery temperatures at shutdown</li>
+
+<li>Tracks origin of device disruption and/or reboots (user/manual, EMM system, etc.)</li></ul>
+</li>
+
+<li><strong>Feature additions or enhancements</strong>: <br>
+
+
+<ul>
+<li>Communicates fall detection, thermal events and additional info to Zebra Service Agent</li>
+
+<li>Allows replacement of default metrics/events with user configuration</li></ul>
+</li>
+
+<li>ZDS in-app Android 15 view-only EULA screen displays only the current ZDS state </li>
+
+<li><strong>ZDS can be toggled on/off</strong>: 
+
+
+<ul>
+<li>During the Android Setup Wizard </li>
+
+<li>After setup in Android Settings panel</li></ul>
+</li>
+</ul>
+
+<hr>
+
 <h3 id="datacollected" class="anchor"><a class="heading-anchor" href="#datacollected"><span></span></a>Data Collected</h3>
 
 <ul>
+<li><strong>Current temperature of</strong>:
+
+
+<ul>
+<li>Battery</li>
+
+<li>CPU, GPU</li>
+
+<li>Device skin</li></ul>
+</li>
+
+<li><strong>Overall battery consumption</strong> (usage of top energy consumer)</li>
+
+<li><strong>CPU utilization percentage</strong> at collection time</li>
+
+<li><strong>Application usage</strong>: (start/stop times of foreground apps)</li>
+
+<li><strong>Details of eSIM configuration</strong>, network type (e.g. 4G, LTE) </li>
+
+<li><strong>More accurate device-drop data</strong></li>
+
+<li><strong>Latency of the preferred network connection</strong></li>
+
+<li><strong>EMM system vendor, enrollment state (fully managed, device owner, etc.)</strong></li>
+
+<li><strong>Device platform (CPU model)</strong> </li>
+
+<li><strong>Bluetooth MAC address</strong></li>
+
+<li><strong>IMEI2 number</strong></li>
+
+<li><strong>Mobile signal strength</strong> </li>
+
+<li><strong>Wi-Fi signal strength</strong></li>
+
+<li><strong>GPS statistics</strong>: 
+
+
+<ul>
+<li>Mobile signal strength history</li>
+
+<li>Wi-Fi signal strength history</li></ul>
+</li>
+
 <li><strong>Device "Build Fingerprint" including</strong>:
 
 
@@ -264,6 +362,8 @@
 
 <li>Battery charge/discharge status </li>
 
+<li>Battery errors</li>
+
 <li>Wi-Fi (WLAN) connection events</li>
 
 <li>Airplane Mode usage</li>
@@ -274,7 +374,15 @@
 
 <li>Static MAC address</li>
 
-<li>Dynamic MAC addresses in WLAN info (when enabled by Administrator)</li>
+<li>Minimum, maximum and average WWAN signal levels </li>
+
+<li>Battery scale (maximum charge level) data </li>
+
+<li>Device Name </li>
+
+<li>Details about application crashes (fatal exceptions) †¶ </li>
+
+<li>Device hardware part number ‡ </li>
 
 <li><strong>Data traffic statistics (as applicable) for</strong>: 
 
@@ -297,7 +405,9 @@
 
 <li>GPS</li>
 
-<li>Wi-Fi (WLAN)</li></ul>
+<li>Wi-Fi (WLAN)</li>
+
+<li>WWAN signal strength fluctuations</li></ul>
 </li>
 
 <li>System app info and usage</li>
@@ -327,35 +437,99 @@
 
 <li>Application Not Responding (ANR) events</li>
 
-<li>Default data collection and upload frequency has been changed to once every 15 days (from every 24 hrs) </li>
+<li><strong>Data collected <u>ONLY</u> when enabled by administrator</strong>:
 
-<li>Data collection is enabled by default</li>
+
+<ul>
+<li>Auto rotate setting in device usage </li>
+
+<li>Bluetooth scanner battery stats </li>
+
+<li>CPU utilization by app*</li>
+
+<li>Device entry into doze mode and/or maintenance window </li>
+
+<li>Device free-fall detection events </li>
+
+<li>Device unlock events</li>
+
+<li>Dynamic MAC addresses in WLAN info</li>
+
+<li>Minimum, maximum and average WLAN signal levels </li>
+
+<li>Storage space utilization by app*</li></ul>
+</li>
+
+<li><strong>On PS20/PS30 devices</strong>: 
+
+
+<ul>
+<li>Current connection</li>
+
+<li>Cradle part number and serial number, model, port configuration, device rack position (at time of last docking)</li></ul>
+</li>
+
+<li><strong>Control features</strong>:
+
+
+<ul>
+<li><strong>Toggles data collection On/Off</strong> on devices running Android 15 (and later)</li></ul>
+</li>
 </ul>
+
+<p><i><font size="2" color="DimGrey">* Supported only on devices running Android 10 or later</font></i><br>
+<i><font size="2" color="DimGrey">† Supported only on devices running Android 11 or later</font></i><br>
+<i><font size="2" color="DimGrey">‡ Supported only on devices running Android 13 or later</font></i><br>
+<i><font size="2" color="DimGrey">¶ Requires LifeGuard update from Nov. 2023 or later</font></i><br></p>
+
+<p><i class="fa fa-hand-o-right" style="color:#27AE60;"></i>  <strong>Learn <a href="https://developer.android.com/reference/android/os/BatteryManager#EXTRA_SCALE">about battery scale</a> <i class="fa fa-external-link" style="color:#45AED6;"></i></strong> from the Android developer community.</p>
+
+<!-- 
+Zebra Data Service (icon) (Gear icon) Settings > Settings page is displayed 
+(will come with self-update)
+5) Please add the "ZDS debug screen" section to the tech doc page. The ZDS debug screen is useful for users to check data upload and self-update connectivity, as well as other application versions. The debug screen contains the following data,
+a) Application versions of ZDS Engine, Plugin, System helper, and Common transport layer.
+b) Status of the network, data upload, and self-update connectivity.
+c) Transport type used for data upload
+d) Data upload interval
+e) Error occurred during last upload
+f) Basic data collection status, like battery and device info
+g) "Download configuration" button to download the ZDS configuration and all the above details in a .csv file, which will be saved in the /sdcard root path.
+
+ -->
 
 <hr>
 
-<h2 id="devicesupport" class="anchor"><a class="heading-anchor" href="#devicesupport"><span></span></a>Device Support</h2>
-
-<h4 id="zdssupportnotes" class="anchor"><a class="heading-anchor" href="#zdssupportnotes"><span></span></a>ZDS Support Notes</h4>
+<h3 id="zdssupportnotes" class="anchor"><a class="heading-anchor" href="#zdssupportnotes"><span></span></a>ZDS Support Notes</h3>
 
 <ul>
-<li><strong>ZDS is compatible with all Zebra devices running Android 4.4</strong> (Kit Kat) and later. </li>
+<li>Data collection is <strong>enabled by default</strong></li>
 
-<li><strong>ZDS comes preinstalled on most devices with the latest Android 7.x (and later) builds</strong>. </li>
+<li>Data collection and upload frequency is configurable (default = every 24 hours)</li>
 
-<li><strong>Battery Remaining Useful Life (RUL) estimates are most accurate</strong> on devices running Android 7, 8, 10 and later. <u><a href="../faq/#rul">More info</a></u>. </li>
+<li><strong>ZDS is compatible with all Zebra devices running Android 7</strong> (and later)</li>
 
-<li><strong>Zebra offers active ZDS support for devices running Android 6.x</strong> (Marshmallow) and later. </li>
+<li><strong>ZDS comes preinstalled on all devices with Android 7 (and later)</strong></li>
 
-<li><strong>Installation might be required</strong> for devices running Android 4.4, Android 5.x (Lollipop) and later Android versions.</li>
+<li><strong>Zebra offers active ZDS support for devices running Android 7</strong> and later </li>
 </ul>
 
-<p>Contact <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">Zebra Support</a> for more information.</p>
+<blockquote>
+  <p>Please contact <a href="https://www.zebra.com/us/en/about-zebra/contact-zebra/contact-tech-support.html">Zebra Support</a> for more information.</p>
+</blockquote>
 
-<!-- 10/6/20 matrix removed at request of engineering (TUT-44574)
+<!-- 4/23/26
+
+* **Installation might be required** for devices running Android 4.4, Android 5.x (Lollipop) and later Android versions
+
+NO LONGER RELEVANT:
+* **Battery Remaining Useful Life (RUL) estimates are most accurate** on devices running Android 7, 8, 10 and later. <u>[More info](../faq/#rul)</u> 
+
+10/6/20 matrix removed at request of engineering (TUT-44574)
 <img alt="image" style="height:650px" src="zds_20_supported_devices.png"/>
 _Click image to enlarge; ESC to exit_. 
 <br>
+
  -->
 
 <hr>
@@ -366,23 +540,10 @@ _Click image to enlarge; ESC to exit_.
 <li><strong><a href="../faq">FAQ</a></strong> | Frequently asked questions about ZDS</li>
 
 <li><strong><a href="../setup">ZDS Setup Guide</a></strong> | How to check whether ZDS is installed and/or enabled.</li>
-
-<li><strong><a href="https://www.zebra.com/us/en/blog/posts/2019/zebra-operational-visibility-services-is-now-visibilityiq-foresight.html">Visibility IQ info page</a></strong> | Sign up for regular updates</li>
 </ul>
 
-<!-- 
-menu:
-  items:
-    - title: About
-      url: /oemconfig/9-3/about
-    - title: Setup
-      url: /oemconfig/9-3/setup
-    - title: FAQs
-      url: /oemconfig/9-3/faq
-    - title: Managed Configurations
-      url: /oemconfig/9-3/mc
-    - icon: fa fa-search
-      url: /oemconfig/9-3/search --><p></p>
+<!-- 6/9/25 - removed per eng. Obsolete. TUT-80072 
+* **[Visibility IQ info page](https://www.zebra.com/us/en/blog/posts/2019/zebra-operational-visibility-services-is-now-visibilityiq-foresight.html)** | Sign up for regular updates --><p></p>
                                         
 
 
@@ -416,7 +577,7 @@ menu:
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -434,6 +595,15 @@ menu:
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>

@@ -33,7 +33,8 @@
     <script src="js/respond.min.js"></script>
     <![endif]--> 
 
-    <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script>
+    <!-- 6/13/24- a "crown" icon randomly appeared in the MX matrix today. Rob said it looked like sumo. 
+        <script src="//load.sumome.com/" data-sumo-site-id="699cb66cf4dc59352efb45705526d15cbe314e1cd43f7761b94d96f3cf7338e8" async="async"></script> -->
     <link rel="shortcut icon" href="/favicon.ico">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-01QJCMQM9N"></script><script>
   window.dataLayer = window.dataLayer || [];
@@ -69,7 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <li class="dropdown">
-                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 11.0
+                          <button class="btn btn-default dropdown-toggle" type="button" data-toggle="dropdown"> EMDK For Android 15.2
                           <span class="caret"></span></button>
                           <ul class="dropdown-menu">
                                 <li><a onclick="changeVersion('5-0','4-2','/emdk-for-android/4-2/guide/about')">EMDK For Android 4.2</a></li>
@@ -84,42 +85,42 @@
 
 
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/about">
+                            <a href="/emdk-for-android/15-2/guide/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/gettingstarted">
+                            <a href="/emdk-for-android/15-2/guide/gettingstarted">
                                     Set Up
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/tutorial/">
+                            <a href="/emdk-for-android/15-2/tutorial/">
                                     Tutorials
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/samples">
+                            <a href="/emdk-for-android/15-2/samples">
                                     Samples
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/programming-guides">
+                            <a href="/emdk-for-android/15-2/guide/programming-guides">
                                     Guides
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/guide/profile-manager-guides">
+                            <a href="/emdk-for-android/15-2/guide/profile-manager-guides">
                                     Profile Manager
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/faq">
+                            <a href="/emdk-for-android/15-2/faq">
                                     FAQs
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/apimenu">
+                            <a href="/emdk-for-android/15-2/apimenu">
                                     APIs
                             </a>
                         </li>
@@ -129,7 +130,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/emdk-for-android/11-0/search">
+                            <a href="/emdk-for-android/15-2/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -245,7 +246,7 @@
                                     <h1 id="serialcomm-programmers-guide" class="anchor"><a class="heading-anchor" href="#serialcomm-programmers-guide"><span></span></a>SerialComm Programmer's Guide</h1>
                                     <p>
                                             EMDK For Android
-                                            11.0
+                                            15.2
                                     </p>
                                 </div>
                             </section>                    
@@ -277,7 +278,7 @@ serialCommManager = (SerialCommManager) this.emdkManager.getInstance(FEATURE_TYP
 //
 </code></pre>
 
-<p>If serial communication is not supported in a device, a <code>getInstance()</code> call will return null. Before making any calls that use <code>SerialCommManager</code>, check to whether it is null: </p>
+<p>If serial communication is not supported in a device, a <code>getInstance()</code> call will return null. Before making any calls that use <code>SerialCommManager</code>, check to whether it is null:</p>
 
 <pre class="prettyprint"><code>
 if (serialCommManager != null) {
@@ -289,19 +290,19 @@ if (serialCommManager != null) {
 
 <h3 id="getserialcommport" class="anchor"><a class="heading-anchor" href="#getserialcommport"><span></span></a>Get SerialComm/Port</h3>
 
-<p>An app can get a <code>SerialComm</code> port object by enumerating the <code>SerialPortInfo</code>. </p>
+<p>An app can get a <code>SerialComm</code> port object by enumerating the <code>SerialPortInfo</code>.</p>
 
-<p>First use the <code>SerialCommManager.getSupportedPorts()</code> first and pass one of the received <code>SerialPortInfo</code> objects to <code>SerialCommManager.getPort(SerialPortInfo portInfo)</code>: </p>
+<p>First use the <code>SerialCommManager.getSupportedPorts()</code> first and pass one of the received <code>SerialPortInfo</code> objects to <code>SerialCommManager.getPort(SerialPortInfo portInfo)</code>:</p>
 
 <pre class="prettyprint"><code>
 List&lt;SerialPortInfo&gt; serialPorts = serialCommManager.getSupportedPorts();
 serialComm = serialCommManager.getPort(serialPorts.get(0));
 </code></pre>
 
-<p><strong>Support Notes</strong>: </p>
+<p><strong>Support Notes</strong>:</p>
 
 <ul>
-<li><strong>TC70/TC75</strong> devices enumerate only one port. </li>
+<li><strong>TC70/TC75</strong> devices enumerate only one port.</li>
 
 <li><strong>VC80X</strong> devices enumerate two or more ports.</li>
 </ul>
@@ -319,14 +320,14 @@ String writeData = "Text to write";
 int bytesWritten = serialComm.write(writeData.getBytes(), writeData.getBytes().length);
 </code></pre>
 
-<p>The <code>SerialComm.Write()</code> method writes a specified number of bytes from the buffer to the open communication channel. This method returns the numbers bytes written. An exception will be thrown in the event of any errors (see notes below). </p>
+<p>The <code>SerialComm.Write()</code> method writes a specified number of bytes from the buffer to the open communication channel. This method returns the numbers bytes written. An exception will be thrown in the event of any errors (see notes below).</p>
 
-<p><strong>Notes</strong>: </p>
+<p><strong>Notes</strong>:</p>
 
 <ul>
 <li><strong>Can write no more than 4096 bytes at a time. -</strong> Attempts to pass more will result in an error.</li>
 
-<li><strong>Synchronous method -</strong> could potentially block the application's main thread depending on the time it takes to send the data to the remote device. </li>
+<li><strong>Synchronous method -</strong> could potentially block the application's main thread depending on the time it takes to send the data to the remote device.</li>
 </ul>
 
 <h4 id="readingdata" class="anchor"><a class="heading-anchor" href="#readingdata"><span></span></a>Reading Data</h4>
@@ -351,11 +352,11 @@ byte[] readBuffer = serialComm.read(10000); //Timeout after 10 seconds
 
 <h3 id="getsetconfig" class="anchor"><a class="heading-anchor" href="#getsetconfig"><span></span></a>Get/Set Config</h3>
 
-<p><strong>Note</strong>: TC70/TC75 devices running Lollipop and Marshmallow do not support <code>getConfig</code> or <code>setConfig</code> functions. </p>
+<p><strong>Note</strong>: TC70/TC75 devices running Lollipop and Marshmallow do not support <code>getConfig</code> or <code>setConfig</code> functions.</p>
 
 <h4 id="getconfig" class="anchor"><a class="heading-anchor" href="#getconfig"><span></span></a>Get Config</h4>
 
-<p>Get the current configuration settings of the <code>SerialComm</code> channel: </p>
+<p>Get the current configuration settings of the <code>SerialComm</code> channel:</p>
 
 <pre class="prettyprint"><code>
 SerialCommConfig config = serialComm.getConfig();
@@ -367,11 +368,11 @@ SerialCommConfig config = serialComm.getConfig();
 
 <h4 id="setconfig" class="anchor"><a class="heading-anchor" href="#setconfig"><span></span></a>Set Config</h4>
 
-<p>Set the <code>SerialComm</code> settings for the currently selected port: </p>
+<p>Set the <code>SerialComm</code> settings for the currently selected port:</p>
 
 <pre class="prettyprint"><code>
 //Get the supported configuration for the serial port:
-SerialCommConfig config = serialComm.getConfig(); 
+SerialCommConfig config = serialComm.getConfig();
 config.baudRate = SerialCommConfig.BaudRates.BR_9600; //Set baud rate
 config.dataBit = SerialCommConfig.DataBits.EIGHT; //Set dataBit
 config.parity = SerialCommConfig.ParityBits.EVEN; //Set parity
@@ -386,11 +387,11 @@ serialComm.setConfig(config); // Save the configuration for the port
 
 <h3 id="signalstate" class="anchor"><a class="heading-anchor" href="#signalstate"><span></span></a>Signal State</h3>
 
-<p><strong>Note: Some BSPs do not support this function</strong>. </p>
+<p><strong>Note: Some BSPs do not support this function</strong>.</p>
 
 <h4 id="getsignalstate" class="anchor"><a class="heading-anchor" href="#getsignalstate"><span></span></a>Get Signal State</h4>
 
-<p>Use this method to query the signal status of DTR, DCD, DSR, RI, RTS and CTS: </p>
+<p>Use this method to query the signal status of DTR, DCD, DSR, RI, RTS and CTS:</p>
 
 <pre class="prettyprint"><code>
 boolean signalState = serialComm.getSignalState(SerialComm.ControlSignal.DTR);
@@ -398,7 +399,7 @@ boolean signalState = serialComm.getSignalState(SerialComm.ControlSignal.DTR);
 
 <h4 id="setsignalstate" class="anchor"><a class="heading-anchor" href="#setsignalstate"><span></span></a>Set Signal State</h4>
 
-<p>This method allows the application to set the status of control signal. </p>
+<p>This method allows the application to set the status of control signal.</p>
 
 <pre class="prettyprint"><code>
 boolean signalState = serialComm.getSignalState(SerialComm.ControlSignal.DTR);
@@ -411,7 +412,7 @@ serialComm.setSignalState(SerialComm.ControlSignal.DTR, signalState);
 
 <h2 id="samplecode" class="anchor"><a class="heading-anchor" href="#samplecode"><span></span></a>Sample Code</h2>
 
-<p>The code below demonstrates how to get the <code>SerialCommManager</code> object, enumerate, get, configure and write to a serial port, and to disable it when the app is finished using it.  </p>
+<p>The code below demonstrates how to get the <code>SerialCommManager</code> object, enumerate, get, configure and write to a serial port, and to disable it when the app is finished using it.</p>
 
 <pre class="prettyprint"><code>    
 public class MainActivity extends Activity implements EMDKListener {
@@ -424,7 +425,7 @@ public class MainActivity extends Activity implements EMDKListener {
         super.onCreate(savedInstanceState);
         //
         // Get the EMDK manager:
-        EMDKResults results = EMDKManager.getEMDKManager(getApplicationContext(), this); 
+        EMDKResults results = EMDKManager.getEMDKManager(getApplicationContext(), this);
     }
     @Override
     public void onOpened(EMDKManager emdkManager) {
@@ -432,24 +433,24 @@ public class MainActivity extends Activity implements EMDKListener {
         Log.d(TAG, "EMDK Opened and ready to use.");
         //
         // Get the serialCommManager instance:
-        serialCommManager = (SerialCommManager) this.emdkManager.getInstance(FEATURE_TYPE.SERIALCOMM_EX); 
+        serialCommManager = (SerialCommManager) this.emdkManager.getInstance(FEATURE_TYPE.SERIALCOMM_EX);
         try {
             //...
             // Note: For most devices, this method (below) will return only one port.
             // On the VC80, this could return two or more ports.
             //
-            // Get the list of supported ports on the device. 
+            // Get the list of supported ports on the device.
             List&lt;SerialPortInfo&gt; serialPorts = serialCommManager.getSupportedPorts();
             //
             // Get the serialComm/port object by passing a SerialPortInfo object:
-            serialComm = serialCommManager.getPort(serialPorts.get(0)); 
+            serialComm = serialCommManager.getPort(serialPorts.get(0));
             //...
             //
             // Enable the serial port:
-            serialComm.enable(); 
+            serialComm.enable();
             //
             // Get the supported configuration for the serial port:
-            SerialCommConfig config = serialComm.getConfig(); 
+            SerialCommConfig config = serialComm.getConfig();
             config.baudRate = SerialCommConfig.BaudRates.BR_9600; // Set baud rate
             config.dataBit = SerialCommConfig.DataBits.EIGHT; // Set dataBit
             config.parity = SerialCommConfig.ParityBits.EVEN; // Set parity
@@ -461,11 +462,11 @@ public class MainActivity extends Activity implements EMDKListener {
             String writeData = "Text to write";
             //
             // Write the data in writeData object to serial port:
-            int bytesWritten = serialComm.write(writeData.getBytes(), writeData.getBytes().length); 
+            int bytesWritten = serialComm.write(writeData.getBytes(), writeData.getBytes().length);
             //...
             //
             // Disable the serial port after using:
-            serialComm.disable(); 
+            serialComm.disable();
             //...
             //
             // Release the serialCommManager after using:
@@ -525,7 +526,7 @@ public class MainActivity extends Activity implements EMDKListener {
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-sm-10">
-                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2022 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
+                        ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. Some content or images may have been created with the assistance of AI. ©2026 Zebra Technologies Corp. and/or its affiliates.<br> <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal.html">Legal</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/compliance/information-privacy/terms-of-use.html">Terms of Use</a> | <a href="https://www.zebra.com/us/en/about-zebra/company-information/legal/privacy-statement.html">Privacy Policy</a> 
                     </div>
                      <!--
                      <div class="col-sm-2">
@@ -543,6 +544,15 @@ public class MainActivity extends Activity implements EMDKListener {
     
     <!--/#footer 
         10/25/18 removed <footer id="footer" class="navbar-fixed-bottom">
+    
+    7/7/26- per Pamela Anderson (the Zebra, not the movie star), remove (below) and replace with (above).
+    
+    ZEBRA and the stylized Zebra head are trademarks of Zebra Technologies Corp., registered in many jurisdictions worldwide. All other trademarks are the property of their respective owners. ©2026 Zebra Technologies Corp. and/or its affiliates.
+    
+    SEM: I suggest changing "...may be created with..." to "...might have been created with..." to eliminate ambiguity.
+    
+    7/9/26 - we split the baby and went with "...may have been created with..."
+    
     -->
     <script src="/js/bootstrap.min.js"></script>
     <script src="/js/owl.carousel.min.js"></script>
