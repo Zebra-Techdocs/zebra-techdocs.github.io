@@ -11,9 +11,8 @@
     <meta name="author" content="Zebra Technologies">
     <meta name="google-site-verification" content="i4B78BrWnNy8ShJwe5feRW3jO3HE6gfYlYqYbxfl8yY">
     <meta name="msvalidate.01" content="6B651B00161BCE79B8950AC09D5C4C75">
-    <meta title="Mobility Extensions (MX)">
-    <meta http-equiv="refresh" content="0; url=https://zebra-techdocs-archive.netlify.app/mx/overview/#definitionofterms">
-    <title>Mobility Extensions (MX) - TechDocs</title> 
+    <meta title="About MX">
+    <title>About MX - TechDocs</title>
     <!-- core CSS -->
     <link href="/css/bootstrap.min.css" rel="stylesheet">
 <!--     
@@ -71,6 +70,7 @@
                     <ul class="nav navbar-nav">
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
+                                            Mobility Extensions
                         </p>
 
                     </ul>
@@ -80,6 +80,41 @@
                         
 
 
+                        <li>
+                            <a href="/mx/overview">
+                                    About MX
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/mx/overview/#versionhistory">
+                                    ★ New in MX ★
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/flux/about">
+                                    MX Evolution
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/mx/compatibility">
+                                    Feature Matrix
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/mx/mobile-display">
+                                    Mobile-display Problems?
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/mx/mx-version-on-device">
+                                    Which MX/OSX is on my Device?
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/mx/search">
+                                    <i class="fa fa-search"></i>
+                            </a>
+                        </li>
                         
                         <!-- <li ><a href="/products">SDKs</a></li>
                         <li ><a href="/samples">Samples</a></li>
@@ -97,8 +132,106 @@
         <div class="">
             <section class="content-with-sidebar">
             <div class="row">
-                <div class="col-sm-12 ">
-
+                <div class="col-sm-3 hidden-sm hidden-xs" id="sidebar">
+                    
+                    
+                    <nav id="toc" data-toggle="toc" data-spy="affix" style="height: 75%; max-width: 225px; overflow-y: auto; ">
+                        
+                        <ul class="nav">
+                            <li><strong>About MX</strong></li>
+                        </ul>
+                    </nav>
+                    <div class="modal fade" id="modal-smartdocs" tabindex="-1" role="dialog" aria-labelledby="basicModal" aria-hidden="true" data-backdrop="true">
+                    	<div class="modal-dialog">
+                    		<div class="modal-content">
+                    			<div class="modal-header">
+                    				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">X</button>
+                    			</div>
+                    			<div class="modal-body">
+                    				<form>
+                    				  <div class="form-group">
+                    				    <label for="exampleInputEmail1">MX Version On Device:</label>
+                    				    <select class="form-control">
+                    					  <option value="4.0">4.0</option>
+                    					  <option value="4.1">4.1</option>
+                    					  <option value="4.2">4.2</option>
+                    					  <option value="4.3">4.3</option>
+                    					  <option value="5.0">5.0</option>
+                    					</select>
+                    				  </div>						
+                    				  <div class="form-group">
+                    				    <label for="exampleInputEmail1">OSX Version On Device:</label>
+                    				    <select class="form-control">
+                    					  <option value="1.0">1.0</option>
+                    					  <option value="1.2">1.2</option>
+                    					  <option value="1.3.4-56">1.3.4-56</option>
+                    					  <option value="3.4">3.4</option>
+                    					  <option value="3.5">3.5</option>
+                    					  <option value="3.6">3.6</option>
+                    					  <option value="4.1">4.1</option>
+                    					  <option value="4.2">4.2</option>
+                    					  <option value="4.3">4.3</option>
+                    					  <option value="4.4">4.4</option>
+                    					</select>
+                    				  </div>						
+                    				  <div class="form-group">
+                    				    <label for="exampleInputEmail1">Android Version On Device:</label>
+                    				    <select class="form-control">
+                    					  <option value="23">6.0 Marshmallow</option>
+                    					  <option value="22">5.1 Lollipop</option>
+                    					  <option value="21">5.0 Lollipop</option>
+                    					  <option value="19">4.4 Kitkat</option>
+                    					  <option value="18">4.3 Jellybean</option>
+                    					  <option value="17">4.2.x Jellybean</option>
+                    					  <option value="16">4.1.x Jellybean</option>
+                    					  <option value="15">4.0.3-4.0.4 Ice Cream Sandwich</option>
+                    					  <option value="14">4.0-4.0.2 Ice Cream Sandwich</option>
+                    					  <option value="10">2.3.3-2.3.4 Gingerbread</option>
+                    					</select>
+                    				  </div>
+                    				  <div class="form-group">
+                    				  	<button class="primary" id="btn_SaveSmartDocOptions">Save Changes</button><button class="primary" id="btn_ClearSmartDocOptions">Clear Changes</button>
+                    				  </div>
+                    				</form>
+                    			</div>
+                    	</div>
+                      </div>
+                    </div>
+                    
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                        	$( "#btn_SaveSmartDocOptions" ).click(function() {
+                      			console.log('Saving Options');
+                      			$("#modal-smartdocs").modal({show: false});
+                    		});
+                        	$( "#btn_SaveSmartDocOptions" ).click(function() {
+                      			console.log('Clearing Options');
+                      			$("#modal-smartdocs").modal({show: false});
+                    		});
+                        });
+                    </script><link rel="stylesheet" href="https://cdn.rawgit.com/afeld/bootstrap-toc/v0.3.0/dist/bootstrap-toc.min.css">
+                    <script src="https://cdn.rawgit.com/afeld/bootstrap-toc/v0.3.0/dist/bootstrap-toc.min.js"></script>
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                    
+                        });
+                    
+                    
+                    </script>
+                </div>                
+                <div class="col-sm-9 ">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <section id="cta" class="wow fadeIn">
+                                <div class="">
+                                    <h1 id="about-mx" class="anchor"><a class="heading-anchor" href="#about-mx"><span></span></a>About MX</h1>
+                                    <p>
+                                            Mobility Extensions
+                                    </p>
+                                </div>
+                            </section>                    
+                        </div>
+                    </div>
                     <div id="mainContent" class="row">
                         <div class="col-sm-12">
                             <div class="blog-post blog-large wow fadeInLeft" data-wow-duration="300ms" data-wow-delay="0ms">
@@ -106,9 +239,6 @@
                                 <div class="service-box wow fadeInRight">
                                     <div class="">
 
-<<<<<<< HEAD
-                                        <p></p><h3 id="redirectingtothelatestmxdocumentation" class="anchor"><a class="heading-anchor" href="#redirectingtothelatestmxdocumentation"><span></span></a>Redirecting to the latest MX documentation...</h3><p></p>
-=======
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
 <p>The MX Management System (MXMS) is an XML-based communication framework that provides a common interface for managing the capabilities and behaviors of Zebra Android devices. The XML documents used by the framework conform to the <a href="http://www.openmobilealliance.org/wp/">Open Mobile Alliance specification for Client Provisioning</a> (OMA-CP) and the Microsoft <a href="https://msdn.microsoft.com/en-us/library/bb737266.aspx">MSPROV DTD format</a> on which it's based (<a href="http://www.advancedinstaller.com/user-guide/wince-winmobile-xmlprov.html">read more</a>). The framework affords developers and administrators an extensible, efficient, reliable and scalable means to configure and administer devices in their organization. MXMS exposes capabilities provided by the underlying CSPs on a device, which provide uniform access to privileged and unprivileged APIs. Each CSP exposes its capabilities using DSD files included with the MDM Toolkit. A DSD tool, loaded with the DSD files for a particular device or set of devices, can generate XML code that when sent to the MXMS running on the device, can change the devices' configuration and/or behavior.</p>
@@ -240,20 +370,111 @@ icon_color: "color:#FA2929;"
 
 <p>The following section lists the major features and enhancements added to the MX versions indicated. </p>
 
-<h3 id="addedinmx154" class="anchor"><a class="heading-anchor" href="#addedinmx154"><span></span></a>Added in MX 15.4</h3>
+<!--
+UiMgr for 16.1: 
+ * **Select whether to [display the "Private space" control](/mx/uimgr/#private-space-control-showhide)**, which allows the device user to install apps visible only to them.  
+
+for Overview Show/Hide section:  * "Private Space" control in the Security Settings panel
+
+add "uimgr" to csp detail
+
+-->
+
+<h3 id="addedinmx160" class="anchor"><a class="heading-anchor" href="#addedinmx160"><span></span></a>Added in MX 16.0</h3>
 
 <p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Supported only on devices running Android 14 or later</strong>.</p>
 
-<!-- 9/27/26 TUT-143268
+<ul>
+<li><strong><a href="/mx/accessmgr">Access Manager</a></strong> adds the ability to:
 
-In DevAdmin overview:
-* Programmatically remove a Google account from a device when the corresponding user logs out. 
 
-In what's new section:
-* **[DevAdmin](/mx/devadmin)** adds the ability to: 
- * **Programmatically remove the Google account from a device** when the corresponding user logs out. Implemented through a secure API in Zebra EMDK for Android. <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> **[Learn more](/emdk-for-android/latest/guides/scrubGaccount)**.
+<ul>
+<li><strong><a href="/mx/accessmgr/#app-visibility-action">Select whether apps can display content</a></strong> on an external monitor.</li></ul>
+</li>
 
--->
+<li><strong><a href="/mx/batterymgr">Battery Manager</a></strong> adds the ability to: 
+
+
+<ul>
+<li>Select whether a fully powered-off <strong>device boots <a href="/mx/batterymgr/#boot-on-cradle-allowdisallow">when placed in a powered cradle</a></strong>.</li>
+
+<li>Select whether a fully powered-off <strong>device boots <a href="/mx/batterymgr/#boot-on-dock-or-sled-allowdisallow">when connected to a dock or sled</a></strong>.</li>
+
+<li>Select whether a fully powered-off <strong>device boots <a href="/mx/batterymgr/#boot-on-usb-allowdisallow">when connected to USB power</a></strong>.</li>
+
+<li>Select whether a fully powered-off <strong>device boots <a href="/mx/batterymgr/#boot-on-wireless-allowdisallow">when mated with a wireless charger</a></strong>.</li></ul>
+</li>
+
+<li><strong><a href="/mx/displaymgr">Display Manager</a></strong> adds the ability to:
+
+
+<ul>
+<li><strong><a href="/mx/displaymgr/#brightness-min-level">Set the minimum brightness</a></strong> and <strong><a href="/mx/displaymgr/#brightness-max-level">maximum brightness</a></strong> levels on a device.</li></ul>
+</li>
+
+<li><strong><a href="/mx/keymappingmgr">Key Mapping Manager</a></strong> adds the ability to:
+
+
+<ul>
+<li>Remap key <a href="/mx/keymappingmgr/#double-press-behavior">double-press behavior</a>.</li>
+
+<li>Remap key <a href="/mx/keymappingmgr/#long-press-behavior">long-press behavior</a>.</li></ul>
+</li>
+
+<li><strong><a href="/mx/networkconnectionmgr/">Network Connection Manager</a></strong> adds the ability to:
+
+
+<ul>
+<li><strong><a href="/mx/networkconnectionmgr/#smart-dds-checkbox">Continuously monitor SIM slots</a> and automatically switch</strong> to the stronger signal. </li></ul>
+</li>
+
+<li><strong><a href="/mx/powermgr">Power Manager</a></strong> adds the ability to:
+
+
+<ul>
+<li>Control whether to <strong><a href="/mx/powermgr/#enterprise-reset-recovery-showhide">display an Enterprise Reset option</a> in the Android Recovery menu</strong>.</li>
+
+<li>Control whether to <strong><a href="/mx/powermgr/#factory-reset-recovery-showhide">display a Factory Reset option</a> in the Android Recovery menu</strong>.</li></ul>
+</li>
+
+<li><strong><a href="/mx/touchmgr">Touch Manager</a></strong> adds the ability to:
+
+
+<ul>
+<li><strong><a href="/mx/touchmgr/#touch-actions---sdm660-series">Increase or reduce screen sensitivity</a> on SDM660 devices</strong> based on extreme conditions. </li></ul>
+</li>
+
+<li><strong><a href="/mx/uimgr/">UI Manager</a></strong> adds the ability to:
+
+
+<ul>
+<li><strong>Select whether to <a href="/mx/uimgr/#live-caption-control-showhide">display the Live Caption option</a></strong> in the volume control panel on a device. </li>
+
+<li><strong>Select whether to use <a href="/mx/uimgr/#screen-share-protection-onoff">Screen Share Protection</a></strong> to control the display of sensitive information. </li></ul>
+</li>
+
+<li><strong><a href="/mx/usbmgr">USB Manager</a></strong> adds the ability to:
+
+
+<ul>
+<li><strong><a href="/mx/usbmgr/#moisture-audio-alert-enabledisable">Play a moisture audio alert</a> on the device</strong> when moisture is detected in its USB port.</li>
+
+<li><strong><a href="/mx/usbmgr/#moisture-full-screen-alert-enabledisable">Display a full-screen moisture alert</a> on the device</strong> when moisture is detected in its USB port.</li></ul>
+</li>
+
+<li><strong><a href="/mx/wirelessmgr">Wireless Manager</a></strong> adds the ability to: 
+
+
+<ul>
+<li><strong>Select whether to allow the device to <a href="/mx/wirelessmgr/#location-state-onoff">use Google Location Accuracy</a></strong> to attempt to improve knowledge of its whereabouts.</li></ul>
+</li>
+</ul>
+
+<hr>
+
+<h3 id="addedinmx154" class="anchor"><a class="heading-anchor" href="#addedinmx154"><span></span></a>Added in MX 15.4</h3>
+
+<p><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Supported only on devices running Android 14 or later</strong>.</p>
 
 <ul>
 <li><strong><a href="/mx/devadmin">DevAdmin</a></strong> adds the ability to:
@@ -261,7 +482,7 @@ In what's new section:
 
 <ul>
 <li><strong>Programmatically remove a Google account from a shared device</strong> upon user logout. <br>
-<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Access to this feature requires an app built with Zebra EMDK for Android. <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong><a href="/emdk-for-android/latest/guide/google_account_removal/">Learn more</a></strong>. </li></ul>
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Access to this feature requires an app built with Zebra EMDK for Android. <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <strong><a href="/emdk-for-android/latest/guide/google_account_removal/">Learn more</a></strong>.</li></ul>
 </li>
 
 <li><strong><a href="/mx/displaymgr">Display Manager</a></strong> adds the ability to:
@@ -2495,7 +2716,6 @@ Specify a <a href="/mx/keymappingmgr/#key-identifier">key identifier</a> and <a 
 <ul>
 <li><a href="/mx/mx-version-on-device">Which version of MX/OSX is installed?</a></li>
 </ul><p></p>
->>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
                                         
 
 
@@ -2524,10 +2744,6 @@ Specify a <a href="/mx/keymappingmgr/#key-identifier">key identifier</a> and <a 
 					</div>
 			</div>
 		  </div>
-<<<<<<< HEAD
-		</div>
-</div></body></html>
-=======
 		</div> </div>
          <footer id="footer">
             <div class="container-fluid">
@@ -2611,4 +2827,3 @@ Specify a <a href="/mx/keymappingmgr/#key-identifier">key identifier</a> and <a 
 
 
 </body></html>
->>>>>>> 02dae315830b971ac8f78a902c76e9804c7e72ea
