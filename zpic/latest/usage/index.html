@@ -71,7 +71,7 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             Power Input Configurator
-                                            1.4
+                                            2.1
                         </p>
 
                     </ul>
@@ -82,27 +82,27 @@
 
 
                         <li>
-                            <a href="/zpic/1-4/about">
+                            <a href="/zpic/2-1/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/zpic/1-4/setup">
+                            <a href="/zpic/2-1/setup">
                                     Setup &amp; Deploy
                             </a>
                         </li>
                         <li>
-                            <a href="/zpic/1-4/usage">
+                            <a href="/zpic/2-1/usage">
                                     Usage
                             </a>
                         </li>
                         <li>
-                            <a href="/zpic/1-4/faq">
+                            <a href="/zpic/2-1/faq">
                                     FAQ
                             </a>
                         </li>
                         <li>
-                            <a href="/zpic/1-4/search">
+                            <a href="/zpic/2-1/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -218,7 +218,7 @@
                                     <h1 id="using-power-input-configurator" class="anchor"><a class="heading-anchor" href="#using-power-input-configurator"><span></span></a>Using Power Input Configurator</h1>
                                     <p>
                                             Power Input Configurator
-                                            1.4
+                                            2.1
                                     </p>
                                 </div>
                             </section>                    
@@ -233,7 +233,7 @@
 
                                         <p></p><h2 id="overview" class="anchor"><a class="heading-anchor" href="#overview"><span></span></a>Overview</h2>
 
-<p>When running on the intended target, the <strong>Zebra Power Input Configurator (zPIC) displays the power usage of the host device</strong>. To adjust a device's power consumption, simply toggle device peripherals on/off (or move its slider, as applicable). Changes to power usage are displayed in real time. When the desired power consumption level is reached, zPIC outputs the settings to a device-specific <code>.json</code> file for distribution to other like devices across an organization. If a variety of power consumption scenarios is possible for one more devices, multiple power configurations can be saved and stored on such devices. On boot-up, zPIC selects the appropriate power profile based on the energy available. </p>
+<p>When running on the intended target, the <strong>Zebra Power Input Configurator (zPIC) app displays the power usage of the host device</strong>. To adjust a device's power consumption, simply toggle device peripherals on/off (or move its slider, as applicable). Changes to power usage are displayed in real time. When the desired power consumption level is reached, zPIC outputs the settings to a device-specific <code>.json</code> file for distribution to other like devices across an organization. If a variety of power consumption scenarios is possible for one more devices, multiple power configurations can be saved and stored on such devices. On boot-up, zPIC selects the appropriate power profile based on the energy available. </p>
 
 <p><img alt="image" style="height:650px" src="PIC_14_main_screen.png">
 <em>Components of the KC50 Kiosk and the power consumption of each</em>.<br> 
@@ -247,13 +247,14 @@
 <h3 id="generalusage" class="anchor"><a class="heading-anchor" href="#generalusage"><span></span></a>General Usage</h3>
 
 <ul>
-<li><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Power configuration via zPIC is supported only on "premium" device SKUs</strong>. <a href="https://www.zebra.com/us/en/support-downloads/software/mobile-computer-software/power-input-configurator.html?downloadId=889fc255-00af-4d99-b778-40750f38cde3">See supported devices</a>.</li>
+<li><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Power configuration via zPIC is supported on "batteryless" devices powered by DC, PoE and/or USB PD</strong>. <br>
+<strong>Visit the Zebra Support portal for a <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <a href="https://www.zebra.com/us/en/support-downloads/software/mobile-computer-software/power-input-configurator.html?downloadId=889fc255-00af-4d99-b778-40750f38cde3">list of supported devices</a></strong>.</li>
 
-<li>Generally, zPIC is used on a device to generate one or more files to be distributed for remote device configuration. The tool is NOT intended for making in-person adjustments to an individual device's power usage, though it can be used to do so (using the "Apply" function). </li>
+<li>Generally, the zPIC app is used on a device to generate one or more zPIC configuration files for distribution to other like devices for remote configuration. The tool is NOT intended for making in-person adjustments to an individual device's power usage, though it can be used to do so (using the "Apply" function). </li>
 
 <li>zPIC senses the power provided to the host device and displays it in the “Current Power Source” field. </li>
 
-<li>By default, the current power source is also displayed in the "Configuration Power Source" field. To change the power profile being configured, tap this drop-down field and select another supported profile (e.g. "PoE Class 4"). </li>
+<li>By default, the current power source also is displayed in the "Configuration Power Source" field. To change the power profile being configured, tap this drop-down field and select another supported profile (e.g. "PoE Class 4"). </li>
 
 <li>When a different power profile is selected, its power budget and suggested default settings are displayed. </li>
 
@@ -261,7 +262,7 @@
 
 <li>Once the desired power consumption is achieved, exporting the config file stores those settings in a <code>.json</code> file named after the device model and the selected power source (similar to those in the image shown above). </li>
 
-<li><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> <strong>Do not rename the default names of files saved by zPIC</strong>; this ensures proper auto-selection based on power sensed at device startup. </li>
+<li><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> <strong>Do not rename the default names of files saved by zPIC</strong>; file names ensure proper auto-selection based on power sensed at device startup. </li>
 </ul>
 
 <h3 id="powersources" class="anchor"><a class="heading-anchor" href="#powersources"><span></span></a>Power Sources</h3>
@@ -282,7 +283,7 @@
 <li>PoE class 8: Rated to provide ~ 71.3 watts to a device</li></ul>
 </li>
 
-<li><strong>USB PD -</strong> USB Power Delivery specification provides power via USB-C cable: 
+<li><strong>USB PD -</strong> USB Power Delivery (USB PD) specification provides power via USB-C cable: 
 
 
 <ul>
@@ -299,11 +300,13 @@
 <ul>
 <li>Selecting the Export Action menu (<i class="fa fa-ellipsis-v"></i> in upper-right corner) creates a <code>.json</code> file containing the currently displayed power settings for the selected "Power Configuration Source" drop-down menu. </li>
 
-<li>Exported files are stored in the <code>/sdcard/Android/data/com.zebra.powermanagerapp</code> directory on the host device and can be distributed to like target devices using Zebra StageNow or a company's own EMM with Zebra OEMConfig. </li>
+<li><strong>Exported config files are stored in</strong> <code>/sdcard/Android/data/com.zebra.powermanagerapp</code> <strong>on the host device</strong>.</li>
+
+<li>Config files can be distributed to <strong>like target devices</strong> (see below) using Zebra DNA Cloud, StageNow or a company's own EMM system with Zebra OEMConfig. </li>
 
 <li>To simplify file identification, target model number is embedded within exported file names. </li>
 
-<li>The <code>.json</code> config files must not be edited by hand, and file names MUST NOT be changed. </li>
+<li>The <code>.json</code> config files must not be edited by hand, and <strong>file names MUST NOT be changed</strong>. </li>
 
 <li>If no zPIC-generated config file is present for the detected power source type, the OS-default configuration is applied. </li>
 </ul>
@@ -329,7 +332,7 @@
 <h5 id="brightnessslider" class="anchor"><a class="heading-anchor" href="#brightnessslider"><span></span></a>Brightness Slider</h5>
 
 <ul>
-<li>The “Max Brightness” slider sets the maximum brightness for the target device screen when the device slider appears at its maximum. For example, if this control is set to 50 percent in zPIC, the maximum brightness of a device with this configuration when its slider is set for maximum brightness would be 50 percent. If a device user then slides the brightness on that device to the halfway point, its true brightness would be about 25 percent of its maximum. Values for this setting are approximate. </li>
+<li>The “Max Brightness” slider sets the maximum brightness for the target device screen when the device slider appears at its maximum. For example, if this control is set to 50 percent in zPIC, the maximum brightness of a device so configured is 50 percent when its slider is set to maximum. If a device user then slides the brightness on that device to the halfway point, its true brightness would be about 25 percent of its maximum. Values for this setting are approximate. <br><i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>On KC401 devices, the same behavior applies to the volume slider</strong>. </li>
 </ul>
 
 <h5 id="volumeslider" class="anchor"><a class="heading-anchor" href="#volumeslider"><span></span></a>Volume Slider</h5>
@@ -370,9 +373,11 @@
 
 
 <ul>
-<li><a href="/emdk-for-android/14-0/intents/kc50_kiosk/#defaultpowersettings">Zebra KC50 default power settings</a></li>
+<li><a href="/emdk-for-android/latest/intents/kc50_kiosk/#kc401defaults">Zebra KC401 default power settings</a></li>
 
-<li><a href="/wwc/1-0/usage/#defaultpowersettings">Zebra ZEC500 default power settings</a></li></ul>
+<li><a href="/emdk-for-android/latest/intents/kc50_kiosk/#defaultpowersettings">Zebra KC50 default power settings</a></li>
+
+<li><a href="/wwc/latest/usage/#defaultpowersettings">Zebra ZEC500 default power settings</a></li></ul>
 </li>
 </ul>
 
@@ -443,7 +448,7 @@ Power settings are applied upon reboot based on the power source detected at sta
 
 <li><strong><a href="../about">About the zPIC app</a></strong> | <strong>General description and expected use cases</strong></li>
 
-<li><strong><a href="/emdk-for-android/14-0/intents/kc50_kiosk">Zebra KC50 Kiosk Computer Guide</a></strong> | Programmers guide to Zebra kiosks, including their default power settings</li>
+<li><strong><a href="/emdk-for-android/latest/intents/kc50_kiosk">Zebra KC50 / KC401 Kiosk Computer Guide</a></strong> | Programmers guide to Zebra kiosks, including their default power settings</li>
 
 <li><strong><a href="/wwc">Zebra ZEC500 Usage Guide</a></strong> | Set up and connect to Zebra's "wireless docking" station; default power settings</li>
 </ul>
