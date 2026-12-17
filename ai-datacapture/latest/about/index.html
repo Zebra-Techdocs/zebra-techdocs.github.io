@@ -322,7 +322,7 @@
   <tr>
     <td align="center"><img alt="image" style="height:500px" src="../../images/4-1/ocr-text.jpg"></td>
     <td align="center"><img alt="image" style="height:500px" src="../../images/4-1/entity-tracker-analyzer.png"></td>
-    <td align="center"><img alt="image" style="height:300px" src="../../images/4-1/entity-viewfinder.png"></td>
+    <td align="center"><img alt="image" style="height:300px" src="../../images/4-1/camerax/entity-viewfinder.png"></td>
   </tr>
 
   <tr>
@@ -340,11 +340,11 @@
     <th style="width: 20%"><center><a href="../customdetector/">Custom Detector</a></center></th>
   </tr>
 
-  <tr>
+  <tr> <!-- Problem block that triggers error ERR_HTTP_HEADERS_SENT-->
     <td align="center"><video width="250" height="500" autoplay="" muted="" loop="" controls=""><source src="../../images/4-1/img-attrib.mp4" type="video/mp4"></video></td>
     <td align="center"><video width="250" height="500" autoplay="" muted="" loop="" controls=""><source src="../../images/4-1/img-transform.mp4" type="video/mp4"></video></td>
     <td align="center"><img alt="image" style="height:500px" src="../../images/4-1/custom-detector.png"></td>
-  </tr>
+  </tr> 
 
   <tr>
     <td>Analyzes images in real-time to detect and verify their content and quality, detecting critical attributes like blur, object presence, and scene characteristics.</td>
@@ -411,7 +411,7 @@
 <!--
 **[EntityTrackerAnalyzer](../camerax/#entitytrackeranalyzer)** is an implementation of the `ImageAnalysis.Analyzer` interface, designed for real-time [Entity](../entity/) detection and tracking of entities. It integrates seamlessly with CameraX, processing image frames using a series of detectors to deliver aggregated `Entity` tracking results. The analyzer efficiently handles asynchronous tasks and lifecycle events, ensuring smooth operation within applications.
 
-<img alt="image" style="height:500px"  src="../../images/4-1/entity-tracker-analyzer.png" />
+<img alt="image" style="height:500px"  src="./entity-tracker-analyzer.png" />
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_Sample of EntityTrackerAnalyzer_-->
 
@@ -663,6 +663,16 @@
 <li><strong>Added Android 15 support for the following devices</strong> (refer to the <a href="https://www.zebra.com/us/en/support-downloads/software/mobile-computer-software/zebra-frontline-ai-enablers.html?downloadId=7912501d-51b9-4263-9aed-e85ef74115cc#Ta-item-a43b364a4d-tab">Zebra support portal</a> for hardware compatibility): ET60, ET65, TC53, TC58, TC73, TC78, and HC501 </li>
 </ul>
 
+<h3 id="newinv416" class="anchor"><a class="heading-anchor" href="#newinv416"><span></span></a>New in v4.1.6</h3>
+
+<ul>
+<li>Resolved an issue where <a href="../camerax/#entitytrackeranalyzer">EntityTrackerAnalyzer</a> could return incorrect data under certain conditions.</li>
+</ul>
+
+<!-- 
+- **Added Device Support for ET401 running Android 15;** refer to the [Zebra support portal](https://www.zebra.com/us/en/support-downloads/software/mobile-computer-software/zebra-frontline-ai-enablers.html?downloadId=7912501d-51b9-4263-9aed-e85ef74115cc#Ta-item-a43b364a4d-tab) for hardware compatibility.
+-->
+
 <!--  // Moved to next version
 - New [Color Imager Workflow](../ppod/#colorimagerworkflow) for Non-Guided Picture Proof of Delivery (PPOD).
 -->
@@ -812,7 +822,7 @@
 <ul>
 <li><a href="../model/barcode-localizer/">Barcode Localizer</a> v5.0.2</li>
 
-<li><a href="../model/prod-recognizer/">Product and Shelf Localizer</a> v2.4.3</li>
+<li><a href="../model/prod-recognizer/">Product and Shelf Recognizer</a> v3.4.2</li>
 
 <li><a href="../model/textocr/">Text OCR</a> v2.8.1</li></ul>
 </li>
