@@ -71,7 +71,7 @@
                         <li class="navbar-text pull-left"><strong>TechDocs</strong></li>
                         <p class="navbar-text">
                                             Zebra DNA Cloud
-                                            6.11
+                                            6.12
                         </p>
 
                     </ul>
@@ -82,42 +82,42 @@
 
 
                         <li>
-                            <a href="/zebradna/6-11/about">
+                            <a href="/zebradna/6-12/about">
                                     About
                             </a>
                         </li>
                         <li>
-                            <a href="/zebradna/6-11/setup">
+                            <a href="/zebradna/6-12/setup">
                                     Setup
                             </a>
                         </li>
                         <li>
-                            <a href="/zebradna/6-11/usage">
+                            <a href="/zebradna/6-12/usage">
                                     Usage
                             </a>
                         </li>
                         <li>
-                            <a href="/zebradna/6-11/licensing">
+                            <a href="/zebradna/6-12/licensing">
                                     Licensing
                             </a>
                         </li>
                         <li>
-                            <a href="/zebradna/6-11/design">
+                            <a href="/zebradna/6-12/design">
                                     Design
                             </a>
                         </li>
                         <li>
-                            <a href="/zebradna/6-11/support">
+                            <a href="/zebradna/6-12/support">
                                     Support
                             </a>
                         </li>
                         <li>
-                            <a href="/zebradna/6-11/faq">
+                            <a href="/zebradna/6-12/faq">
                                     FAQ
                             </a>
                         </li>
                         <li>
-                            <a href="/zebradna/6-11/search">
+                            <a href="/zebradna/6-12/search">
                                     <i class="fa fa-search"></i>
                             </a>
                         </li>
@@ -233,7 +233,7 @@
                                     <h1 id="zebra-dna-cloud-setup" class="anchor"><a class="heading-anchor" href="#zebra-dna-cloud-setup"><span></span></a>Zebra DNA Cloud Setup</h1>
                                     <p>
                                             Zebra DNA Cloud
-                                            6.11
+                                            6.12
                                     </p>
                                 </div>
                             </section>                    
@@ -521,7 +521,9 @@ If wildcards are not supported or desired, add the following domain names to the
 
 <p>The Super Admin (<em>formerly Tenant Owner</em>) creates DNA Cloud Users in the system <strong>using email addresses registered during <u><a href="#iiregisterwithzebracom">the process above</a></u></strong>. Admins can perform all tasks within the system and <a href="#cresteroles">create Roles</a> as needed to restrict a user's access to specific ZDNA features. </p>
 
-<p><strong>For Identity Guardian user information, see <i class="fa fa-arrow-circle-down" style="color:#27AE60;"></i> <a href="#manageigusers">Identity Guardian Setup</a>, below</strong>.  </p>
+<blockquote>
+  <p><i class="fa fa-thumbs-o-up" style="color:#27AE60;"></i> <strong>ZDNA 6.12 (and later) supports user self-enrollment</strong>. See <i class="fa fa-arrow-circle-down" style="color:#27AE60;"></i> <strong><a href="#manageigusers">Identity Guardian Setup</a></strong>, below.  </p>
+</blockquote>
 
 <hr>
 
@@ -1200,121 +1202,262 @@ This enrolls the device in ZDNA and activates LifeGuard services. </p></li>
 <hr>
 
 <!-- Oct 23, EDCL-293 removed again (second time)
+Dec. 18 restored; third time's the charm...? -->
 
-<a id="manageigusers"></a>
-## Identity Guardian Setup
+<p><a id="manageigusers"></a></p>
 
-ZDNA allows admins to create and/or import users of [Identity Guardian](/identityguardian) (IG), Zebra's biometric device authentication solution, and to be invited to self-enroll in Identity Guardian through a web-based process accessible with a desktop or laptop PC (mobile browsers are not supported). Users can be managed completely from within the <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> **[Device Users section](../usage/#deviceusers)** of the DNA Cloud console. This includes IG enrollment based on passcode, barcode and/or facial recognition. Users are created with manually entered or auto-generated passcodes that can then be issued to IG users for authentication.
+<h2 id="identityguardiansetup" class="anchor"><a class="heading-anchor" href="#identityguardiansetup"><span></span></a>Identity Guardian Setup</h2>
 
-**This feature also allows invited users to self-enroll in Identity Guardian through a web-based process** accessible with a desktop or laptop (mobile browsers not supported). 
+<p>ZDNA allows admins to create and/or import users of <a href="/identityguardian">Identity Guardian</a> (IG), Zebra's biometric device authentication solution, and to be invited to self-enroll in IG through a web browser on a desktop or laptop PC, or using the IG app on a device. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Mobile browsers are not supported for self-enrollment</strong>. </p>
 
-The following is a step-by-step guide for deploying Identity Guardian preconfigured to devices and creating user credentials for logging into the devices using all available methods. For TechDocs sections that already include detailed instructions, links are provided to the relevant sections. 
+<p><strong>Users can be on-boarded in two ways</strong>: </p>
 
-### Deploy Identity Guardian: 
+<ul>
+<li><strong>Cloud Passcode</strong>: Admin creates user(s) and passcode(s) manually; user(s) access devices immediately using the passcode. </li>
 
-1. **[Create an App Setup Profile](../usage/#zebracollection) for Identity Guardian** (2.2.000.1082 or later).
-2. **Select "Yes"** when prompted to Configure App, which opens the following options:
-3. **In Usage Mode section**: Select "AUTHENTICATION"
-4. **In Authentication Configuration section**:<br>
-&nbsp;&nbsp;&nbsp;**Comparison Source**: "CLOUD"<br>
-&nbsp;&nbsp;&nbsp;**Primary Authentication Factor**: "CLOUD_PASSCODE"<br>
-&nbsp;&nbsp;&nbsp;**Fallback Authentication Method**: "ADMIN BYBASS PASSCODE"<br>
-&nbsp;&nbsp;&nbsp;**Select remaining options as desired**.
-5. **Deploy** the Profile to device(s).
+<li><strong>Self Enrollment</strong>: Admin creates an Enrollment Profile and invites user(s) to enroll. Invited users can access devices immediately with the passcode and obtain a barcode or NFC credential later, when they complete the enrollment.</li>
+</ul>
 
-#### <i class="fa fa-check-circle" style="color:#27AE60;"></i> After deployment, the device user sees the following screen progression when starting up: 
-<img alt="image" style="height:300px" src="../../images/6-7/58_ig_login.jpg"/>
+<p>IG users can be managed completely from within the <strong><a href="../usage/#deviceusers">Device Users section</a></strong> of the DNA Cloud console. This includes creation and management of enrollment profiles for individual or multiple users based on passcode, barcode and/or facial recognition. Passcodes can be entered manually or automatically generated and issued to invited users.</p>
+
+<p>The following is a step-by-step guide for deploying Identity Guardian pre-configured to devices and creating user credentials for logging into the devices using all available methods. <strong>For parts of the process that are already documented elsewhere, links are provided to the relevant sections</strong>. </p>
+
+<h3 id="deployidentityguardian" class="anchor"><a class="heading-anchor" href="#deployidentityguardian"><span></span></a>Deploy Identity Guardian</h3>
+
+<p>To enable self enrollment in Identity Guardian, the app must be configured and deployed to device(s) of all intended users. </p>
+
+<h4 id="configureforselfenrollment" class="anchor"><a class="heading-anchor" href="#configureforselfenrollment"><span></span></a>Configure for Self-enrollment</h4>
+
+<ol>
+<li><p><strong><a href="../usage/#zebracollection">Create an App Setup Profile</a> for Identity Guardian</strong> (3.6.000.1088 or later).</p></li>
+
+<li><p><strong>Select "Yes"</strong> when prompted to <strong>Configure App</strong>.<br>
+The Configuration Details screen appears:
+<img alt="image" style="height:450px" src="../../images/6-12/612-enroll-config-00.png">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p>Under Setting Category, scroll down and <strong>select Lock Screen Configuration</strong>. </p></li>
+
+<li><p><strong>In the right-hand pane</strong>:<br>
+&nbsp;&nbsp;&nbsp; a. Scroll down and <strong>check the "Lock Screen Menu" option.</strong><br> 
+&nbsp;&nbsp;&nbsp; b. Click [+] to <strong>expand Lock Screen Menu options</strong>.<br> 
+&nbsp;&nbsp;&nbsp; c. Click [+] to <strong>expand "Allow Self-Enrollment...</strong>" options.<br> 
+&nbsp;&nbsp;&nbsp; d. <strong>Set Secure Self Enrollment to true</strong>: 
+<img alt="image" style="height:450px" src="../../images/6-12/612-enroll-config-001.png">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p>Under User Verification, <strong>select ENROLLMENT OTP</strong> from the drop-down:
+<img alt="image" style="height:450px" src="../../images/6-12/612-enroll-config-01.png">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p><strong><u>OPTIONAL</u></strong>: To allow user log in with a passcode* before self-enrollment:<br>
+&nbsp;&nbsp;&nbsp; a. Under Setting Category, <u>scroll up</u> and <strong>select Shared Device Authentication</strong>.<br>
+&nbsp;&nbsp;&nbsp; b. <strong>Check "User Verification Methods."</strong><br>
+&nbsp;&nbsp;&nbsp; c. Click [+] to <strong>expand Verification Setup 1</strong>.<br>
+&nbsp;&nbsp;&nbsp; d. <strong>As the Comparison Source, Select Cloud</strong> from the drop-down.<br>
+&nbsp;&nbsp;&nbsp; e. Click [+] to <strong>expand Primary Verification Method</strong>.<br>
+&nbsp;&nbsp;&nbsp; d. <strong>Under Primary Authentication Factor, select Cloud Passcode</strong> from the drop-down.<br> 
+The screen should look similar to the image below:
+<img alt="image" style="height:450px" src="../../images/6-12/612-enroll-config-02.png">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p><strong>Click Next</strong> to review settings, then <strong>Save settings</strong>.</p></li>
+
+<li><p><strong>Apply settings</strong> to devices using the normal method. </p></li>
+</ol>
+
+<p>* <i><font size="1" color="DimGrey"> This option allows user(s) to gain access to the device without interrupting workflow, temporarily postponing the enrollment process for a preset period. See <a href="/identityguardian/latest/mc/#shareddeviceauthentication">Shared Device Authentication</a> in the IG docs for more info.
+</font></i> </p>
+
+<!-- 
+<img alt="image" style="height:450px" src="../../images/6-12/612-enroll-config.png"/>
 _Click image to enlarge; ESC to exit._
 <br>
 
-> <i class="fa fa-hand-o-right" style="color:#FF0000;"></i> **Go to the full [Identity Guardian Setup](/identityguardian/latest/setup/) docs**.
+ -->
 
+<h4 id="iclassfafacheckcirclestylecolor27ae60iafterdeploymentthedeviceuserseesthefollowingscreenprogressionwhenstartingup" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60iafterdeploymentthedeviceuserseesthefollowingscreenprogressionwhenstartingup"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> After deployment, the device user sees the following screen progression when starting up:</h4>
 
------
+<p><img alt="image" style="height:300px" src="../../images/6-7/58_ig_login.jpg">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p>
 
-### Create Users with Passcode Login
+<blockquote>
+  <p><i class="fa fa-hand-o-right" style="color:#FF0000;"></i> <strong>Go to the full <a href="/identityguardian/latest/setup/">Identity Guardian Setup</a> docs</strong>.</p>
+</blockquote>
 
-#### Create an Individual User:
+<!-- 12/24/26 EDCL-293 removed from Step 1: IG (2.2.000.1082 or later) replaced with 3.6...-->
 
-1. **In the [Device Users section](../usage/#deviceusers), click the "Add Users"** button in upper-right corner:
-<img alt="image" style="height:300px" src="../../images/6-7/58_device_users.jpg"/>
-_Click image to enlarge; ESC to exit._
-<br>
-
-2. **Select "Add a single user"** from the drop-down:
-<img alt="image" style="height:300px" src="../../images/6-7/58_add_single_user.jpg"/>
-_Click image to enlarge; ESC to exit._
-<br>
-
-3. **Select an existing IG Profile**&#42; (if applicable): 
-<img alt="image" style="height:300px" src="../../images/6-8/68-generate-enrollment-type.jpg"/>
-_Click image to enlarge; ESC to exit._
-<br>
-
-4. **Populate fields as needed. Click "Add" button** when finished:
-<img alt="image" style="height:300px" src="../../images/6-7/58_single_user_fields.jpg"/>
-_Click image to enlarge; ESC to exit._
-<br>
-
-/EDCL-293 -->
-
-<!-- EDCL-293
-
-* <i class="fa fa-check-circle" style="color:#27AE60;"></i> **PRO TIPS**: 
- * Leaving passcode field blank causes the system to automatically generate one. 
- * Entering an email address causes the system to send passcode to user upon enrollment.
-
-<b>&#42;</b> <i><font size="1" color="DimGrey"> The system also supports admin-controlled IG self-enrollment. See <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <a href="/identityguardian/latest/setup/#admincontrolledenrollment">Identity Guardian Setup</a> documentation for more information.</font></i>
-
-
-/EDCL-293 -->
+<h4 id="iclassfafacheckcirclestylecolor27ae60iinvitationscannowbesentforselfenrollmentthroughapcbrowseroridentityguardianapp" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60iinvitationscannowbesentforselfenrollmentthroughapcbrowseroridentityguardianapp"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> Invitations can now be sent for self-enrollment through a PC browser or Identity Guardian app.</h4>
 
 <hr>
 
-<h4 id="importigusersinbulk" class="anchor"><a class="heading-anchor" href="#importigusersinbulk"><span></span></a>Import IG Users in Bulk:</h4>
+<h3 id="createuserswithpasscodelogin" class="anchor"><a class="heading-anchor" href="#createuserswithpasscodelogin"><span></span></a>Create Users with Passcode Login</h3>
 
-<p>ZDNA allows users to be imported in bulk from a properly formatted <code>.csv</code> file (3MB max). </p>
-
-<p><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> <strong>Zebra recommends importing no more than 500 users at a time</strong>.</p>
+<h4 id="createanindividualuser" class="anchor"><a class="heading-anchor" href="#createanindividualuser"><span></span></a>Create an Individual User:</h4>
 
 <ol>
-<li><p><strong>In the <a href="../usage/#deviceusers">Device Users section</a></strong>, click the "Add Users" button in upper-right corner:
+<li><p><strong>In the <a href="../usage/#deviceusers">Device Users section</a>, click the "Add Users"</strong> button in upper-right corner:
 <img alt="image" style="height:300px" src="../../images/6-7/58_device_users.jpg">
 <em>Click image to enlarge; ESC to exit.</em>
 <br></p></li>
 
-<li><p>Select "Add Multiple Users" from the drop-down:
-<img alt="image" style="height:300px" src="../../images/6-7/58_add_multiple_users.jpg">
+<li><p><strong>Select "Add a single user"</strong> from the drop-down:
+<img alt="image" style="height:300px" src="../../images/6-7/58_add_single_user.jpg">
 <em>Click image to enlarge; ESC to exit.</em>
 <br></p></li>
 
-<li><p><strong>Select an existing IG Profile</strong>* (if applicable): 
-<img alt="image" style="height:300px" src="../../images/6-8/68-generate-enrollment-type.jpg">
+<li><p><strong>Select "Add a single user"</strong> from the drop-down:
+<img alt="image" style="height:300px" src="../../images/6-7/58_add_single_user.jpg">
 <em>Click image to enlarge; ESC to exit.</em>
 <br></p></li>
 
-<li><p><strong>OPTIONAL</strong>: From the next screen, <strong>download the</strong> <code>.csv</code> <strong>template file</strong>, which demonstrates the expected formatting: 
-<img alt="image" style="height:300px" src="../../images/6-7/58_import_template.jpg">
+<li><p><strong>Select Self Enrollment</strong>: 
+<img alt="image" style="height:300px" src="../../images/6-12/612-single-enroll-01.png">
 <em>Click image to enlarge; ESC to exit.</em>
 <br></p></li>
 
-<li><p>Drag and drop <code>.csv</code> file(s) containing users to import as shown:
-<img alt="image" style="height:300px" src="../../images/6-7/58_import_multi.jpg">
+<li><p><strong>Select an existing Enrollment Profile</strong> or "Default" to modify the system-default profile.<br>
+<strong>Populate remaining fields as needed</strong>.<br>
+<strong>Click "Next" button</strong> to proceed:
+<img alt="image" style="height:300px" src="../../images/6-12/612-single-enroll-02.png">
 <em>Click image to enlarge; ESC to exit.</em>
 <br></p></li>
 
-<li><p>To view the status, click "View Import Jobs" link:
-<img alt="image" style="height:300px" src="../../images/6-7/58_view_import_jobs.jpg">
+<li><p><strong>Populate user-specific fields</strong> as applicable. <br>
+<strong>Click "Add" button</strong> to proceed: 
+<img alt="image" style="height:300px" src="../../images/6-12/612-single-enroll-02a.png">
 <em>Click image to enlarge; ESC to exit.</em>
 <br></p></li>
 
-<li><p>A list of import jobs appears, with the most recent on top:
-<img alt="image" style="height:300px" src="../../images/6-7/58_view_import_history.jpg">
+<li><p><strong>Enter a name</strong> for the new enrollment profile.<br>
+<strong>Click "Save"</strong> button:
+<img alt="image" style="height:300px" src="../../images/6-12/612-single-enroll-03.png">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p>If modifying an existing profile, a prompt like the one shown below appears.<br> 
+<strong>Click "Update"</strong> button to proceed:
+<img alt="image" style="height:300px" src="../../images/6-12/612-single-enroll-04.png">
 <em>Click image to enlarge; ESC to exit.</em>
 <br></p></li>
 </ol>
 
+<!-- EDCL-293
+
+/EDCL-293 -->
+
+<ul>
+<li><i class="fa fa-check-circle" style="color:#27AE60;"></i> <strong>PRO TIPS</strong>: 
+
+
+<ul>
+<li>Leaving passcode field blank causes the system to automatically generate one. </li>
+
+<li>Entering an email address causes the system to send passcode to user upon enrollment.</li></ul>
+</li>
+</ul>
+
+<p><b>*</b> <i><font size="1" color="DimGrey"> The system also supports admin-controlled IG self-enrollment. See <i class="fa fa-hand-o-right" style="color:#27AE60;"></i> <a href="/identityguardian/latest/setup/#admincontrolledenrollment">Identity Guardian Setup</a> documentation for more information.</font></i></p>
+
+<hr>
+
+<h4 id="createmultipleigusers" class="anchor"><a class="heading-anchor" href="#createmultipleigusers"><span></span></a>Create Multiple IG Users:</h4>
+
+<p>ZDNA allows multiple IG users to be created using an Enrollment Profile or imported in bulk from a <code>.csv</code> file (3MB max). </p>
+
+<p><i class="fa fa-exclamation-circle" style="color:#FF0000;"></i> <strong>Zebra recommends importing no more than 500 users at a time</strong>.</p>
+
+<p><strong>Create Multiple IG Users</strong>:</p>
+
+<ol>
+<li><p>In the <a href="../usage/#deviceusers">Device Users section</a>, <strong>click the "Add Users" button</strong> in upper-right corner:
+<img alt="image" style="height:400px" src="../../images/6-7/58_device_users.jpg">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p><strong>Select "Add Multiple Users"</strong> from the pop-up:
+<img alt="image" style="height:400px" src="../../images/6-7/58_add_multiple_users.jpg">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p><strong>Select the desired enrollment type</strong>:<br>
+⦿ <strong>Cloud Passcode</strong>: Best for quickly adding small numbers of users.<br>
+⦿ <strong>Self Enrollment</strong>: Most efficient process for adding large groups. <strong>SKIP TO STEP 7</strong>.<br>
+<img alt="image" style="height:400px" src="../../images/6-12/612-multi-enroll-01.png">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p><strong>Selecting Cloud Passcode</strong> triggers the file-import process.<br>
+Follow the prompts to <strong>upload a <code>.csv</code> file containing the user information</strong>.<br>
+<i class="fa fa-thumbs-o-up" style="color:#27AE60;"></i> <strong>For help formatting the file, click "Download CSV" for a template</strong>.
+<img alt="image" style="height:400px" src="../../images/6-12/612-multi-enroll-02.png">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p><strong>Drag and drop</strong> <code>.csv</code> <strong>file(s)</strong> containing users to import as shown:
+<img alt="image" style="height:300px" src="../../images/6-7/58_import_multi.jpg">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p>To view status of an import, <strong>click "View Import Jobs"</strong> link.<br>
+<strong>A list of import jobs appears, with the most recent on top</strong>:
+<img alt="image" style="height:300px" src="../../images/6-12/612-view-import-jobs-history.png">
+<em>Click image to enlarge; ESC to exit.</em>
+<br></p></li>
+
+<li><p><strong>Selecting Self Enrollment invokes</strong> the process for <strong>editing Enrollment Profiles</strong>.<br>
+<strong>The following actions are available</strong>:<br>
+&nbsp;&nbsp; a. <strong>Edit the settings of the Default Enrollment Profile</strong> (this is the default action):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • <strong>Wait until "Default" appears in the selection drop-down</strong>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Scroll down in the feature box to expose current settings and change as desired.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Scroll back up to the "Enrollment Profile" selector and <strong>click the "Update profile" button</strong>.<br>
+&nbsp;&nbsp; b. <strong>Edit the settings of an existing Enrollment Profile</strong>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • <strong>Wait until "Default" appears in the selection drop-down</strong>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Click on the drop-down and select the Profile to edit.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Scroll down in the feature box to expose current settings and change as desired (changed settings seen as "<font size="2" color="Red">(Modified)</font>").<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Scroll back up to the "Enrollment Profile" selector and <strong>click the "Update profile" button</strong>.<br>
+&nbsp;&nbsp; c. <strong>Create a new Enrollment Profile</strong>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • <strong>Wait until "Default" appears in the selection drop-down</strong>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Click on the drop-down and select the Profile to edit.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Scroll down in the feature box to expose current settings and change as desired (changed settings seen as "<font size="2" color="Red">(Modified)</font>").<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Scroll back up to the "Enrollment Profile" selector and <strong>click the "Save as new profile" button</strong>.<br>
+&nbsp;&nbsp; d. <strong>Delete an Enrollment Profile</strong>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; • Available only when a non-default Enrollment Profile is selected.<br></p></li>
+</ol>
+
+<table>
+    <tbody><tr>
+        <td><img style="height:450px" src="../../images/6-12/612-multi-enroll-03.png"></td>
+        <td>&nbsp;&nbsp;</td>
+        <td><img style="height:450px" src="../../images/6-12/612-multi-enroll-03a.png"></td>
+        <td>&nbsp;&nbsp;</td>
+        <td><img style="height:450px" src="../../images/6-12/612-multi-enroll-03b.png"></td>
+    </tr>
+    <tr>
+        <td><i>Default self-enrollment settings.</i></td>
+    </tr>
+</tbody></table>
+
+<p><strong>*</strong> <i><font size="1" color="DimGrey"> To use the modified settings only for a group of users being added at the same time, click "Next" without saving. The settings are applied only to the users in the uploaded file and no profile is modified.</font></i> </p>
+
 <h4 id="iclassfafacheckcirclestylecolor27ae60iafterasuccessfuloperationimportedusersappearwithothersinthedeviceuserssectionusagedeviceusers" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60iafterasuccessfuloperationimportedusersappearwithothersinthedeviceuserssectionusagedeviceusers"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> After a successful operation, imported users appear with others in the <a href="../usage/#deviceusers">Device Users section</a>.</h4>
+
+<!-- 
+5. **OPTIONAL**: From the next screen, **download the** `.csv` **template file**, which contains the expected formatting: 
+<img alt="image" style="height:300px" src="../../images/6-7/58_import_template.jpg"/>
+_Click image to enlarge; ESC to exit._
+<br>
+
+**&#42;** <i><font size="1" color="DimGrey"> <b>Click the "Download CSV" button for a user-data template</b>, if needed.</font></i> 
+⦿ 
+○ 
+
+ -->
 
 <hr>
 
@@ -1445,13 +1588,15 @@ EMP015,Thai,O15,somchai.chai@example.com,Procurement,Associate,
 
 <h2 id="microsoftentraidsetup" class="anchor"><a class="heading-anchor" href="#microsoftentraidsetup"><span></span></a>Microsoft Entra ID Setup</h2>
 
-<p>ZDNA 6.10 and later supports Microsoft Entra ID, which allows organizations to authenticate DNA Cloud and Identity Guardian users with Entra OIDC-based Single Sign-On (SSO). Entra integration also allows ZDNA administrators to configure, validate and manage Entra SSO users and settings completely within the DNA Cloud console. </p>
+<p>ZDNA 6.10 introduced support for Microsoft Entra ID, which allows organizations to authenticate DNA Cloud and Identity Guardian users with Entra OIDC-based Single Sign-On (SSO). SAML 2.0 support was added with ZDNA 6.12. Entra integration allows ZDNA administrators to configure, validate and manage Entra SSO users and settings completely within the DNA Cloud console. </p>
 
 <hr>
 
-<h3 id="step1registerzdnawithentra" class="anchor"><a class="heading-anchor" href="#step1registerzdnawithentra"><span></span></a>Step 1: Register ZDNA with Entra</h3>
+<h3 id="sectioniregisterzdnawithentra" class="anchor"><a class="heading-anchor" href="#sectioniregisterzdnawithentra"><span></span></a>Section I: Register ZDNA with Entra</h3>
 
-<p><strong>Before beginning the Entra configuration process in ZDNA</strong>, DNA Cloud must be entered as a registered application with the Microsoft Entra server. Information required by ZDNA for Entra integration is listed below, and is revealed during Entra's app registration process (documented briefly below). For details about the app registration process, <strong>visit its <a href="https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app">Microsoft Learn page</a></strong>. <i class="fa fa-external-link" style="color:#45AED6;"></i> </p>
+<p><strong>Before beginning the Entra configuration process in ZDNA</strong>, DNA Cloud must be entered as a registered application with the Microsoft Entra server. Information required by ZDNA for Entra integration is listed below, and is revealed during Entra's app registration process (documented briefly below). </p>
+
+<p><i class="fa fa-info-circle" style="color:#108CED;"></i> <strong>For help with the app registration process, visit its <a href="https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app">Microsoft Learn page</a></strong>. <i class="fa fa-external-link" style="color:#45AED6;"></i> </p>
 
 <ul>
 <li><strong>Required Entra info</strong>:
@@ -1466,11 +1611,39 @@ EMP015,Thai,O15,somchai.chai@example.com,Procurement,Associate,
 
 <li>Verified Domain(s) </li>
 
-<li>Attributes used for SSO role mapping<br> 
-* <i><font size="1" color="DimGrey"><a href="../about/#knownissues">See a known issue</a> relating to the client certificate.
-</font></i> </li></ul>
+<li>Attributes used for SSO role mapping</li></ul>
 </li>
 </ul>
+
+<p>* <i><font size="1" color="DimGrey"><a href="../about/#knownissues:~:text=When%20editing%20an%20Entra%20ID%20SSO%20configuration%20that%20uses%20the%20Client%20Certificate%20login%20method">See known issue</a> relating to the client certificate.
+</font></i> </p>
+
+<h4 id="variationsforsaml20" class="anchor"><a class="heading-anchor" href="#variationsforsaml20"><span></span></a>Variations for SAML 2.0</h4>
+
+<p>Before configuring SAML authentication in Microsoft Entra SSO in ZDNA, an Enterprise Application must exist in Microsoft Entra. </p>
+
+<p><i class="fa fa-info-circle" style="color:#108CED;"></i> <strong>For help creating and managing Enterprise Apps, visit its <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal">Microsoft Learn page</a></strong>. <i class="fa fa-external-link" style="color:#45AED6;"></i> </p>
+
+<ul>
+<li><strong>Required Enterprise App info</strong>: 
+
+
+<ul>
+<li>SAML-based Sign-On</li>
+
+<li>ZDNA Entity ID</li>
+
+<li>ZDNA Reply URL (ACS URL)</li>
+
+<li>Federation Metadata XML or Signing Certificate </li>
+
+<li>Required claim attributes and role mappings </li></ul>
+</li>
+</ul>
+
+<!-- 
+> <i class="fa fa-arrow-circle-down" style="color:#27AE60;"></i> **See additional requirements for SAML 2.0 below**. 
+ -->
 
 <div class="alert alert-info alert-dismissible fade in" role="alert">
 <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> The section below includes instructions for third-party processes, which might vary or change over time.
@@ -1480,45 +1653,64 @@ EMP015,Thai,O15,somchai.chai@example.com,Procurement,Associate,
 
 <p><strong>From the DNA Cloud console</strong>: </p>
 
-<ol>
-<li><p><strong>Click the User icon and select My Services</strong> from the drop-down. <br>
+<p>1. <strong>Click the User icon and select My Services</strong> from the drop-down. <br>
 <img alt="image" style="height:300px" src="../../images/6-10/610-entra-01.jpg">
 <em>Click image to enlarge; ESC to exit.</em>
-<br></p></li>
+<br></p>
 
-<li><p>In My Services, <strong>scroll down to the "Single Sign On Integration" section</strong>.<br>
+<p>2. In My Services, <strong>scroll down to the "Single Sign On Integration" section</strong>.<br>
 &nbsp;&nbsp;&nbsp; a. Under Identity Provider, <strong>select "Microsoft Entra (Azure ID)"</strong> from the drop-down.<br> 
-&nbsp;&nbsp;&nbsp; b. Under Authentication Protocol, <strong>select "OIDC (OpenID Connect)"</strong> from the drop-down.<br>
-&nbsp;&nbsp;&nbsp; The URL of your company's DNA Cloud instance appears in the "Redirect URL" field (similar to the image shown below).<br>
-&nbsp;&nbsp;&nbsp; <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i><strong>Keep this window open for use later in the process</strong>.<br>
-<img alt="image" style="height:400px" src="../../images/6-10/610-entra-02.jpg">
-<em>Click image to enlarge; ESC to exit.</em>
-<br></p></li>
+&nbsp;&nbsp;&nbsp; b. Under Authentication Protocol, <strong>select "OIDC (OpenID Connect)" or "SAML 2.0"</strong> from the drop-down.<br>
+&nbsp;&nbsp;&nbsp; <strong><u>If using SAML, skip to Step 4</u></strong>.<br></p>
 
-<li><p><strong>In a new browser window (or tab)</strong> and <strong>go to the <a href="https://entra.microsoft.com/">Entra admin center</a></strong> <i class="fa fa-external-link" style="color:#45AED6;"></i> to begin the app registration process.</p></li>
+<p>3. For OIDC, notice the URL of your company's DNA Cloud instance showing in the "Redirect URL" field (similar to the image shown below).<br>
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Keep this window open for use later in the process. <i class="fa fa-arrow-circle-down" style="color:#27AE60;"></i> <u>Skip to Step 5</u></strong>.<br></p>
 
-<li><p>In the left-hand pane, <strong>click App registrations</strong>. <br>
-<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Developer-level access (or greater) is required see and use this option.</p></li>
+<h4 id="oidcdatafields" class="anchor"><a class="heading-anchor" href="#oidcdatafields"><span></span></a>OIDC data fields:</h4>
 
-<li><p>Under the "App registrations" title, <strong>click the "New registration" tab</strong>. </p></li>
+<p><img alt="image" style="height:400px" src="../../images/6-10/610-entra-02.jpg">
+<em><strong>OIDC configuration fields</strong> in ZDNA. Click image to enlarge; ESC to exit.</em></p>
 
-<li><p>In the Name field, enter a name for the integrated app (e.g. "Zebra DNA Cloud"). </p></li>
+<p>4. <strong>If using SAML 2.0, refer to the image below</strong>:<br> 
+&nbsp;&nbsp;&nbsp; a. <strong>Copy the ACS URL</strong> and paste it into the appropriate field in the Enterprise Application on Entra.<br> 
+&nbsp;&nbsp;&nbsp; b. <strong>Copy the Entity ID</strong> and paste it into the appropriate field in the Enterprise Application on Entra.<br> 
+&nbsp;&nbsp;&nbsp; c. <strong>Enter the Microsoft IdP Login URL</strong>. This is provided by Microsoft Entra.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> The tenant embedded within the URL must match the configured Microsoft Entra tenant. <br>
+&nbsp;&nbsp;&nbsp; d. <strong>Enter the verified Microsoft Entra domain</strong>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Only users with email addresses that belong to the configured domain are eligible for SSO authentication. <br>
+&nbsp;&nbsp;&nbsp; e. <strong>Upload the signing certificate file</strong> associated with the Enterprise Application. Proceed to Step 5.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i class="fa fa-info-circle" style="color:#108CED;"></i> For help with the steps above, <strong><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-sso-rpsts">see Microsoft docs</a></strong>. <i class="fa fa-external-link" style="color:#45AED6;"></i> <br></p>
 
-<li><p>Under "Supported account types,"  <strong>select "Single tenant only - [your tenant appears here]"</strong> from the drop-down. </p></li>
+<h4 id="samldatafields" class="anchor"><a class="heading-anchor" href="#samldatafields"><span></span></a>SAML data fields:</h4>
 
-<li><p><strong>In the "Redirect URI (optional)" section</strong>:<br> 
+<p><img alt="image" style="height:400px" src="../../images/6-12/612-entra-saml.png">
+<em><strong>SAML 2.0 configuration fields</strong>. Click image to enlarge; ESC to exit.</em>
+<br></p>
+
+<p>5. <strong>In a new browser window (or tab), go to the <a href="https://entra.microsoft.com/">Entra admin center</a></strong> <i class="fa fa-e3xternal-link" style="color:#45AED6;"></i> to begin the app registration process.<br>
+<i class="fa fa-info-circle" style="color:#108CED;"></i> <u>Microsoft login required</u>. If needed, <strong><a href="https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?cid=msft_learn_ca732fd6-29df-96ea-23a4-441fc0b148ba">create one now</a></strong>, <i class="fa fa-external-link" style="color:#45AED6;"></i> then proceed to Step 6. </p>
+
+<p>6. In the Entra admin center's left-hand pane, <strong>click App registrations</strong>. <br>
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> Developer-level access (or greater) is required to see and use this option.</p>
+
+<p>7. Under the "App registrations" title, <strong>click the "New registration" tab</strong>. </p>
+
+<p>8. In the Name field, enter a name for the integrated app (e.g. "Zebra DNA Cloud"). </p>
+
+<p>9. Under "Supported account types,"  <strong>select "Single tenant only - [your tenant appears here]"</strong> from the drop-down. </p>
+
+<p>10. <strong>In the "Redirect URI (optional)" section</strong>:<br> 
 &nbsp;&nbsp;&nbsp; a. <strong>If using "None (PKCE)"</strong> authentication in ZDNA: <strong>Select "Public client/native (mobile &amp; desktop)"</strong> from the drop-down.<br> 
-&nbsp;&nbsp;&nbsp; b. <strong>If using "Client Secret" or "Client Certificate"</strong> for authentication in ZDNA: <strong>Select "Web"</strong> from the drop-down.</p></li>
+&nbsp;&nbsp;&nbsp; b. <strong>If using "Client Secret" or "Client Certificate"</strong> for authentication in ZDNA: <strong>Select "Web"</strong> from the drop-down.</p>
 
-<li><p><strong>Return to the ZDNA screen from Step 2</strong> (above).</p></li>
+<p>11. <strong>Return to the ZDNA screen kept open in Step 3</strong> (above).</p>
 
-<li><p><strong>In the "Redirect URL" field, click the <i class="fa fa-files-o" aria-hidden="true"></i> button</strong> to copy the tenant address. </p></li>
+<p>12. <strong>In the "Redirect URL" field, click the <i class="fa fa-files-o" aria-hidden="true"></i> button</strong> to copy the tenant address. </p>
 
-<li><p>Return to the Entra screen and <strong>paste the copied URL into the "Redirect URI (optional)" field</strong> (on the right side). </p></li>
+<p>13. Return to the Entra screen and <strong>paste the copied URL into the "Redirect URI (optional)" field</strong> (on the right side). </p>
 
-<li><p><strong>Click the "Register" button</strong>. Upon success, the "Zebra DNA Cloud" registration screen appears with information required to complete the next steps.<br> 
-<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Keep this window open for use in the next section</strong>.<br></p></li>
-</ol>
+<p>14. <strong>Click the "Register" button</strong>. Upon success, the "Zebra DNA Cloud" registration screen appears with information required to complete the next steps.<br> 
+<i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> <strong>Keep this window open for use in the next section</strong>.<br></p>
 
 <div class="alert alert-info alert-dismissible fade in" role="alert">
 <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> The section above includes instructions for third-party processes, which might vary or change over time.
@@ -1532,7 +1724,23 @@ EMP015,Thai,O15,somchai.chai@example.com,Procurement,Associate,
 
 <hr>
 
-<h3 id="step2configureandtestconnection" class="anchor"><a class="heading-anchor" href="#step2configureandtestconnection"><span></span></a>Step 2: Configure and Test Connection</h3>
+<h3 id="sectioniiconfigureandtestconnection" class="anchor"><a class="heading-anchor" href="#sectioniiconfigureandtestconnection"><span></span></a>Section II: Configure and Test Connection</h3>
+
+<p><strong>Depending on the selected authentication method, it might be necessary for the Entra administrator to grant domain consent</strong>before domain ownership can be validated. This allows ZDNA to verify that the domains being configured for SSO belong to the Microsoft Entra tenant, and is typically required only once per Microsoft Entra tenant unless permission was revoked or changed. </p>
+
+<p>If promoted for consent while first testing the connection:  </p>
+
+<ol>
+<li>Sign in using a Microsoft Entra administrator account. </li>
+
+<li>Review the requested permissions. </li>
+
+<li>Select "Accept" to grant permission. </li>
+
+<li>After consent is granted, the window closes automatically and zDNA continues the validation process. </li>
+</ol>
+
+<h4 id="testthessoconnection" class="anchor"><a class="heading-anchor" href="#testthessoconnection"><span></span></a>Test the SSO connection</h4>
 
 <ol>
 <li><p><strong>After registering the ZDNA tenant with Microsoft's Entra ID server</strong>:<br>
@@ -1582,7 +1790,7 @@ ZDNA validates the OIDC configuration and displays the result.</p></li>
 
 <hr>
 
-<h3 id="step3mappingroles" class="anchor"><a class="heading-anchor" href="#step3mappingroles"><span></span></a>Step 3: Mapping Roles</h3>
+<h3 id="sectioniiimappingroles" class="anchor"><a class="heading-anchor" href="#sectioniiimappingroles"><span></span></a>Section III: Mapping Roles</h3>
 
 <p><strong>Under SSO Role Mapping, enabling Just-In-Time Provisioning allows users to log in using Entra SSO without the need to manually select it as the "Login Method" in their user profile</strong>. This also allows mapping and assignment of <a href="#createroles">roles managed in ZDNA</a> with those stored in the Microsoft Entra ID system during user authentication. </p>
 
@@ -1657,6 +1865,117 @@ On SSO login screen, "domain" is optional if domain in user's login email is the
 </ul>
 
 <hr>
+
+<hr>
+
+<!-- removes pending investigation, per PdM
+
+## Remove/Reset Client App
+
+In the event that a device no longer appears on its original server and must be re-enrolled (for example to switch its affiliated DNA Cloud server instance), the client app can be reset using the following sequence:
+
+#### On the device: 
+
+**Settings > Apps > Zebra DNA Client > Uninstall Updates (from the ... menu)**
+
+This resets the client app to its factory default settings, after which an enrollment barcode from the desired server can be scanned by the device. 
+
+-----
+ -->
+
+<h2 id="dnacloudsso" class="anchor"><a class="heading-anchor" href="#dnacloudsso"><span></span></a>DNA Cloud SSO</h2>
+
+<p><strong>Zebra DNA Cloud employs a single sign-on (SSO) for logging into the console</strong>, streamlining the process and eliminating separate log-ins for the Admin (formerly Tenant Owner) and Managers (formerly Administrative Users). To log in using the dialog seen below, all users are required to register an email address with <a href="http://www.zebra.com">Zebra.com</a>. It can be the address they're currently using to access DNA Cloud or a new one. The process<i>*</i> is detailed below, and is the same for a new or existing address. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> This process is NOT required for users with an email address already registered with Zebra.com. </p>
+
+<p><img alt="image" style="height:250px" src="../../images/6-7/314_dna_login.jpg">
+<em>DNA Cloud SSO login screen. Click image to enlarge; ESC to exit.</em>
+<br>
+<i><font size="1" color="DimGrey"> * The DNA Cloud SSO process varies from that of section <a href="#iiregisterwithzebracom">II. Register with Zebra.com</a>, above.</font></i>  </p>
+
+<hr>
+
+<h3 id="registerwithzebrasso" class="anchor"><a class="heading-anchor" href="#registerwithzebrasso"><span></span></a>Register with Zebra SSO</h3>
+
+<p>1. <strong><a href="http://www.zebra.com">Visit Zebra.com</a> and click the "Login" link</strong>:
+<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg00.jpg">
+<em>Click image to enlarge; ESC to exit.</em></p>
+
+<hr>
+
+<p>2. <strong>Click "Register Now"</strong> and follow the prompts:
+<img alt="image" style="height:350px" src="../../images/6-7/z.com_login_02.png">
+<em>Click image to enlarge; ESC to exit.</em></p>
+
+<hr>
+
+<p>3. <strong>Enter an email address</strong> to be associated with the account and <strong>click "Next" button</strong>.<br>
+Open the email's inbox and look for a confirmation email from "Zebra Service Do Not Reply." 
+<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg01.jpg">
+<em>Click image to enlarge; ESC to exit.</em></p>
+
+<hr>
+
+<p>4. <strong>Enter the verification code from the confirmation email</strong> and <strong>click "Next" button</strong>.<br>
+<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg02.jpg">
+<em>Click image to enlarge; ESC to exit.</em></p>
+
+<hr>
+
+<p>5. <strong>Enter the information as indicated</strong> and <strong>click "Next" button</strong>.<br>
+<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg04.jpg">
+<em>Click image to enlarge; ESC to exit.</em></p>
+
+<hr>
+
+<p>6. <strong>Select options as needed</strong>. When finished, <strong>click "Submit" button</strong>.<br>
+<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg05.jpg">
+<em>Click image to enlarge; ESC to exit.</em></p>
+
+<h4 id="uponsuccessfulregistrationamessageappearssimilartotheimagebelow" class="anchor"><a class="heading-anchor" href="#uponsuccessfulregistrationamessageappearssimilartotheimagebelow"><span></span></a>Upon successful registration, a message appears similar to the image below:</h4>
+
+<p><img alt="image" style="height:200px" src="../../images/6-7/314_z_reg03.jpg">
+<em>Click image to enlarge; ESC to exit.</em></p>
+
+<h4 id="iclassfafacheckcirclestylecolor27ae60itheemailaddresscannowbeusedtoaccessdnacloudhttpsdnacloudzebracomauthloginandotherzebraonlineresources" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60itheemailaddresscannowbeusedtoaccessdnacloudhttpsdnacloudzebracomauthloginandotherzebraonlineresources"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> The email address can now be used to <a href="https://dnacloud.zebra.com/auth/login">access DNA Cloud</a> and other Zebra online resources.</h4>
+
+<hr>
+
+<h3 id="authorization" class="anchor"><a class="heading-anchor" href="#authorization"><span></span></a>Authorization</h3>
+
+<h4 id="ssologin" class="anchor"><a class="heading-anchor" href="#ssologin"><span></span></a>SSO Login</h4>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/2Wp-dlmNv7I?si=SKW-GRjqcEp8Ek-Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+
+<p><br></p>
+
+<p><strong><u>For the Admin (formerly Tenant Owner)</u>,</strong> when first logging into DNA Cloud following the <a href="#registerwithzebrasso">registration process above</a>, the Admin is prompted with a screen (as shown below) to complete a simple, one-time authentication process: </p>
+
+<p><img alt="image" style="height:350px" src="../../images/6-7/314_auth_01.jpg">
+<em>Click image to enlarge; ESC to exit.</em></p>
+
+<ol>
+<li><strong>Initiate by clicking "Authorize"</strong></li>
+
+<li>On the next screen, <strong>click "Confirm"</strong>  </li>
+
+<li>Next, click <strong>"Allow"</strong>  </li>
+</ol>
+
+<h4 id="iclassfafacheckcirclestylecolor27ae60iauthorizationiscompletealloperationscanproceedasnormal" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60iauthorizationiscompletealloperationscanproceedasnormal"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> Authorization is complete; all operations can proceed as normal.</h4>
+
+<p><br></p>
+
+<h4 id="authorizationnotes" class="anchor"><a class="heading-anchor" href="#authorizationnotes"><span></span></a>Authorization Notes</h4>
+
+<ul>
+<li>If authorization fails or a prompt is dismissed prematurely, the process repeats at subsequent logins until successful.</li>
+
+<li>After dismissing the prompt, authorization also can be completed on the <a href="#myservices">My Services</a> page.</li>
+
+<li>Device Settings, Licensing and Android Updates features appear "greyed out" on unauthorized systems. </li>
+
+<li>Successful authorization is indicated by a status of "Connected" on the My Services page. </li>
+</ul>
 
 <hr>
 
@@ -1943,117 +2262,6 @@ Supports up to 125,000 expired device users.
 Handles up to 10,000 user expiration or deletion events per day. 
 
  -->
-
-<hr>
-
-<!-- removes pending investigation, per PdM
-
-## Remove/Reset Client App
-
-In the event that a device no longer appears on its original server and must be re-enrolled (for example to switch its affiliated DNA Cloud server instance), the client app can be reset using the following sequence:
-
-#### On the device: 
-
-**Settings > Apps > Zebra DNA Client > Uninstall Updates (from the ... menu)**
-
-This resets the client app to its factory default settings, after which an enrollment barcode from the desired server can be scanned by the device. 
-
------
- -->
-
-<h2 id="dnacloudsso" class="anchor"><a class="heading-anchor" href="#dnacloudsso"><span></span></a>DNA Cloud SSO</h2>
-
-<p><strong>Zebra DNA Cloud now employs a single sign-on (SSO) for logging into the console</strong>, streamlining the process and eliminating separate log-ins for the Admin (formerly Tenant Owner) and Managers (formerly Administrative Users). To log in using the dialog seen below, all users are required to register an email address with <a href="http://www.zebra.com">Zebra.com</a>. It can be the address they're currently using to access DNA Cloud or a new one. The process<i>*</i> is detailed below, and is the same for a new or existing address. <i class="fa fa-exclamation-triangle" style="color:#FFA500;"></i> This process is NOT required for users with an email address already registered with Zebra.com. </p>
-
-<p><img alt="image" style="height:250px" src="../../images/6-7/314_dna_login.jpg">
-<em>DNA Cloud SSO login screen. Click image to enlarge; ESC to exit.</em>
-<br>
-<i><font size="1" color="DimGrey"> * The DNA Cloud SSO process varies from that of section <a href="#iiregisterwithzebracom">II. Register with Zebra.com</a>, above.</font></i>  </p>
-
-<hr>
-
-<h3 id="registerwithzebrasso" class="anchor"><a class="heading-anchor" href="#registerwithzebrasso"><span></span></a>Register with Zebra SSO</h3>
-
-<p>1. <strong><a href="http://www.zebra.com">Visit Zebra.com</a> and click the "Login" link</strong>:
-<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg00.jpg">
-<em>Click image to enlarge; ESC to exit.</em></p>
-
-<hr>
-
-<p>2. <strong>Click "Register Now"</strong> and follow the prompts:
-<img alt="image" style="height:350px" src="../../images/6-7/z.com_login_02.png">
-<em>Click image to enlarge; ESC to exit.</em></p>
-
-<hr>
-
-<p>3. <strong>Enter an email address</strong> to be associated with the account and <strong>click "Next" button</strong>.<br>
-Open the email's inbox and look for a confirmation email from "Zebra Service Do Not Reply." 
-<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg01.jpg">
-<em>Click image to enlarge; ESC to exit.</em></p>
-
-<hr>
-
-<p>4. <strong>Enter the verification code from the confirmation email</strong> and <strong>click "Next" button</strong>.<br>
-<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg02.jpg">
-<em>Click image to enlarge; ESC to exit.</em></p>
-
-<hr>
-
-<p>5. <strong>Enter the information as indicated</strong> and <strong>click "Next" button</strong>.<br>
-<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg04.jpg">
-<em>Click image to enlarge; ESC to exit.</em></p>
-
-<hr>
-
-<p>6. <strong>Select options as needed</strong>. When finished, <strong>click "Submit" button</strong>.<br>
-<img alt="image" style="height:350px" src="../../images/6-7/314_z_reg05.jpg">
-<em>Click image to enlarge; ESC to exit.</em></p>
-
-<h4 id="uponsuccessfulregistrationamessageappearssimilartotheimagebelow" class="anchor"><a class="heading-anchor" href="#uponsuccessfulregistrationamessageappearssimilartotheimagebelow"><span></span></a>Upon successful registration, a message appears similar to the image below:</h4>
-
-<p><img alt="image" style="height:200px" src="../../images/6-7/314_z_reg03.jpg">
-<em>Click image to enlarge; ESC to exit.</em></p>
-
-<h4 id="iclassfafacheckcirclestylecolor27ae60itheemailaddresscannowbeusedtoaccessdnacloudhttpsdnacloudzebracomauthloginandotherzebraonlineresources" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60itheemailaddresscannowbeusedtoaccessdnacloudhttpsdnacloudzebracomauthloginandotherzebraonlineresources"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> The email address can now be used to <a href="https://dnacloud.zebra.com/auth/login">access DNA Cloud</a> and other Zebra online resources.</h4>
-
-<hr>
-
-<h3 id="authorization" class="anchor"><a class="heading-anchor" href="#authorization"><span></span></a>Authorization</h3>
-
-<h4 id="ssologin" class="anchor"><a class="heading-anchor" href="#ssologin"><span></span></a>SSO Login</h4>
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/2Wp-dlmNv7I?si=SKW-GRjqcEp8Ek-Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
-
-<p><br></p>
-
-<p><strong><u>For the Admin (formerly Tenant Owner)</u>,</strong> when first logging into DNA Cloud following the <a href="#registerwithzebrasso">registration process above</a>, the Admin is prompted with a screen (as shown below) to complete a simple, one-time authentication process: </p>
-
-<p><img alt="image" style="height:350px" src="../../images/6-7/314_auth_01.jpg">
-<em>Click image to enlarge; ESC to exit.</em></p>
-
-<ol>
-<li><strong>Initiate by clicking "Authorize"</strong></li>
-
-<li>On the next screen, <strong>click "Confirm"</strong>  </li>
-
-<li>Next, click <strong>"Allow"</strong>  </li>
-</ol>
-
-<h4 id="iclassfafacheckcirclestylecolor27ae60iauthorizationiscompletealloperationscanproceedasnormal" class="anchor"><a class="heading-anchor" href="#iclassfafacheckcirclestylecolor27ae60iauthorizationiscompletealloperationscanproceedasnormal"><span></span></a><i class="fa fa-check-circle" style="color:#27AE60;"></i> Authorization is complete; all operations can proceed as normal.</h4>
-
-<p><br></p>
-
-<h4 id="authorizationnotes" class="anchor"><a class="heading-anchor" href="#authorizationnotes"><span></span></a>Authorization Notes</h4>
-
-<ul>
-<li>If authorization fails or a prompt is dismissed prematurely, the process repeats at subsequent logins until successful.</li>
-
-<li>After dismissing the prompt, authorization also can be completed on the <a href="#myservices">My Services</a> page.</li>
-
-<li>Device Settings, Licensing and Android Updates features appear "greyed out" on unauthorized systems. </li>
-
-<li>Successful authorization is indicated by a status of "Connected" on the My Services page. </li>
-</ul>
 
 <hr>
 
